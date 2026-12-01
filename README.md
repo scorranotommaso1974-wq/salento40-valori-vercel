@@ -1,25 +1,31 @@
-# Hub Formativo Pre-Partenza, Co-design Agri-Hub & Valori UE · S.A.L.E.N.T.O. 4.0
+# Hub Formativo Pre-Partenza, Co-design Agri-Hub, Valori UE & Contest Logo · S.A.L.E.N.T.O. 4.0
 
 Portale digitale per il progetto **Erasmus+ KA122-VET "S.A.L.E.N.T.O. 4.0"** (`KA122-VET-BB856F22`) dell'**ITE "A. De Viti De Marco" – Casarano (LE)**, integrato con lo stesso progetto **Supabase** di Agri-Hub e pronto per **Vercel**.
 
 ## Funzionalità principali
-1. **Corso Preliminare a 4 Moduli con Quiz di Verifica (12 domande):**
-   * *Modulo 1:* Riqualificazione Mercati & Agricoltura 4.0 (`agrihub-pilota`)
-   * *Modulo 2:* Marketing Territoriale & Realtà Immersiva (`agrihub-esperienze`)
-   * *Modulo 3:* Inclusione, Universal Design & Autonomie (`agrihub-inclusione`)
-   * *Modulo 4:* Pronti a Partire – Regole Erasmus+, Sicurezza & Destinazioni
-   * Ogni modulo si sblocca come **"Superato"** superando il mini-quiz di verifica (almeno 2/3 risposte corrette) con feedback formativo immediato.
-2. **Laboratorio Idee Studenti per Arricchire Agri-Hub (Co-progettazione):**
-   * Gli studenti possono inviare proposte concrete (nuove funzioni IA, tappe 360°, miglioramenti accessibili, best practice osservate all'estero) scegliendo la piattaforma target (`Pilota`, `Esperienze`, `Inclusione`), con bacheca filtrabile e moderazione docente su Supabase.
-3. **Guida Destinazioni & Tips (Spagna, Portogallo, Irlanda):** fuso, prese (Tipo G Irlanda), clima, cultura aziendale, note per Percorso Protetto PT (7 gg) ed ErasmusPro (92 gg), mini-frasari con pronuncia audio e Check-list Pre-Partenza interattiva.
-4. **Valori UE (Art. 2 TUE), Role Play & Mostra "Europa è...":** Carte dei Valori, quiz di abbinamento, bacheca storie, 4 scenari Role Play e generatore poster/podcast/video 360° per la mostra finale.
-5. **OLS, Monitoraggio & Area Docente INAPP:** login **Supabase Auth** per approvare idee, storie e poster in un clic + export **Verbale Evidenza INAPP** completo (moduli superati, idee Agri-Hub, check-list, valori UE e mostra).
+1. **Corso Preliminare a 4 Moduli con Quiz di Verifica (12 domande)**, **8 Laboratori Pratici Sperimentati** (`labs/`) e **Laboratorio Co-design Idee per Agri-Hub** (`Pilota`, `Esperienze`, `Inclusione`):
+   * `labs/best-practices.html` – Studio comparato 4 mercati europei (FloraHolland, Mercabarna, Rungis, New Covent Garden – Polo 10M€ Taviano);
+   * `labs/action-plan.html` – Roadmap operativa dalle 19 schede di audit sul campo degli studenti;
+   * `labs/escape-salento.html` – Escape Room *"Le 3 Sfide del Salento"* con 3 prove LearningApps e timer 45 min;
+   * `labs/escape-marketing.html` – Marketing Challenge 4 stanze (Buyer Persona, HREC, ROAS, Storyboard 360°);
+   * `labs/crisis-builder.html` – Crisis Marketing *"Emergenza Fragole"* (Landing Page Builder live + Peer Review SWOT salvata su Supabase);
+   * `labs/passaporto.html` – Passaporto del Territorio (Taviano: Ulivo Secolare, Mercato Storico, Serre Floricole);
+   * `labs/vr-inclusion.html` – Laboratorio VR 360° Sensoriale con viewer 3D Pannellum (salvataggio su Supabase);
+   * `labs/guida-team.html` – Guide Operative stampabili in PDF per 3 squadre aziendali.
+2. **Guida Destinazioni & Tips (Spagna, Portogallo, Irlanda):** fuso, prese (Tipo G Irlanda), clima, cultura aziendale, note Percorso Protetto PT (7 gg) ed ErasmusPro (92 gg), mini-frasari con pronuncia audio e Check-list Pre-Partenza.
+3. **Valori UE (Art. 2 TUE) & Role Play:** 6 Carte dei Valori, quiz, bacheca storie e 4 scenari decisionali.
+4. **Mostra "Europa è..." & 🏆 Contest Logo Ufficiale S.A.L.E.N.T.O. 4.0:**
+   * caricamento proposte logo (PNG/JPG/WebP/SVG, ridimensionate automaticamente dal browser, senza bucket Storage da configurare);
+   * moderazione obbligatoria docente prima della pubblicazione in galleria;
+   * **votazione democratica** online (1 voto per dispositivo, classifica in tempo reale tramite RPC sicura su Supabase).
+5. **OLS, Monitoraggio & Area Docente INAPP:** login **Supabase Auth** per moderare Idee Agri-Hub, produzioni VR/Crisis, Storie, Poster e Loghi + export **Verbale Evidenza INAPP** completo.
 
-## Aggiornamento rapido (se già pubblicato)
-1. Rilancia `supabase_schema.sql` nell'**SQL Editor** di Supabase *(aggiorna in sicurezza il vincolo `tipo` aggiungendo `idea_agrihub`, senza cancellare nessun dato)*.
-2. Sostituisci i file nella tua cartella `salento40-valori-vercel` ed esegui:
+## Aggiornamento rapido
+1. Esegui `supabase_schema.sql` nell'**SQL Editor** di Supabase *(crea/aggiorna `erasmus_valori_contributi`, `erasmus_logo_contest` e `vota_logo_erasmus`, senza toccare le altre tabelle Agri-Hub)*.
+2. Estrai i file nella tua cartella locale `salento40-valori-vercel` *(inclusi `.gitignore` e la cartella `labs/`)* e lancia:
 ```bash
-git add .
-git commit -m "Aggiunti 4 moduli con quiz verifica e laboratorio idee Agri-Hub"
+git add index.html supabase_schema.sql README.md .gitignore vercel.json api labs
+git status
+git commit -m "Integrati gli 8 laboratori sperimentati del corso Agri-Hub + Contest Logo"
 git push
 ```

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escape Room: Le 3 Sfide del Salento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Fredoka', sans-serif; background-color: #090d16; color: #f1f5f9; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 md:p-8">
+
+  <!-- HEADER -->
+  <header class="max-w-4xl mx-auto w-full mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 p-4 md:p-6 rounded-3xl shadow-2xl backdrop-blur-md">
+    <div class="flex items-center gap-3">
+      <span class="text-3xl">🧩</span>
+      <div>
+        <h1 class="text-lg md:text-xl font-black text-amber-400 uppercase tracking-wider leading-none">Escape Room: Le 3 Sfide</h1>
+        <p class="text-xs text-slate-400">Supera le prove interattive per sbloccare la banca dati di Agri-Hub</p>
+      </div>
+    </div>
+    
+    <!-- Timer -->
+    <div class="flex items-center gap-3 bg-black/60 border border-amber-900/60 px-5 py-2.5 rounded-2xl">
+      <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Tempo:</span>
+      <span id="countdown" class="mono text-2xl font-bold text-amber-500 tracking-wider">45:00</span>
+    </div>
+  </header>
+
+  <!-- PROGRESS TRACKER -->
+  <div class="max-w-4xl mx-auto w-full mb-8">
+    <div class="grid grid-cols-3 gap-3">
+      <div id="prog-1" class="h-2 rounded-full bg-emerald-500 transition-all"></div>
+      <div id="prog-2" class="h-2 rounded-full bg-slate-800 transition-all"></div>
+      <div id="prog-3" class="h-2 rounded-full bg-slate-800 transition-all"></div>
+    </div>
+    <div class="flex justify-between text-xs text-slate-400 font-bold uppercase tracking-wider mt-2 px-1">
+      <span>1. Prima Prova</span>
+      <span>2. Seconda Prova</span>
+      <span>3. Prova Finale</span>
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto w-full flex-1 flex flex-col justify-center">
+
+    <!-- STANZA 1 (LearningApp 1) -->
+    <section id="room-1" class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-xs font-black bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full uppercase tracking-wider">Stanza 1 di 3</span>
+        <span class="text-xs text-slate-400 italic">Completa il gioco sottostante</span>
+      </div>
+      
+      <!-- Iframe LearningApp 1 -->
+      <div class="w-full rounded-2xl overflow-hidden border border-slate-700 mb-6 bg-black">
+        <iframe src="https://learningapps.org/watch?v=pw76pm1yj26" style="border:0px;width:100%;height:450px" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
+      </div>
+
+      <div class="bg-black/40 border border-slate-800 p-4 rounded-2xl mb-6">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">🔑 Codice di Sblocco Stanza 1:</p>
+        <p class="text-xs text-slate-400 italic">Inserisci la parola o il codice segreto ottenuto al termine del gioco per avanzare.</p>
+      </div>
+
+      <form onsubmit="unlockRoom(event, 1)" class="space-y-4">
+        <div>
+          <input type="text" id="code-1" placeholder="SCRIVI QUI IL CODICE..." class="mono w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white uppercase focus:ring-2 focus:ring-emerald-500 text-center font-bold tracking-widest">
+        </div>
+        <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm uppercase tracking-wider rounded-xl transition shadow-lg">
+          Verifica e Passa alla Stanza 2 →
+        </button>
+      </form>
+    </section>
+
+    <!-- STANZA 2 (LearningApp 2) -->
+    <section id="room-2" class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-2xl hidden">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-xs font-black bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full uppercase tracking-wider">Stanza 2 di 3</span>
+        <span class="text-xs text-slate-400 italic">Seconda sfida attiva</span>
+      </div>
+      
+      <!-- Iframe LearningApp 2 -->
+      <div class="w-full rounded-2xl overflow-hidden border border-slate-700 mb-6 bg-black">
+        <iframe src="https://learningapps.org/watch?v=p74pfg2ot26" style="border:0px;width:100%;height:450px" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
+      </div>
+
+      <div class="bg-black/40 border border-slate-800 p-4 rounded-2xl mb-6">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">🔑 Codice di Sblocco Stanza 2:</p>
+      </div>
+
+      <form onsubmit="unlockRoom(event, 2)" class="space-y-4">
+        <div>
+          <input type="text" id="code-2" placeholder="SCRIVI QUI IL CODICE..." class="mono w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white uppercase focus:ring-2 focus:ring-blue-500 text-center font-bold tracking-widest">
+        </div>
+        <button type="submit" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-black text-sm uppercase tracking-wider rounded-xl transition shadow-lg">
+          Verifica e Passa alla Prova Finale →
+        </button>
+      </form>
+    </section>
+
+    <!-- STANZA 3 (LearningApp 3) -->
+    <section id="room-3" class="bg-slate-900 border border-slate-800 p-6 md:p-8 rounded-3xl shadow-2xl hidden">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-xs font-black bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full uppercase tracking-wider">Stanza 3 di 3 (Finale)</span>
+        <span class="text-xs text-slate-400 italic">Ultimo ostacolo</span>
+      </div>
+      
+      <!-- Iframe LearningApp 3 -->
+      <div class="w-full rounded-2xl overflow-hidden border border-slate-700 mb-6 bg-black">
+        <iframe src="https://learningapps.org/watch?v=ps6s12ttt26" style="border:0px;width:100%;height:450px" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>
+      </div>
+
+      <div class="bg-black/40 border border-slate-800 p-4 rounded-2xl mb-6">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">🔑 Parola Chiave Finale:</p>
+      </div>
+
+      <form onsubmit="unlockRoom(event, 3)" class="space-y-4">
+        <div>
+          <input type="text" id="code-3" placeholder="SCRIVI QUI IL CODICE FINALE..." class="mono w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white uppercase focus:ring-2 focus:ring-purple-500 text-center font-bold tracking-widest">
+        </div>
+        <button type="submit" class="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white font-black text-sm uppercase tracking-wider rounded-xl transition shadow-lg">
+          Completa l'Escape Room 🚀
+        </button>
+      </form>
+    </section>
+
+    <!-- VITTORIA -->
+    <section id="room-victory" class="bg-gradient-to-b from-slate-900 to-emerald-950 border-2 border-emerald-500 p-8 md:p-12 rounded-3xl shadow-2xl text-center hidden">
+      <span class="text-6xl block mb-4">🏆</span>
+      <span class="text-xs font-black text-emerald-400 uppercase tracking-widest bg-emerald-900/60 px-4 py-1.5 rounded-full inline-block mb-3">
+        Tutte le prove superate con successo!
+      </span>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Missione Completata!</h2>
+      <p class="text-slate-300 text-sm md:text-base max-w-xl mx-auto leading-relaxed mb-6">
+        Il vostro team ha completato con successo le tre sfide interattive sulle radici e su Agri-Hub.
+      </p>
+
+      <div class="bg-black/50 border border-emerald-500/40 p-6 rounded-2xl max-w-md mx-auto mb-8">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Badge Sbloccato:</p>
+        <p class="text-lg font-black text-amber-400">🌟 Master of Agri-Hub & Territory</p>
+      </div>
+
+      <a href="/#labs" class="px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-widest rounded-xl transition shadow-lg inline-block">
+        ← Torna alla Dashboard del Corso
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-slate-600 text-xs mt-8">
+    Escape Room Interattiva — Agri-Hub & LearningApps
+  </footer>
+
+  <script>
+    // Timer 45 minuti
+    let timeLeft = 45 * 60;
+    const countdownEl = document.getElementById('countdown');
+    const timerInterval = setInterval(() => {
+      const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
+      countdownEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (timeLeft <= 0) { clearInterval(timerInterval); alert('Tempo scaduto!'); location.reload(); }
+      timeLeft--;
+    }, 1000);
+
+// 1. INSERISCI QUI LE TUE 3 PAROLE CHIAVE REALI DELLE LEARNINGAPPS:
+    const solutions = {
+      1: "SALENTO",  // es. "LECCINO" o quello che compare alla fine della App 1
+      2: "TAVIANO",  // es. "COPERNICUS" o la parola della App 2
+      3: "AGRIHUB"   // es. "RIGENERAZIONE" o la parola della App 3
+    };
+
+    // 2. FUNZIONE DI SBLOCCO CON CONTROLLO
+    function unlockRoom(event, roomNum) {
+      event.preventDefault();
+      const input = document.getElementById(`code-${roomNum}`);
+      const val = input.value.trim().toUpperCase();
+
+      // Controllo di corrispondenza
+      if (val !== solutions[roomNum]) {
+        alert("❌ Parola chiave non corretta! Completa l'attività dell'App per scoprire la chiave esatta.");
+        input.focus();
+        input.select();
+        return; // Blocca l'avanzamento
+      }
+
+      // Se la parola è esatta, sblocca e avanza
+      document.getElementById(`room-${roomNum}`).classList.add('hidden');
+      document.getElementById(`prog-${roomNum}`).classList.remove('emerald-500', 'blue-500', 'purple-500');
+      document.getElementById(`prog-${roomNum}`).style.backgroundColor = '#34d399';
+
+      if (roomNum < 3) {
+        const next = roomNum + 1;
+        document.getElementById(`room-${next}`).classList.remove('hidden');
+        document.getElementById(`prog-${next}`).style.backgroundColor = roomNum === 1 ? '#3b82f6' : '#a855f7';
+      } else {
+        document.getElementById('room-victory').classList.remove('hidden');
+        clearInterval(timerInterval);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide Operative Team - Agri-Hub & Territory Challenge</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Fredoka', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .playfair { font-family: 'Playfair Display', serif; }
+    
+    @media print {
+      body { background-color: white !important; font-size: 11pt; }
+      .page-break { page-break-after: always; break-after: page; }
+      .no-print { display: none; }
+      .print-shadow-none { box-shadow: none !important; }
+      .print-border { border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8">
+
+<!-- BARRA AZIONI (NON STAMPABILE) -->
+  <div class="no-print max-w-4xl mx-auto mb-8 bg-amber-500 text-white p-4 rounded-2xl shadow-lg flex justify-between items-center">
+    <div>
+      <h2 class="font-bold text-lg">Pronto per la stampa!</h2>
+      <p class="text-xs text-amber-100">Usa la funzione di stampa del browser per salvare le 3 schede in formato PDF.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/#labs" class="bg-amber-700 text-white px-4 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider hover:bg-amber-800 transition">
+        ← Torna alla Home
+      </a>
+      <button onclick="window.print()" class="bg-white text-amber-700 px-6 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider hover:bg-amber-50 transition shadow">
+        🖨️ Stampa / Salva in PDF
+      </button>
+    </div>
+  </div>
+    <!-- ========================================== -->
+    <!-- SCHEDA TEAM 1: BOSCO RINASCENTE            -->
+    <!-- ========================================== -->
+    <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border-2 border-emerald-300 page-break print-shadow-none print-border">
+      <!-- HEADER TEAM -->
+      <div class="flex justify-between items-start border-b-2 border-emerald-100 pb-4 mb-6">
+        <div>
+          <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Team 1 — Impresa Agricola Multifunzionale</span>
+          <h1 class="playfair text-3xl font-bold text-emerald-950 mt-1">Oasi Rurale "Il Bosco Rinascente"</h1>
+          <p class="text-xs font-semibold text-slate-500">Agri-Hub 2026 — Modulo Territorio & Riforestazione</p>
+        </div>
+        <div class="text-right">
+          <span class="text-3xl">🌳</span>
+          <p class="text-[10px] font-bold text-slate-400 uppercase mt-1">Budget Cassa: 30.000 €</p>
+        </div>
+      </div>
+
+      <!-- ASSETTI & RISORSE -->
+      <div class="grid grid-cols-3 gap-4 mb-6 bg-emerald-50/60 p-4 rounded-2xl border border-emerald-100">
+        <div>
+          <p class="text-[10px] font-black uppercase text-emerald-800 tracking-wider">Superficie Terreni</p>
+          <p class="text-sm font-bold text-slate-700">5 Ettari (Macchia & Bosco)</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-black uppercase text-emerald-800 tracking-wider">Attività Principali</p>
+          <p class="text-sm font-bold text-slate-700">Miele, Erbe, Turismo green</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-black uppercase text-emerald-800 tracking-wider">Punti di Forza</p>
+          <p class="text-sm font-bold text-slate-700">Biodiversità, Crediti ambientali</p>
+        </div>
+      </div>
+
+      <!-- ROADMAP DELLE ATTIVITÀ -->
+      <h3 class="text-xs font-black uppercase text-slate-400 tracking-widest mb-3">Roadmap Operativa (3 Ore)</h3>
+      <div class="space-y-4 text-xs">
+        
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">📍 Fase 1: Geolocalizzazione del Terreno</p>
+          <p class="text-slate-600">Accedete ad Agri-Hub. Individuate la vostra particella catastale (5 ettari). Assegnate 3 ettari alla riforestazione (lecci, mirto, querce spinose), 1 ettaro ad apiario didattico e 1 ettaro a erbe aromatiche spontanee.</p>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">🎬 Fase 2: HeyGen AI Video Lab ("La Voce dei Salentini")</p>
+          <p class="text-slate-600 mb-2">Create un video da 40 secondi con un avatar rurale su HeyGen. Sfondo: bosco salentino o macchia.</p>
+          <div class="bg-white p-2.5 rounded-lg border border-emerald-200 italic text-slate-700">
+            <strong>Copione Consigliato:</strong> "Benvenuti alle porte della macchia. Questo non è solo terreno agricolo: qui stiamo lasciando che la natura si riprenda i suoi spazi con querce spinose, mirto e lecci. Il ritorno al bosco non è abbandono, ma il modo più puro per rigenerare il suolo salentino, contrastare la siccità e restituire vita al nostro territorio."
+          </div>
+          <p class="text-[10px] text-emerald-700 font-bold mt-1.5">Consegnate il file MP4 al docente per il caricamento su YouTube.</p>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">⚙️ Fase 3: Backend Google Apps Script</p>
+          <p class="text-slate-600">Aprite Google Sheets (<code>sheet.new</code>) > <em>Estensioni > Apps Script</em>. Incollate la funzione di registrazione ordini. Integrate l'ID del video YouTube fornito dal docente all'interno della vostra scheda passaporto.</p>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">💼 Fase 4: Negoziazione con i Buyer & Shock Climatico</p>
+          <p class="text-slate-600">Vendete ai buyer pacchetti esperienziali e lotti di miele a km 0. Durante l'imprevisto siccità, valorizzate il fatto che il vostro bosco trattiene l'umidità e subisce meno perdite rispetto alle monoculture orticole!</p>
+        </div>
+
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex justify-between text-[11px] font-bold text-slate-400">
+        <span>Componenti del Team: _____________________________________________</span>
+        <span>Ruoli: CEO / Agronomo / Content Creator / Script Dev</span>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCHEDA TEAM 2: RADICI ANTICHE              -->
+    <!-- ========================================== -->
+    <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border-2 border-amber-300 page-break print-shadow-none print-border">
+      <!-- HEADER TEAM -->
+      <div class="flex justify-between items-start border-b-2 border-amber-100 pb-4 mb-6">
+        <div>
+          <span class="bg-amber-100 text-amber-800 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Team 2 — Impresa Agricola di Produzione</span>
+          <h1 class="playfair text-3xl font-bold text-amber-950 mt-1">Tenuta "Radici Antiche"</h1>
+          <p class="text-xs font-semibold text-slate-500">Agri-Hub 2026 — Modulo Ortofrutta & Uliveti Protetti</p>
+        </div>
+        <div class="text-right">
+          <span class="text-3xl">🫒</span>
+          <p class="text-[10px] font-bold text-slate-400 uppercase mt-1">Budget Cassa: 22.000 €</p>
+        </div>
+      </div>
+
+      <!-- ASSETTI & RISORSE -->
+      <div class="grid grid-cols-3 gap-4 mb-6 bg-amber-50/60 p-4 rounded-2xl border border-amber-100">
+        <div>
+          <p class="text-[10px] font-black uppercase text-amber-800 tracking-wider">Superficie Terreni</p>
+          <p class="text-sm font-bold text-slate-700">4 Ettari Irrigui</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-black uppercase text-amber-800 tracking-wider">Colture Principali</p>
+          <p class="text-sm font-bold text-slate-700">Pomodori, Peperoni, Ulivo Leccino</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-black uppercase text-amber-800 tracking-wider">Punti di Forza</p>
+          <p class="text-sm font-bold text-slate-700">Resistenza Xylella, KM 0</p>
+        </div>
+      </div>
+
+      <!-- ROADMAP DELLE ATTIVITÀ -->
+      <h3 class="text-xs font-black uppercase text-slate-400 tracking-widest mb-3">Roadmap Operativa (3 Ore)</h3>
+      <div class="space-y-4 text-xs">
+        
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">📍 Fase 1: Geolocalizzazione & Startup Lab</p>
+          <p class="text-slate-600">Tracciate i 4 ettari su Agri-Hub. Aprite lo Startup Lab: inserite costi vivaio (piantine, pacciamatura, concimi consentiti) e fissate il prezzo minimo di vendita al kg garantendo un margine di profitto di almeno il 25%.</p>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">🎬 Fase 2: HeyGen AI Video Lab ("La Voce dei Salentini")</p>
+          <p class="text-slate-600 mb-2">Create l'avatar dell'agricoltore custode. Sfondo: uliveto secolare o campo di pomodori.</p>
+          <div class="bg-white p-2.5 rounded-lg border border-amber-200 italic text-slate-700">
+            <strong>Copione Consigliato:</strong> "Ho visto passare generazioni in questa contrada. Quando la piaga della Xylella ha colpito, non ci siamo arresi: abbiamo piantato varietà resistenti e difeso la terra creando corridoi verdi intorno ai campi. La vicinanza delle siepi e del bosco protegge i nostri ortaggi dal vento e dal sole cocente."
+          </div>
+          <p class="text-[10px] text-amber-700 font-bold mt-1.5">Consegnate il file MP4 al docente per il caricamento su YouTube.</p>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">⚙️ Fase 3: Backend Google Apps Script</p>
+          <p class="text-slate-600">Configurate il vostro Google Sheet con le colonne: Prodotto, Giacenza (kg), Prezzo (€/kg). Preparate la funzione di aggiornamento automatico per rispondere istantaneamente agli ordini dei buyer.</p>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">💼 Fase 4: Gestione della Crisi (Shock Climatico)</p>
+          <p class="text-slate-600">All'annuncio dello stress idrico (-40% di resa), eseguite la funzione Apps Script <code>applicaShockClimatico()</code> per ricalcolare giacenze e listini rialzando i prezzi del +25% per difendere il margine aziendale.</p>
+        </div>
+
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex justify-between text-[11px] font-bold text-slate-400">
+        <span>Componenti del Team: _____________________________________________</span>
+        <span>Ruoli: Amministratore / Responsabile Colture / Content Creator / Script Dev</span>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SCHEDA TEAM 3: BUYER & TERRITORIO          -->
+    <!-- ========================================== -->
+    <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border-2 border-blue-300 print-shadow-none print-border">
+      <!-- HEADER TEAM -->
+      <div class="flex justify-between items-start border-b-2 border-blue-100 pb-4 mb-6">
+        <div>
+          <span class="bg-blue-100 text-blue-800 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Team 3 — Centrale d'Acquisto & Ristorazione</span>
+          <h1 class="playfair text-3xl font-bold text-blue-950 mt-1">Consorzio "Tavola & Filiera Responsabile"</h1>
+          <p class="text-xs font-semibold text-slate-500">Agri-Hub 2026 — Modulo Approvvigionamento Etico & Buyer</p>
+        </div>
+        <div class="text-right">
+          <span class="text-3xl">🥗</span>
+          <p class="text-[10px] font-bold text-slate-400 uppercase mt-1">Budget Assegnato: 18.000 €</p>
+        </div>
+      </div>
+
+      <!-- ASSETTI & RISORSE -->
+      <div class="grid grid-cols-3 gap-4 mb-6 bg-blue-50/60 p-4 rounded-2xl border border-blue-100">
+        <div>
+          <p class="text-[10px] font-black uppercase text-blue-800 tracking-wider">Fabbisogno Ortaggi</p>
+          <p class="text-sm font-bold text-slate-700">Almeno 1.000 kg freschi</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-black uppercase text-blue-800 tracking-wider">Fabbisogno Olio/Miele</p>
+          <p class="text-sm font-bold text-slate-700">200 L Olio / 80 kg Miele</p>
+        </div>
+        <div>
+          <p class="text-[10px] font-black uppercase text-blue-800 tracking-wider">Obiettivo Esperienze</p>
+          <p class="text-sm font-bold text-slate-700">2 Visite Bosco / Fattoria</p>
+        </div>
+      </div>
+
+      <!-- ROADMAP DELLE ATTIVITÀ -->
+      <h3 class="text-xs font-black uppercase text-slate-400 tracking-widest mb-3">Roadmap Operativa (3 Ore)</h3>
+      <div class="space-y-4 text-xs">
+        
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">📍 Fase 1: Griglia di Valutazione Fornitori</p>
+          <p class="text-slate-600">Create su Google Sheets una matrice per valutare i fornitori. Criteri: Prezzo unitario (max 30 pt), Trasparenza geolocalizzazione campo (20 pt), Sostenibilità e ritorno al bosco (30 pt), Qualità del video avatar (20 pt).</p>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">🎬 Fase 2: HeyGen AI Video Lab ("Il Manifesto del Buyer")</p>
+          <p class="text-slate-600 mb-2">Create un video da 40 secondi con un ristoratore/buyer responsabile. Sfondo: cucina o sala agriturismo.</p>
+          <div class="bg-white p-2.5 rounded-lg border border-blue-200 italic text-slate-700">
+            <strong>Copione Consigliato:</strong> "Nei nostri menu non serviamo solo cibo, ma il racconto della nostra terra. Rifiutiamo le merci che percorrono migliaia di chilometri in celle frigo. Scegliamo chi protegge le radici salentine, chi fa rinascere i boschi e chi ci garantisce trasparenza totale dal campo alla tavola."
+          </div>
+          <p class="text-[10px] text-blue-700 font-bold mt-1.5">Consegnate il file MP4 al docente per il caricamento su YouTube.</p>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">⚙️ Fase 3: Consultazione del Portale & Verifica Video</p>
+          <p class="text-slate-600">Accedete alla pagina 'Passaporto del Territorio' di Agri-Hub. Guardate i video dei Team 1 e 2. Verificate la corrispondenza tra quanto dichiarato nel video e i lotti caricati a catalogo.</p>
+        </div>
+
+        <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
+          <p class="font-bold text-slate-800 mb-1">💼 Fase 4: Contrattazione & Gestione Shock di Mercato</p>
+          <p class="text-slate-600">Inviate gli ordini d'acquisto. Quando scatta lo shock climatico e i produttori alzano i prezzi, negoziate accordi plurimensili o convertite parte del budget verso i prodotti forestali e le esperienze in natura.</p>
+        </div>
+
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 flex justify-between text-[11px] font-bold text-slate-400">
+        <span>Componenti del Team: _____________________________________________</span>
+        <span>Ruoli: Responsabile Acquisti / Sustainability Officer / Content Creator / Analyst</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

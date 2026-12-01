@@ -212,6 +212,8 @@
           <span>Valori UE: <strong id="statQuiz">0/6</strong></span>
           <span>·</span>
           <span>Mostra: <strong id="statWorks">0</strong></span>
+          <span>·</span>
+          <span>Loghi: <strong id="statLogos">0</strong></span>
         </div>
         <button type="button" class="no-print" onclick="speakSummary()">🔊 Ascolta guida</button>
       </div>
@@ -221,7 +223,7 @@
       <button id="tab-corso" class="active" onclick="switchTab('corso')">1. Corso (4 Moduli + Quiz) &amp; Idee Agri-Hub</button>
       <button id="tab-destinazioni" onclick="switchTab('destinazioni')">2. Guida Destinazioni &amp; Tips</button>
       <button id="tab-valori" onclick="switchTab('valori')">3. Valori UE &amp; Role Play</button>
-      <button id="tab-europa" onclick="switchTab('europa')">4. Mostra "Europa è..."</button>
+      <button id="tab-europa" onclick="switchTab('europa')">4. Mostra "Europa è..." &amp; Contest Logo</button>
       <button id="tab-docente" onclick="switchTab('docente')">5. OLS, Monitoraggio &amp; Docente</button>
     </nav>
 
@@ -230,7 +232,8 @@
     <!-- ========================================================= -->
     <section id="panel-corso">
       <div class="subtabs no-print">
-        <button id="csub-moduli" class="active" onclick="switchCorsoSub('moduli')">📚 Moduli Formativi &amp; Quiz di Verifica (4)</button>
+        <button id="csub-moduli" class="active" onclick="switchCorsoSub('moduli')">📚 Moduli Formativi &amp; Quiz (4)</button>
+        <button id="csub-labs" onclick="switchCorsoSub('labs')">🎮 Laboratori Pratici Sperimentati (8)</button>
         <button id="csub-idee" onclick="switchCorsoSub('idee')">💡 Arricchisci Agri-Hub con le tue Idee</button>
       </div>
 
@@ -240,7 +243,7 @@
           <div class="header-top" style="margin-bottom:10px;">
             <div>
               <h2>Corso Preliminare alle Mobilità · Verifica Apprendimento</h2>
-              <p class="muted">Studia i 4 moduli e supera i mini-quiz di verifica (almeno 2 risposte esatte su 3 per modulo) per ottenere il pass di preparazione pre-partenza.</p>
+              <p class="muted">Studia i 4 moduli, svolgi i <strong>Laboratori Pratici Sperimentati</strong> e supera i mini-quiz di verifica (almeno 2 risposte esatte su 3 per modulo) per ottenere il pass di preparazione pre-partenza.</p>
             </div>
             <div class="btn-row">
               <a class="btn-link" href="https://agrihub-pilota.vercel.app/" target="_blank" rel="noopener noreferrer">🌱 Pilota ↗</a>
@@ -262,7 +265,100 @@
         </div>
       </div>
 
-      <!-- Sotto-tab 1B: Laboratorio Co-design Idee per Arricchire Agri-Hub -->
+      <!-- Sotto-tab 1B: 8 Laboratori Pratici Sperimentati (integrati dal Corso Agri-Hub) -->
+      <div id="corso-sub-labs" class="hidden">
+        <div class="card">
+          <div class="header-top" style="margin-bottom:12px;">
+            <div>
+              <h2>🎮 Laboratori Pratici Sperimentati · Corso Agri-Hub</h2>
+              <p class="muted">Tutte le attività interattive già sperimentate in aula con gli studenti — Escape Room, Modelli Europei, Laboratorio VR 360°, Crisis Marketing e Guide di Team — ora integrate nativamente su Vercel e collegate all'archivio <strong>Supabase</strong> del progetto.</p>
+            </div>
+            <span class="tag approved">8 attività attive</span>
+          </div>
+
+          <h3 style="margin:14px 0 8px; color:var(--eu-blue);">🏛️ 1. Mercati all'Ingrosso, Modelli Europei &amp; Sfide del Salento</h3>
+          <div class="grid-3" style="margin-bottom:18px;">
+            <div class="work-card">
+              <div class="header-top"><span class="tag">Modulo 1 · Mercati</span><span class="tag">Polo 10M€</span></div>
+              <h4>🏛️ Best Practices Europee</h4>
+              <p class="muted" style="font-size:13px;">Studio comparato di 4 modelli internazionali (<strong>FloraHolland</strong>, <strong>Mercabarna Barcellona</strong>, <strong>Rungis Parigi</strong>, <strong>New Covent Garden Londra</strong>) applicati al futuro Polo Unificato di Taviano.</p>
+              <div class="btn-row" style="margin-top:auto;">
+                <a class="btn-link primary" href="labs/best-practices.html">Apri Studio Comparato →</a>
+              </div>
+            </div>
+            <div class="work-card">
+              <div class="header-top"><span class="tag">Modulo 1 · Audit</span><span class="tag">19 Schede</span></div>
+              <h4>📋 Piano d'Azione &amp; Audit Studenti</h4>
+              <p class="muted" style="font-size:13px;">Roadmap operativa costruita dalle <strong>19 schede di audit sul campo</strong> degli studenti: criticità dei mercati di Taviano e missioni concrete per la riqualificazione da 10M€.</p>
+              <div class="btn-row" style="margin-top:auto;">
+                <a class="btn-link primary" href="labs/action-plan.html">Apri Roadmap Audit →</a>
+              </div>
+            </div>
+            <div class="work-card">
+              <div class="header-top"><span class="tag">Gamification</span><span class="tag">45 min · 3 Sfide</span></div>
+              <h4>🔐 Escape Room: Le 3 Sfide del Salento</h4>
+              <p class="muted" style="font-size:13px;">Sfida a tempo con <strong>3 prove interattive LearningApps</strong> integrate su territorio, Xylella, filiera agricola e innovazione digitale. Sblocca i codici segreti di squadra!</p>
+              <div class="btn-row" style="margin-top:auto;">
+                <a class="btn-link primary" href="labs/escape-salento.html">Gioca Escape Room →</a>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin:14px 0 8px; color:var(--eu-blue);">🗺️ 2. Marketing Territoriale, Crisis Management &amp; Territorio</h3>
+          <div class="grid-3" style="margin-bottom:18px;">
+            <div class="work-card">
+              <div class="header-top"><span class="tag">Modulo 2 · Marketing</span><span class="tag">4 Stanze</span></div>
+              <h4>🎯 Escape Room Marketing Challenge</h4>
+              <p class="muted" style="font-size:13px;">4 prove operative su <strong>Buyer Persona</strong>, <strong>Framework HREC</strong>, calcolo del <strong>ROAS</strong> e <strong>Storyboard 360°</strong> per la preparazione alle mobilità in Spagna, Portogallo e Irlanda.</p>
+              <div class="btn-row" style="margin-top:auto;">
+                <a class="btn-link primary" href="labs/escape-marketing.html">Avvia Challenge →</a>
+              </div>
+            </div>
+            <div class="work-card">
+              <div class="header-top"><span class="tag">Modulo 2 · Crisis</span><span class="tag approved">Salva su Supabase</span></div>
+              <h4>🍓 Crisis Builder: Emergenza Fragole</h4>
+              <p class="muted" style="font-size:13px;">Simulatore di Crisis Marketing per salvare un raccolto di fragole invenduto: <strong>Landing Page Builder live</strong>, codice embed HTML pronto e <strong>Peer Review SWOT</strong> tra gruppi.</p>
+              <div class="btn-row" style="margin-top:auto;">
+                <a class="btn-link primary" href="labs/crisis-builder.html">Apri Crisis Builder →</a>
+              </div>
+            </div>
+            <div class="work-card">
+              <div class="header-top"><span class="tag">Modulo 2 · Identità</span><span class="tag">3 Tappe</span></div>
+              <h4>🧭 Passaporto del Territorio (Taviano)</h4>
+              <p class="muted" style="font-size:13px;">Mappa culturale delle eccellenze locali: <strong>Ulivo Secolare</strong>, <strong>Mercato Ortofrutticolo Storico</strong> e <strong>Serre Floricole</strong> da raccontare ai partner europei.</p>
+              <div class="btn-row" style="margin-top:auto;">
+                <a class="btn-link primary" href="labs/passaporto.html">Apri Passaporto →</a>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin:14px 0 8px; color:var(--eu-blue);">🤝 3. Inclusione Sensoriale VR 360° &amp; Lavoro di Team</h3>
+          <div class="grid-2">
+            <div class="work-card">
+              <div class="header-top"><span class="tag">Modulo 3 · Inclusione VR</span><span class="tag approved">Salva su Supabase</span></div>
+              <h4>🥽 Laboratorio VR 360° Sensoriale (Pannellum 3D)</h4>
+              <p class="muted" style="font-size:13px;">Ambiente di creazione esperienze immersive a 360° con <strong>viewer 3D Pannellum integrato</strong>, guida rapida all'upload foto equirettangolari e scheda di accessibilità sensoriale per il percorso inclusivo.</p>
+              <div class="btn-row" style="margin-top:auto;">
+                <a class="btn-link primary" href="labs/vr-inclusion.html">Apri Laboratorio VR 360° →</a>
+              </div>
+            </div>
+            <div class="work-card">
+              <div class="header-top"><span class="tag">Teamwork · Stampa PDF</span><span class="tag">3 Scenari Aziendali</span></div>
+              <h4>📄 Guide Operative di Team (Stampabili)</h4>
+              <p class="muted" style="font-size:13px;">Schede di lavoro pronte per la stampa per 3 squadre aziendali: <strong>Oasi Rurale "Il Bosco Rinascente"</strong>, <strong>Tenuta "Radici Antiche"</strong> e <strong>Consorzio "Tavola &amp; Filiera Responsabile"</strong>.</p>
+              <div class="btn-row" style="margin-top:auto;">
+                <a class="btn-link primary" href="labs/guida-team.html">Apri Guide di Team →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="teal-box" style="margin-top:16px;">
+            <strong>☁️ Integrazione automatica con l'Area Docente:</strong> le produzioni inviate dai laboratori <em>VR 360° Sensoriale</em> e <em>Crisis Builder (Campagne + Peer Review SWOT)</em> vengono salvate direttamente su <strong>Supabase</strong> (tabella <code>erasmus_valori_contributi</code>) in coda di moderazione docente e appaiono nel Laboratorio Idee una volta approvate.
+          </div>
+        </div>
+      </div>
+
+      <!-- Sotto-tab 1C: Laboratorio Co-design Idee per Arricchire Agri-Hub -->
       <div id="corso-sub-idee" class="hidden">
         <div class="card">
           <div class="header-top" style="margin-bottom:10px;">
@@ -456,9 +552,15 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 4: PROGETTO CREATIVO & MOSTRA "EUROPA È..."           -->
+    <!-- TAB 4: MOSTRA "EUROPA È..." & CONTEST LOGO PROGETTO       -->
     <!-- ========================================================= -->
     <section id="panel-europa" class="hidden">
+      <div class="subtabs no-print">
+        <button id="esub-mostra" class="active" onclick="switchEuropaSub('mostra')">🎨 Mostra Creativa "Europa è..."</button>
+        <button id="esub-logo" onclick="switchEuropaSub('logo')">🏆 Contest Logo S.A.L.E.N.T.O. 4.0</button>
+      </div>
+
+      <div id="europa-sub-mostra">
       <div class="grid-2">
         <div class="card">
           <h2>Officina Creativa: "Europa è..."</h2>
@@ -533,6 +635,79 @@
           </div>
         </div>
         <div id="europaGallery" class="grid-3"></div>
+      </div>
+      </div>
+
+      <!-- Sotto-tab 4B: CONTEST LOGO UFFICIALE S.A.L.E.N.T.O. 4.0 -->
+      <div id="europa-sub-logo" class="hidden">
+        <div class="card">
+          <div class="header-top" style="margin-bottom:10px;">
+            <div>
+              <h2>🏆 Contest Creativo: Disegna il Logo Ufficiale di S.A.L.E.N.T.O. 4.0</h2>
+              <p class="muted">Aperto a tutte le classi dell'ITE "A. De Viti De Marco" (anche a chi non parte in mobilità!) · Il logo vincitore rappresenterà il progetto in Europa e sulle piattaforme Agri-Hub.</p>
+            </div>
+            <span class="tag approved">Partecipazione Attiva &amp; Disseminazione</span>
+          </div>
+          <div class="example-box">
+            <strong>📋 Regolamento sintetico del Contest:</strong>
+            <ul class="clean">
+              <li><strong>Tema:</strong> unire identità del Salento / Agricoltura 4.0 (ulivo, garofano di Taviano, IA, QR), Realtà Immersiva, Inclusione ed Europa.</li>
+              <li><strong>Formato:</strong> carica un'immagine PNG, JPG, WebP o SVG (fatta con Canva, Illustrator, tablet o foto pulita di un disegno su carta). Il sito la ridimensiona automaticamente in formato leggero!</li>
+              <li><strong>Visibilità UE:</strong> il logo del progetto sarà <em>affiancato</em> (mai sostituito o sovrapposto) all'emblema ufficiale "Finanziato dall'Unione europea".</li>
+              <li><strong>Votazione e Premio:</strong> dopo la verifica del docente, la comunità scolastica e i partner europei votano il preferito. Al vincitore attestato ufficiale consegnato da Dirigente Scolastico e Comune di Taviano!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>📤 Invia la tua proposta di Logo</h3>
+            <p class="muted">Usa solo nome del gruppo/classe o nickname (privacy minori GDPR). Ogni proposta entra in moderazione docente prima di apparire in galleria.</p>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+              <label class="field">Nome / Motto del Logo
+                <input id="logoTitle" type="text" maxlength="120" placeholder="Es. Radici Digitali d'Europa" />
+              </label>
+              <label class="field">Autore / Classe / Gruppo (no cognomi minori)
+                <input id="logoAuthor" type="text" maxlength="80" placeholder="Es. Classe 3B Turismo · Team Creativo" />
+              </label>
+              <label class="field">File immagine Logo (PNG, JPG, WebP o SVG)
+                <input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="handleLogoFile(event)" />
+              </label>
+              <label class="field">Spiegazione del concetto grafico (cosa rappresentano simboli e colori?)
+                <textarea id="logoDesc" rows="3" maxlength="1000" placeholder="Es. Le foglie d'ulivo si trasformano in un circuito digitale con le 12 stelle europee e i colori caldi del Salento..."></textarea>
+              </label>
+              <div id="logoMsg" class="feedback hidden"></div>
+              <div style="text-align:right;">
+                <button id="btnSaveLogo" type="button" class="primary" onclick="saveLogoProposal()">🏆 Invia proposta al Contest</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <h3>👁️ Anteprima Logo (formato 400×400 ottimizzato)</h3>
+              <p class="muted" style="margin-bottom:12px;">Verifica che il logo sia chiaro, centrato e leggibile anche in formato ridotto (per Europass e sito).</p>
+              <div id="logoPreviewBox" style="width:100%; max-width:290px; aspect-ratio:1/1; margin:0 auto; border:2px dashed var(--border); border-radius:14px; background:#FAFCFF; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:10px; text-align:center; color:var(--muted); font-size:13px;">
+                Nessuna immagine caricata ancora.<br/>Seleziona un file PNG, JPG o SVG a sinistra.
+              </div>
+            </div>
+            <p id="logoSizeHint" class="muted" style="text-align:center; font-size:12px; margin-top:10px;"></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="header-top" style="margin-bottom:12px;">
+            <div>
+              <h3>🗳️ Galleria &amp; Classifica Contest Logo (1 voto per dispositivo)</h3>
+              <p class="muted">Esplora i loghi approvati e vota il tuo preferito per rappresentare S.A.L.E.N.T.O. 4.0!</p>
+            </div>
+            <div class="btn-row">
+              <span id="logoCountTag" class="tag">0 loghi in gara</span>
+              <button type="button" class="no-print" onclick="loadRemoteContributions()">↻ Aggiorna classifica</button>
+            </div>
+          </div>
+          <div id="logoGallery" class="grid-3"></div>
+        </div>
       </div>
     </section>
 
@@ -640,6 +815,10 @@
           'Osservare in Spagna/Portogallo come si usano sensori IoT, dati meteo e IA per prevedere la domanda e ridurre gli sprechi.',
           'Annotare almeno 2 processi logistici replicabili nei mercati di Taviano e proporli nel Laboratorio Idee Agri-Hub.'
         ],
+        labs: [
+          { label: '🏛️ Best Practices Europee (Polo 10M€)', url: 'labs/best-practices.html' },
+          { label: '📋 Piano d\'Azione (19 Schede Audit)', url: 'labs/action-plan.html' }
+        ],
         quiz: [
           {
             q: 'A cosa serve l\'indice satellitare Copernicus NDVI presente su Agri-Hub Pilota?',
@@ -680,6 +859,11 @@
         mission: [
           'Studiare in Irlanda e Portogallo storyboard 360°, contenuti AR/VR e strategie di turismo digitale bilingue.',
           'Proporre una nuova tappa QR o un prototipo immersivo nel Laboratorio Idee per Agri-Hub Esperienze.'
+        ],
+        labs: [
+          { label: '🎯 Escape Room Marketing (ROAS & 360°)', url: 'labs/escape-marketing.html' },
+          { label: '🍓 Crisis Builder: Emergenza Fragole', url: 'labs/crisis-builder.html' },
+          { label: '🧭 Passaporto del Territorio (Taviano)', url: 'labs/passaporto.html' }
         ],
         quiz: [
           {
@@ -722,6 +906,9 @@
           'Per il flusso protetto Portogallo (7 gg Blended): usare Agri-Hub Inclusione nella fase virtuale pre-partenza per familiarizzare con le routine.',
           'Segnalare nel Laboratorio Idee nuove funzioni accessibili osservate durante gli stage europei.'
         ],
+        labs: [
+          { label: '🥽 Laboratorio VR 360° Sensoriale (Pannellum 3D)', url: 'labs/vr-inclusion.html' }
+        ],
         quiz: [
           {
             q: 'Qual è il principio alla base della "Modalità Calma" e della "Lettura Facile" su Agri-Hub Inclusione?',
@@ -762,6 +949,10 @@
         mission: [
           'Completare tutte le 8 voci della Check-list Pre-Partenza nel Tab 2.',
           'Esercitarsi con il mini-frasario audio del proprio Paese di destinazione e completare il test OLS.'
+        ],
+        labs: [
+          { label: '🔐 Escape Room: Le 3 Sfide del Salento', url: 'labs/escape-salento.html' },
+          { label: '📄 Guide Operative di Team (PDF)', url: 'labs/guida-team.html' }
         ],
         quiz: [
           {
@@ -940,9 +1131,12 @@
     // STATE & SUPABASE
     // =========================================================================
     const TABLE = 'erasmus_valori_contributi';
+    const LOGO_TABLE = 'erasmus_logo_contest';
     let sbConfig = { url: '', key: '', online: false };
     let authSession = { token: '', email: '' };
     let remoteRows = [];
+    let remoteLogos = [];
+    let pendingLogoDataUrl = '';
 
     let state = {
       activeCourseId: 'mercati',
@@ -953,7 +1147,8 @@
       currentCardId: 'dignita',
       quizIdx: 0, quizSolved: {},
       rpIdx: 0, rpSolved: {},
-      localIdeas: [], localStories: [], localWorks: [],
+      localIdeas: [], localStories: [], localWorks: [], localLogos: [],
+      votedLogoId: '',
       selectedEuValues: ['Dignità Umana', 'Uguaglianza'],
       easyRead: false, calm: false
     };
@@ -985,6 +1180,10 @@
     function getActiveIdeas() { return sbConfig.online ? remoteRows.filter(r => r.tipo === 'idea_agrihub' && r.approvato) : state.localIdeas; }
     function getActiveStories() { return sbConfig.online ? remoteRows.filter(r => r.tipo === 'storia' && r.approvato) : state.localStories; }
     function getActiveWorks() { return sbConfig.online ? remoteRows.filter(r => r.tipo === 'europa_e' && r.approvato) : state.localWorks; }
+    function getActiveLogos() {
+      const list = sbConfig.online ? remoteLogos.filter(l => l.approvato) : state.localLogos;
+      return [...list].sort((a, b) => (b.voti || 0) - (a.voti || 0));
+    }
 
     function updateStats() {
       let passedMods = 0, totalCorrect = 0, totalQs = 0;
@@ -997,6 +1196,7 @@
       const chkDone = Object.values(state.checklist).filter(Boolean).length;
       const ideas = getActiveIdeas();
       const works = getActiveWorks();
+      const logos = getActiveLogos();
 
       document.getElementById('statCourse').textContent = `${passedMods}/${COURSE_MODULES.length}`;
       document.getElementById('statCoursePts').textContent = `${totalCorrect}/${totalQs}`;
@@ -1004,12 +1204,14 @@
       document.getElementById('statChecklist').textContent = `${chkDone}/${CHECKLIST_ITEMS.length}`;
       document.getElementById('statQuiz').textContent = `${Object.values(state.quizSolved).filter(Boolean).length}/${QUIZ_ITEMS.length}`;
       document.getElementById('statWorks').textContent = `${works.length}`;
+      document.getElementById('statLogos').textContent = `${logos.length}`;
 
       const pctCourse = Math.round((passedMods / COURSE_MODULES.length) * 100);
       document.getElementById('courseProgressLabel').textContent = `${passedMods} di ${COURSE_MODULES.length} moduli superati (${pctCourse}%)`;
       document.getElementById('courseProgressBar').style.width = `${pctCourse}%`;
 
       document.getElementById('galleryCount').textContent = `${works.length} ${works.length === 1 ? 'opera' : 'opere'}`;
+      document.getElementById('logoCountTag').textContent = `${logos.length} ${logos.length === 1 ? 'logo in gara' : 'loghi in gara'}`;
       document.getElementById('checklistBadge').textContent = `${chkDone}/${CHECKLIST_ITEMS.length} completate`;
       document.getElementById('checklistBar').style.width = `${Math.round((chkDone / CHECKLIST_ITEMS.length) * 100)}%`;
     }
@@ -1034,19 +1236,22 @@
       badge.className = 'status-badge local';
       badge.textContent = '○ Modalità Locale (Offline / LIM)';
       updateTeacherUI();
-      renderIdeas(); renderStories(); renderEuropaGallery(); updateStats();
+      renderIdeas(); renderStories(); renderEuropaGallery(); renderLogoGallery(); updateStats();
     }
 
     async function loadRemoteContributions() {
-      if (!sbConfig.online) { renderIdeas(); renderStories(); renderEuropaGallery(); updateStats(); return; }
+      if (!sbConfig.online) { renderIdeas(); renderStories(); renderEuropaGallery(); renderLogoGallery(); updateStats(); return; }
+      const headers = { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token || sbConfig.key}` };
       try {
-        const res = await fetch(`${sbConfig.url}/rest/v1/${TABLE}?select=*&order=created_at.desc&limit=200`, {
-          headers: { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token || sbConfig.key}` }
-        });
-        if (res.status === 401 && authSession.token) { teacherLogout(); return; }
-        if (res.ok) remoteRows = await res.json();
+        const [r1, r2] = await Promise.all([
+          fetch(`${sbConfig.url}/rest/v1/${TABLE}?select=*&order=created_at.desc&limit=200`, { headers }),
+          fetch(`${sbConfig.url}/rest/v1/${LOGO_TABLE}?select=*&order=voti.desc,created_at.desc&limit=100`, { headers })
+        ]);
+        if ((r1.status === 401 || r2.status === 401) && authSession.token) { teacherLogout(); return; }
+        if (r1.ok) remoteRows = await r1.json();
+        if (r2.ok) remoteLogos = await r2.json();
       } catch (e) {}
-      renderIdeas(); renderStories(); renderEuropaGallery(); renderModerationList(); updateStats();
+      renderIdeas(); renderStories(); renderEuropaGallery(); renderLogoGallery(); renderModerationList(); updateStats();
     }
 
     function showMsg(elId, type, text) {
@@ -1062,7 +1267,7 @@
       });
     }
     function switchCorsoSub(sub) {
-      ['moduli', 'idee'].forEach(s => {
+      ['moduli', 'labs', 'idee'].forEach(s => {
         document.getElementById('corso-sub-' + s).classList.toggle('hidden', s !== sub);
         document.getElementById('csub-' + s).classList.toggle('active', s === sub);
       });
@@ -1071,6 +1276,12 @@
       ['carte', 'roleplay'].forEach(s => {
         document.getElementById('valori-sub-' + s).classList.toggle('hidden', s !== sub);
         document.getElementById('sub-' + s).classList.toggle('active', s === sub);
+      });
+    }
+    function switchEuropaSub(sub) {
+      ['mostra', 'logo'].forEach(s => {
+        document.getElementById('europa-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('esub-' + s).classList.toggle('active', s === sub);
       });
     }
 
@@ -1093,7 +1304,7 @@
       u.lang = lang; u.rate = state.easyRead ? 0.86 : 0.96;
       window.speechSynthesis.speak(u);
     }
-    function speakSummary() { speakText('Benvenuti nell\'Hub formativo Salento 4 punto zero. Completa i quattro moduli con i quiz di verifica, proponi nuove idee per le piattaforme Agri-Hub, consulta la guida su Spagna, Portogallo e Irlanda e partecipa ai laboratori sui valori europei.'); }
+    function speakSummary() { speakText('Benvenuti nell\'Hub formativo Salento 4 punto zero. Completa i quattro moduli con i quiz di verifica, esplora gli otto laboratori pratici sperimentati, proponi nuove idee per le piattaforme Agri-Hub e consulta la guida su Spagna, Portogallo e Irlanda.'); }
     function speakCurrentCard() { const c = EU_VALUES.find(v => v.id === state.currentCardId); if (c) speakText(`${c.name}. ${state.easyRead ? c.easy : c.short}. ${c.example}`); }
 
     // =========================================================================
@@ -1142,6 +1353,17 @@
           <strong>🎯 Missione operativa per lo stage estero:</strong>
           <ul class="clean">${m.mission.map(p => `<li>${p}</li>`).join('')}</ul>
         </div>
+        ${(m.labs && m.labs.length) ? `
+          <div class="detail-box" style="margin-top:12px; background:#f8fafc;">
+            <div class="header-top" style="margin-bottom:8px;">
+              <strong>🎮 Laboratori pratici collegati a questo modulo:</strong>
+              <button type="button" onclick="switchCorsoSub('labs')">Vedi tutti gli 8 laboratori →</button>
+            </div>
+            <div class="btn-row">
+              ${m.labs.map(l => `<a class="btn-link primary" href="${l.url}">${l.label} →</a>`).join('')}
+            </div>
+          </div>
+        ` : ''}
 
         <div class="quiz-card">
           <div class="header-top">
@@ -1536,7 +1758,151 @@
     }
 
     // =========================================================================
-    // TAB 5: AREA DOCENTE (MODERAZIONE TUTTI I 3 TIPI: IDEE, STORIE, EUROPA È)
+    // TAB 4B: CONTEST LOGO S.A.L.E.N.T.O. 4.0 (UPLOAD, COMPRESSIONE, VOTO)
+    // =========================================================================
+    function handleLogoFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 400;
+          const canvas = document.createElement('canvas');
+          canvas.width = maxDim;
+          canvas.height = maxDim;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, maxDim, maxDim);
+          const scale = Math.min((maxDim - 24) / img.width, (maxDim - 24) / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (maxDim - w) / 2, (maxDim - h) / 2, w, h);
+          pendingLogoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('logoPreviewBox').innerHTML = `<img src="${pendingLogoDataUrl}" alt="Anteprima Logo" style="width:100%; height:100%; object-fit:contain; border-radius:10px;" />`;
+          const kb = Math.round((pendingLogoDataUrl.length * 3) / 4 / 1024);
+          document.getElementById('logoSizeHint').textContent = `Immagine pronta e ottimizzata (${kb} KB · 400×400 px)`;
+        };
+        img.onerror = () => showMsg('logoMsg', 'err', 'Formato immagine non leggibile. Usa PNG, JPG, WebP o SVG.');
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveLogoProposal() {
+      const titolo = document.getElementById('logoTitle').value.trim();
+      const autore_classe = document.getElementById('logoAuthor').value.trim() || 'Team Creativo ITE';
+      const descrizione = document.getElementById('logoDesc').value.trim();
+      if (titolo.length < 2) { showMsg('logoMsg', 'warn', 'Inserisci il nome o motto del logo (min. 2 caratteri).'); return; }
+      if (!pendingLogoDataUrl) { showMsg('logoMsg', 'warn', 'Carica prima un file immagine (PNG, JPG, WebP o SVG).'); return; }
+      if (descrizione.length < 5) { showMsg('logoMsg', 'warn', 'Aggiungi una breve spiegazione del logo (min. 5 caratteri).'); return; }
+
+      if (sbConfig.online) {
+        const btn = document.getElementById('btnSaveLogo'); btn.disabled = true;
+        try {
+          const res = await fetch(`${sbConfig.url}/rest/v1/${LOGO_TABLE}`, {
+            method: 'POST',
+            headers: { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token || sbConfig.key}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+            body: JSON.stringify({
+              titolo, autore_classe, descrizione,
+              immagine_data: pendingLogoDataUrl,
+              voti: 0,
+              approvato: Boolean(authSession.token)
+            })
+          });
+          if (!res.ok) throw new Error('Errore Supabase');
+          resetLogoForm();
+          showMsg('logoMsg', 'ok', authSession.token ? '✅ Logo pubblicato subito nel Contest!' : '✅ Proposta inviata! Sarà visibile per la votazione appena approvata dal docente.');
+          await loadRemoteContributions();
+        } catch (e) {
+          showMsg('logoMsg', 'err', 'Errore durante l\'invio su Supabase. Assicurati di aver eseguito il nuovo supabase_schema.sql (con erasmus_logo_contest).');
+        } finally { btn.disabled = false; }
+      } else {
+        state.localLogos.unshift({
+          id: String(Date.now()), titolo, autore_classe, descrizione,
+          immagine_data: pendingLogoDataUrl, voti: 0, approvato: true, created_at: new Date().toISOString()
+        });
+        resetLogoForm();
+        persist(); renderLogoGallery();
+        showMsg('logoMsg', 'ok', '✅ Logo aggiunto alla Galleria Contest locale!');
+      }
+    }
+
+    function resetLogoForm() {
+      pendingLogoDataUrl = '';
+      document.getElementById('logoTitle').value = '';
+      document.getElementById('logoDesc').value = '';
+      document.getElementById('logoFile').value = '';
+      document.getElementById('logoPreviewBox').innerHTML = 'Nessuna immagine caricata ancora.<br/>Seleziona un file PNG, JPG o SVG a sinistra.';
+      document.getElementById('logoSizeHint').textContent = '';
+    }
+
+    async function voteLogo(id) {
+      if (state.votedLogoId) return;
+      state.votedLogoId = id;
+      persist();
+      if (sbConfig.online) {
+        try {
+          await fetch(`${sbConfig.url}/rest/v1/rpc/vota_logo_erasmus`, {
+            method: 'POST',
+            headers: { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token || sbConfig.key}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ target_id: id })
+          });
+          await loadRemoteContributions();
+        } catch (e) {}
+      } else {
+        const target = state.localLogos.find(l => l.id === id);
+        if (target) target.voti = (target.voti || 0) + 1;
+        persist(); renderLogoGallery();
+      }
+    }
+
+    function deleteLocalLogo(id) {
+      state.localLogos = state.localLogos.filter(l => l.id !== id);
+      if (state.votedLogoId === id) state.votedLogoId = '';
+      persist(); renderLogoGallery();
+    }
+
+    function renderLogoGallery() {
+      const box = document.getElementById('logoGallery');
+      const items = getActiveLogos();
+      if (!items.length) {
+        box.innerHTML = '<p class="muted">Nessun logo approvato in gara ancora. Invia la prima proposta qui sopra!</p>';
+        return;
+      }
+      box.innerHTML = items.map((l, idx) => {
+        const votedThis = state.votedLogoId === l.id;
+        const alreadyVoted = Boolean(state.votedLogoId);
+        const rankBadge = idx === 0 && (l.voti || 0) > 0 ? '🥇 In testa' : `#${idx + 1}`;
+        return `
+          <div class="detail-box" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <div class="header-top" style="margin-bottom:8px;">
+                <span class="tag ${idx === 0 && (l.voti || 0) > 0 ? 'approved' : ''}">${rankBadge}</span>
+                <div class="btn-row">
+                  <span class="tag">❤️ ${l.voti || 0} ${l.voti === 1 ? 'voto' : 'voti'}</span>
+                  ${!sbConfig.online ? `<button type="button" class="no-print" onclick="deleteLocalLogo('${esc(l.id)}')">✕</button>` : ''}
+                </div>
+              </div>
+              <div style="width:100%; aspect-ratio:1/1; background:#fff; border:1px solid var(--border); border-radius:10px; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:8px;">
+                <img src="${l.immagine_data}" alt="${esc(l.titolo)}" style="max-width:100%; max-height:100%; object-fit:contain;" />
+              </div>
+              <h3 style="margin:10px 0 4px;">${esc(l.titolo)}</h3>
+              <p class="muted" style="font-size:13px;">${esc(l.descrizione)}</p>
+              <p class="muted" style="font-size:12px; margin-top:6px;"><strong>${esc(l.autore_classe)}</strong></p>
+            </div>
+            <div>
+              <button type="button" class="${votedThis ? 'success' : 'primary'}" style="width:100%; justify-content:center;" ${alreadyVoted ? 'disabled' : ''} onclick="voteLogo('${esc(l.id)}')">
+                ${votedThis ? '✓ Hai votato questo logo!' : (alreadyVoted ? 'Voto già espresso' : '❤️ Vota questo logo')}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 5: AREA DOCENTE (MODERAZIONE IDEE, STORIE, EUROPA È & LOGHI)
     // =========================================================================
     function updateTeacherUI() {
       const tag = document.getElementById('teacherStatusTag');
@@ -1572,17 +1938,17 @@
       finally { btn.disabled = false; }
     }
     function teacherLogout() { authSession = { token: '', email: '' }; sessionStorage.removeItem('salento40_teacher_auth'); updateTeacherUI(); loadRemoteContributions(); }
-    async function toggleApprove(id, nextVal) {
+    async function toggleApprove(tableName, id, nextVal) {
       if (!authSession.token) return;
-      await fetch(`${sbConfig.url}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(id)}`, {
+      await fetch(`${sbConfig.url}/rest/v1/${tableName}?id=eq.${encodeURIComponent(id)}`, {
         method: 'PATCH', headers: { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
         body: JSON.stringify({ approvato: nextVal })
       });
       await loadRemoteContributions();
     }
-    async function deleteRemote(id) {
+    async function deleteRemote(tableName, id) {
       if (!authSession.token) return;
-      await fetch(`${sbConfig.url}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(id)}`, {
+      await fetch(`${sbConfig.url}/rest/v1/${tableName}?id=eq.${encodeURIComponent(id)}`, {
         method: 'DELETE', headers: { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token}` }
       });
       await loadRemoteContributions();
@@ -1590,9 +1956,29 @@
     function renderModerationList() {
       const box = document.getElementById('moderationList');
       if (!authSession.token) return;
-      if (!remoteRows.length) { box.innerHTML = '<p class="muted">Nessun contributo presente su Supabase al momento.</p>'; return; }
+      if (!remoteRows.length && !remoteLogos.length) { box.innerHTML = '<p class="muted">Nessun contributo o logo presente su Supabase al momento.</p>'; return; }
       const typeLabel = t => t === 'idea_agrihub' ? '💡 Idea Agri-Hub' : (t === 'storia' ? '🃏 Storia Valori UE' : '🎨 Mostra Europa è...');
-      box.innerHTML = remoteRows.map(r => `
+      const logoCards = remoteLogos.map(l => `
+        <div class="detail-box" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <div class="header-top">
+              <span class="tag ${l.approvato ? 'approved' : 'pending'}">${l.approvato ? '✓ Approvato' : '⏳ In attesa'}</span>
+              <span class="tag">🏆 Contest Logo · ❤️ ${l.voti || 0}</span>
+            </div>
+            <div style="margin:8px 0; width:120px; height:120px; background:#fff; border:1px solid var(--border); border-radius:8px; overflow:hidden; padding:4px;">
+              <img src="${l.immagine_data}" alt="${esc(l.titolo)}" style="width:100%; height:100%; object-fit:contain;" />
+            </div>
+            <h3 style="margin:4px 0;">${esc(l.titolo)}</h3>
+            <p class="muted">${esc(l.descrizione)}</p>
+            <p class="muted" style="font-size:12px; margin-top:4px;">${esc(l.autore_classe)} · ${new Date(l.created_at).toLocaleDateString('it-IT')}</p>
+          </div>
+          <div class="btn-row">
+            ${l.approvato ? `<button type="button" onclick="toggleApprove('${LOGO_TABLE}','${esc(l.id)}', false)">Nascondi</button>` : `<button type="button" class="success" onclick="toggleApprove('${LOGO_TABLE}','${esc(l.id)}', true)">✓ Approva Logo</button>`}
+            <button type="button" class="danger" onclick="deleteRemote('${LOGO_TABLE}','${esc(l.id)}')">Elimina</button>
+          </div>
+        </div>
+      `);
+      const textCards = remoteRows.map(r => `
         <div class="detail-box" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
           <div>
             <div class="header-top">
@@ -1604,24 +1990,26 @@
             <p class="muted" style="font-size:12px; margin-top:6px;">${esc(r.autore_gruppo)} · ${esc(r.flusso)} · ${new Date(r.created_at).toLocaleDateString('it-IT')}</p>
           </div>
           <div class="btn-row">
-            ${r.approvato ? `<button type="button" onclick="toggleApprove('${esc(r.id)}', false)">Nascondi</button>` : `<button type="button" class="success" onclick="toggleApprove('${esc(r.id)}', true)">✓ Approva</button>`}
-            <button type="button" class="danger" onclick="deleteRemote('${esc(r.id)}')">Elimina</button>
+            ${r.approvato ? `<button type="button" onclick="toggleApprove('${TABLE}','${esc(r.id)}', false)">Nascondi</button>` : `<button type="button" class="success" onclick="toggleApprove('${TABLE}','${esc(r.id)}', true)">✓ Approva</button>`}
+            <button type="button" class="danger" onclick="deleteRemote('${TABLE}','${esc(r.id)}')">Elimina</button>
           </div>
         </div>
-      `).join('');
+      `);
+      box.innerHTML = [...logoCards, ...textCards].join('');
     }
 
     function exportReport() {
       const ideas = getActiveIdeas();
       const stories = getActiveStories();
       const works = getActiveWorks();
+      const logos = getActiveLogos();
       const modSummary = COURSE_MODULES.map(m => {
         const sc = getModuleScore(m);
         return `   - ${m.badge} (${m.title}): ${sc.correct}/${sc.total} risposte esatte [${sc.passed ? 'SUPERATO' : 'IN CORSO'}]`;
       });
       const chkDone = Object.values(state.checklist).filter(Boolean).length;
       const lines = [
-        'VERBALE ATTIVITÀ – CORSO PRE-PARTENZA, CO-DESIGN AGRI-HUB E VALORI EUROPEI',
+        'VERBALE ATTIVITÀ – CORSO PRE-PARTENZA, CO-DESIGN AGRI-HUB, VALORI UE & CONTEST LOGO',
         'Progetto Erasmus+ KA122-VET "S.A.L.E.N.T.O. 4.0" (Form ID: KA122-VET-BB856F22)',
         'ITE "A. De Viti De Marco" – Casarano (LE) | Data: ' + new Date().toLocaleDateString('it-IT'),
         'Archivio: ' + (sbConfig.online ? 'Supabase Agri-Hub (condiviso)' : 'Locale (aula/LIM)'),
@@ -1636,22 +2024,34 @@
         ...stories.map(s => `   - [${s.titolo}] (${s.autore_gruppo}, ${s.flusso}): ${s.testo}`),
         `6. OPERE MOSTRA "EUROPA È..." (${works.length}):`,
         ...works.map(w => `   - [${w.formato}] "Europa è... ${w.titolo}" – ${w.autore_gruppo} (${w.flusso}) | Valori: ${(w.valori_ue || []).join(', ')}\n     Testo: ${w.testo}`),
+        `7. CONTEST LOGO UFFICIALE S.A.L.E.N.T.O. 4.0 (${logos.length} loghi in gara):`,
+        ...logos.map((l, idx) => `   - #${idx + 1} "${l.titolo}" (${l.autore_classe}) – ${l.voti || 0} voti | Concetto: ${l.descrizione}`),
         '========================================================================',
         'Evidenza per la Cartella 08 (Preparazione, Disseminazione & Valori UE) – Archivio INAPP.'
       ];
       const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'Evidenza_INAPP_Corso_e_Valori_SALENTO_4.0.txt'; a.click();
+      const a = document.createElement('a'); a.href = url; a.download = 'Evidenza_INAPP_SALENTO_4.0_Completa.txt'; a.click();
       URL.revokeObjectURL(url);
     }
 
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])); }
 
+    function applyRouteHash() {
+      const h = (window.location.hash || '').toLowerCase();
+      if (h === '#labs') { switchTab('corso'); switchCorsoSub('labs'); }
+      else if (h === '#idee') { switchTab('corso'); switchCorsoSub('idee'); }
+      else if (h === '#logo') { switchTab('europa'); switchEuropaSub('logo'); }
+      else if (h === '#destinazioni') { switchTab('destinazioni'); }
+    }
+
     if (state.easyRead) { document.body.classList.add('easy-read'); document.getElementById('btnEasyRead').classList.add('active-toggle'); }
     if (state.calm) { document.body.classList.add('calm-mode'); document.getElementById('btnCalm').classList.add('active-toggle'); }
     renderCourse(); renderIdeas(); renderDestinations(); renderChecklist();
     renderCards(); selectCard(state.currentCardId || 'dignita');
-    renderQuiz(); renderRolePlay(); renderEuValueChecks(); updatePosterPreview();
+    renderQuiz(); renderRolePlay(); renderEuValueChecks(); updatePosterPreview(); renderLogoGallery();
+    applyRouteHash();
+    window.addEventListener('hashchange', applyRouteHash);
     initSupabase();
   </script>
 </body>

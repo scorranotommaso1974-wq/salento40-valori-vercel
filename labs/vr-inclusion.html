@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agri-Inclusion: Percorsi Sensoriali VR/AR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Viewer Panorama 360 Open Source (Pannellum) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Fredoka', sans-serif; background-color: #0b1329; color: #f8fafc; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    #panorama-preview { width: 100%; height: 380px; border-radius: 1.5rem; }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+  <!-- HEADER -->
+  <header class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4 bg-slate-900/90 border border-slate-800 p-4 md:p-6 rounded-3xl shadow-xl mb-8">
+    <div class="flex items-center gap-3">
+      <span class="text-3xl">🌿🥽</span>
+      <div>
+        <h1 class="text-xl font-black text-emerald-400 uppercase tracking-tight">Agri-Inclusion: Laboratorio VR 360°</h1>
+        <p class="text-xs text-slate-400">Crea percorsi sensoriali ed esperienziali per valorizzare il territorio</p>
+      </div>
+    </div>
+    <a href="/#labs" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition">
+      ← Dashboard Corso
+    </a>
+  </header>
+
+  <main class="max-w-6xl mx-auto space-y-8">
+
+    <!-- ISTRUZIONI OPERATIVE DETTAGLIATE -->
+    <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
+          <span>📖</span> Come Caricare la Tua Foto Panoramica (Guida Rapida)
+        </h2>
+        <a href="https://it.imgbb.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition flex items-center gap-1 shadow-md">
+          Apri ImgBB ↗
+        </a>
+      </div>
+
+      <!-- STEP BY STEP CARDS -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+        
+        <!-- Passo 1 -->
+        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-amber-950 text-amber-400 font-bold px-2 py-0.5 rounded-full uppercase text-[10px]">Passo 1</span>
+              <span class="text-lg">📱</span>
+            </div>
+            <h3 class="font-bold text-white text-sm mb-1">Prepara la Foto</h3>
+            <p class="text-slate-400 leading-relaxed">
+              Assicurati di avere sullo smartphone o sul PC la foto panoramica o a 360° scattata sul campo.
+            </p>
+          </div>
+          <span class="text-[11px] text-slate-500 italic mt-3">Formato .jpg / .jpeg</span>
+        </div>
+
+        <!-- Passo 2 -->
+        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-blue-950 text-blue-400 font-bold px-2 py-0.5 rounded-full uppercase text-[10px]">Passo 2</span>
+              <span class="text-lg">☁️</span>
+            </div>
+            <h3 class="font-bold text-white text-sm mb-1">Carica su ImgBB</h3>
+            <p class="text-slate-400 leading-relaxed">
+              Vai su <a href="https://it.imgbb.com/" target="_blank" class="text-amber-400 font-bold hover:underline">it.imgbb.com</a>, clicca <b>"Inizia a caricare"</b> e seleziona l'immagine.
+            </p>
+          </div>
+          <span class="text-[11px] text-slate-500 italic mt-3">Nessuna registrazione richiesta</span>
+        </div>
+
+        <!-- Passo 3 (ATTENZIONE AL LINK DIRETTO) -->
+        <div class="bg-slate-950 p-4 rounded-2xl border-2 border-emerald-500/40 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-emerald-950 text-emerald-400 font-bold px-2 py-0.5 rounded-full uppercase text-[10px]">Passo 3 (Importante)</span>
+              <span class="text-lg">🔗</span>
+            </div>
+            <h3 class="font-bold text-emerald-300 text-sm mb-1">Copia "Link Diretto"</h3>
+            <p class="text-slate-300 leading-relaxed">
+              Dopo il caricamento, apri il menu a tendina sotto la foto e seleziona <b>"Link diretti"</b> (deve terminare con <code>.jpg</code> o <code>.png</code>).
+            </p>
+          </div>
+          <span class="text-[11px] text-emerald-400 font-bold mt-3">Es: https://i.ibb.co/.../foto.jpg</span>
+        </div>
+
+        <!-- Passo 4 -->
+        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-purple-950 text-purple-400 font-bold px-2 py-0.5 rounded-full uppercase text-[10px]">Passo 4</span>
+              <span class="text-lg">🚀</span>
+            </div>
+            <h3 class="font-bold text-white text-sm mb-1">Incolla e Testa</h3>
+            <p class="text-slate-400 leading-relaxed">
+              Incolla il link nel box qui sotto: vedrai immediatamente la sfera 3D navigabile prendere vita a destra!
+            </p>
+          </div>
+          <span class="text-[11px] text-slate-500 italic mt-3">Verifica prima di inviare</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FORM INSERIMENTO & VIEWER 360 -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Modulo Dati del Gruppo -->
+      <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4 text-xs">
+        <h3 class="text-base font-black text-emerald-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+          <span>📝</span> Scheda Esperienza Sensoriale
+        </h3>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Gruppo / Studenti:</label>
+          <input type="text" id="vr-gruppo" required placeholder="Es. Team 2 - Lecci & Macchia" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-emerald-500">
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Titolo dell'Area / Contrada:</label>
+          <input type="text" id="vr-titolo" required placeholder="Es. Sentiero degli Ulivi Monumentali - Taviano" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-emerald-500">
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Link Diretto ImgBB (o Drive):</label>
+          <input type="url" id="vr-url" required oninput="handleUrlInput()" placeholder="https://i.ibb.co/..." class="mono w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-emerald-500">
+          <p id="url-status" class="text-[10px] text-slate-400 mt-1 italic">Incolla il link diretto per caricare l'anteprima 360°</p>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Descrizione Sensoriale Inclusiva (Tatto, Suoni, Odori):</label>
+          <textarea id="vr-desc" rows="3" placeholder="Descrivi il percorso per chi non può vederlo: la ruvidità del tronco, l'odore di terra bagnata o di rosmarino, i suoni del vento..." class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <button type="button" onclick="submitVRExperience()" id="btn-vr-submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-black uppercase tracking-wider rounded-xl transition shadow-lg text-xs">
+          Salva Percorso Inclusivo 🌾
+        </button>
+      </div>
+
+      <!-- Simulatore Sfera 360 Interattivo -->
+      <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="text-base font-black text-amber-400 uppercase tracking-wider">Simulatore Sfera VR 360°</h3>
+            <span class="text-[10px] text-slate-400 bg-slate-950 px-2.5 py-1 rounded-full border border-slate-800">
+              Trascina con il mouse o ruota lo smartphone
+            </span>
+          </div>
+          <div id="panorama-preview"></div>
+        </div>
+        <p class="text-[11px] text-slate-400 italic mt-3 text-center">
+          💡 <b>Suggerimento didattico:</b> Naviga l'immagine per verificare che la luce sia uniforme e che il punto di vista sia immersivo e accessibile.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- LOGICA JAVASCRIPT & VIEWER -->
+  <script>
+    // Inizializzazione Pannellum Viewer con immagine panorama demo
+    let viewer = null;
+    
+    window.addEventListener('load', function() {
+      initViewer('https://pannellum.org/images/alma.jpg');
+    });
+
+    function initViewer(imageUrl) {
+      if (viewer) {
+        try { viewer.destroy(); } catch(e) {}
+      }
+      viewer = pannellum.viewer('panorama-preview', {
+        type: 'equirectangular',
+        panorama: imageUrl,
+        autoLoad: true,
+        autoRotate: -1.5,
+        compass: false,
+        showZoomCtrl: false,
+        hfov: 100
+      });
+    }
+
+    // Risolutore intelligente degli URL: pulisce e adatta sia ImgBB che Drive
+    function cleanImageUrl(rawUrl) {
+      if (!rawUrl) return "";
+      let url = rawUrl.trim();
+
+      // Caso Google Drive (converte ID in visualizzatore diretto)
+      const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return "https://lh3.googleusercontent.com/d/" + driveMatch[1];
+      }
+
+      return url;
+    }
+
+    // Gestione input in tempo reale con feedback
+    function handleUrlInput() {
+      const input = document.getElementById('vr-url');
+      const status = document.getElementById('url-status');
+      const cleanUrl = cleanImageUrl(input.value);
+
+      if (cleanUrl.startsWith('http')) {
+        status.textContent = "Caricamento anteprima 360° in corso...";
+        status.className = "text-[10px] text-amber-400 mt-1 font-bold";
+        
+        initViewer(cleanUrl);
+        
+        status.textContent = "✓ Sfera 3D caricata con successo!";
+        status.className = "text-[10px] text-emerald-400 mt-1 font-bold";
+      } else {
+        status.textContent = "Incolla il link diretto per caricare l'anteprima 360°";
+        status.className = "text-[10px] text-slate-400 mt-1 italic";
+      }
+    }
+
+    
+    async function saveLabToHub(formato, flusso, autore, titolo, testo, tag) {
+      const entry = {
+        tipo: 'idea_agrihub', formato, flusso,
+        autore_gruppo: (autore || 'Team Corso').slice(0, 80),
+        titolo: (titolo || 'Contributo Laboratorio').slice(0, 160),
+        testo: (testo || 'Attività completata nel laboratorio.').slice(0, 2000),
+        valori_ue: [tag || 'Laboratorio Pratico'],
+        approvato: false
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem('salento40_lab_outputs') || '[]');
+        saved.unshift({ ...entry, created_at: new Date().toISOString() });
+        localStorage.setItem('salento40_lab_outputs', JSON.stringify(saved.slice(0, 50)));
+      } catch (e) {}
+      try {
+        const cfgRes = await fetch('/api/config', { cache: 'no-store' });
+        if (cfgRes.ok) {
+          const cfg = await cfgRes.json();
+          if (cfg.configured && cfg.supabaseUrl && cfg.supabaseAnonKey) {
+            const url = cfg.supabaseUrl.replace(/\/$/, '');
+            const r = await fetch(url + '/rest/v1/erasmus_valori_contributi', {
+              method: 'POST',
+              headers: {
+                'apikey': cfg.supabaseAnonKey,
+                'Authorization': 'Bearer ' + cfg.supabaseAnonKey,
+                'Content-Type': 'application/json',
+                'Prefer': 'return=minimal'
+              },
+              body: JSON.stringify(entry)
+            });
+            if (r.ok) return 'supabase';
+          }
+        }
+      } catch (e) {}
+      return 'local';
+    }
+
+    async function submitVRExperience() {
+      const gruppo = document.getElementById('vr-gruppo').value.trim();
+      const titolo = document.getElementById('vr-titolo').value.trim();
+      const rawUrl = document.getElementById('vr-url').value.trim();
+      const desc = document.getElementById('vr-desc').value.trim();
+      const btn = document.getElementById('btn-vr-submit');
+      if (!gruppo || !titolo || !rawUrl) { alert('Compila tutti i campi obbligatori prima di salvare!'); return; }
+      const finalUrl = cleanImageUrl(rawUrl);
+      btn.disabled = true; btn.textContent = 'Salvataggio in corso...';
+      const mode = await saveLabToHub(
+        'Agri-Hub Inclusione', 'Laboratorio VR 360°', gruppo,
+        'Percorso VR 360°: ' + titolo,
+        (desc || 'Esperienza sensoriale 360°') + ' | Link panorama: ' + finalUrl,
+        'VR 360° Inclusivo'
+      );
+      btn.disabled = false; btn.textContent = 'Salva Percorso Inclusivo 🌾';
+      alert(mode === 'supabase'
+        ? '✓ Percorso VR 360° inviato su Supabase Agri-Hub (in attesa approvazione docente)!'
+        : '✓ Percorso VR 360° salvato localmente sul dispositivo!');
+      document.getElementById('vr-gruppo').value = '';
+      document.getElementById('vr-titolo').value = '';
+      document.getElementById('vr-url').value = '';
+      document.getElementById('vr-desc').value = '';
+    }
+  </script>
+</body>
+</html>

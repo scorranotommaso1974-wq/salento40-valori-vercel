@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agri-Hub: Piano di Miglioramento & Action Plan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Fredoka', sans-serif; background-color: #0b1329; color: #f8fafc; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 flex flex-col justify-between">
+
+  <!-- HEADER -->
+  <header class="max-w-7xl mx-auto w-full flex flex-wrap justify-between items-center gap-4 bg-slate-900/90 border border-slate-800 p-4 md:p-6 rounded-3xl shadow-xl mb-8">
+    <div class="flex items-center gap-3">
+      <span class="text-3xl">🛠️🚀</span>
+      <div>
+        <h1 class="text-xl font-black text-emerald-400 uppercase tracking-tight">Agri-Hub: Roadmap di Miglioramento</h1>
+        <p class="text-xs text-slate-400">Dalle vostre 19 schede di audit al codice: ecco dove e come intervenire insieme</p>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <a href="/#idee"  class="px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow">
+        💡 Idea Wall
+      </a>
+      <a href="/#labs"  class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition">
+        ← Home
+      </a>
+      <a href="/labs/best-practices.html"  class="px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow flex items-center gap-1.5">
+  <span>🇪🇺 Best Practices Europee</span>
+</a>
+    </div>
+  </header>
+
+  <!-- INTRODUZIONE CON METRICHE -->
+  <main class="max-w-7xl mx-auto w-full space-y-8">
+
+    <div class="bg-gradient-to-r from-emerald-950/60 to-slate-900 border border-emerald-500/30 p-6 rounded-3xl shadow-xl flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+          <span>🎯</span> Il Vostro Lavoro di Audit in Numeri
+        </h2>
+        <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
+          Avete individuato con precisione i colli di bottiglia del sito. Ora ciascun team può scegliere una o più missioni per trasformare Agri-Hub in una piattaforma professionale.
+        </p>
+      </div>
+      <div class="flex gap-3 text-center">
+        <div class="bg-slate-950/80 border border-slate-800 px-4 py-2 rounded-2xl">
+          <span class="block text-xl font-black text-rose-400">12 / 19</span>
+          <span class="text-[10px] text-slate-400 uppercase font-bold">Focus UI & Colori</span>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 px-4 py-2 rounded-2xl">
+          <span class="block text-xl font-black text-amber-400">9 / 19</span>
+          <span class="text-[10px] text-slate-400 uppercase font-bold">Focus Immagini</span>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-800 px-4 py-2 rounded-2xl">
+          <span class="block text-xl font-black text-purple-400">8 / 19</span>
+          <span class="text-[10px] text-slate-400 uppercase font-bold">Focus Assistente AI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LE 4 SCHEDE DI INTERVENTO OPERATIVO -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- 1. UI & DESIGN -->
+      <div class="bg-slate-900/90 border-2 border-rose-500/40 rounded-3xl p-6 shadow-xl space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🎨</span>
+            <h3 class="text-sm font-black text-rose-400 uppercase tracking-wider">Missione 1: UI, Contrasto & CSS</h3>
+          </div>
+          <span class="text-[10px] bg-rose-950 text-rose-300 px-2.5 py-1 rounded-full font-bold">PRIORITÀ ALTA</span>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
+            <p class="font-bold text-white mb-1">❌ Cosa avete segnalato:</p>
+            <p class="text-slate-400">Testi grigi o arancioni su sfondi beige illeggibili; tasti "Acquista" non allineati nelle card; troppi font e stili mescolati.</p>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-bold text-emerald-400 uppercase text-[11px]">🛠️ Come intervenire nel codice:</p>
+            <ul class="space-y-1.5 text-slate-300 list-disc pl-4 text-[11px] leading-relaxed">
+              <li><b>Allineamento bottoni:</b> Nelle card prodotto usare <code>display: flex; flex-direction: column; justify-content: space-between;</code> così il tasto "Acquista" atterra sempre a fondo riga.</li>
+              <li><b>Risolvere il contrasto:</b> Sostituire le scritte chiare su fondo sabbia con testo scuro (<code>text-slate-900</code>) o passare a una palette scura omogenea ad alto contrasto (WCAG AA).</li>
+              <li><b>Pulizia tipografica:</b> Scegliere 2 font soli (uno per i titoli es. <i>Fredoka</i> o <i>Montserrat</i>, uno leggibile per i testi es. <i>Inter</i> o <i>System UI</i>), riducendo le emoji decorative.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. GESTIONE IMMAGINI & FOTOGRAFIA -->
+      <div class="bg-slate-900/90 border-2 border-amber-500/40 rounded-3xl p-6 shadow-xl space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">📸</span>
+            <h3 class="text-sm font-black text-amber-400 uppercase tracking-wider">Missione 2: Fotografia & Contenuti</h3>
+          </div>
+          <span class="text-[10px] bg-amber-950 text-amber-300 px-2.5 py-1 rounded-full font-bold">IN USCITA SUL CAMPO</span>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
+            <p class="font-bold text-white mb-1">❌ Cosa avete segnalato:</p>
+            <p class="text-slate-400">Foto dei fiori e dei prodotti a volte sgranate; stesse immagini riciclate tra GAS e Terra Libera; ricette con una sola foto.</p>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-bold text-emerald-400 uppercase text-[11px]">🛠️ Come intervenire nel progetto:</p>
+            <ul class="space-y-1.5 text-slate-300 list-disc pl-4 text-[11px] leading-relaxed">
+              <li><b>Scatti ai mercati floricolo e ortofrutticolo:</b> Durante le due visite a Taviano, ogni gruppo scatta foto autentiche in alta risoluzione dei lotti e delle serre.</li>
+              <li><b>Archivio ImgBB o Drive:</b> Caricare i file su hosting CDN per evitare compressioni sgranate e associare URL univoci a ciascuna ricetta o scheda terreno.</li>
+              <li><b>Storie di veri agricoltori:</b> Registrare brevi testimonianze audio/video per dare un volto umano al <i>Passaporto del Territorio</i>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ASSISTENTE AI & PROMPT ENGINEERING -->
+      <div class="bg-slate-900/90 border-2 border-purple-500/40 rounded-3xl p-6 shadow-xl space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🤖</span>
+            <h3 class="text-sm font-black text-purple-400 uppercase tracking-wider">Missione 3: Assistente Virtuale AI</h3>
+          </div>
+          <span class="text-[10px] bg-purple-950 text-purple-300 px-2.5 py-1 rounded-full font-bold">INTELLIGENZA ARTIFICIALE</span>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
+            <p class="font-bold text-white mb-1">❌ Cosa avete segnalato:</p>
+            <p class="text-slate-400">Il box dell'assistente matrimoni/fiori è troppo ingombrante (metà schermo); risposte a volte troppo lunghe o poco dirette.</p>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-bold text-emerald-400 uppercase text-[11px]">🛠️ Come intervenire nel codice:</p>
+            <ul class="space-y-1.5 text-slate-300 list-disc pl-4 text-[11px] leading-relaxed">
+              <li><b>Floating Chat Widget:</b> Trasformare il box fisso in un'icona galleggiante in basso a destra (es. <code>position: fixed; bottom: 20px; right: 20px;</code>) che si apre a scomparsa solo al clic.</li>
+              <li><b>Rifinitura del System Prompt:</b> Aggiungere nel backend l'istruzione: <i>"Rispondi in massimo 3 frasi concise, suggerendo 1 fiore locale e il relativo abbinamento cromatico."</i></li>
+              <li><b>Barra di ricerca diretta:</b> Affiancare all'AI una casella di ricerca immediata per chi vuole trovare il fiore senza dialogare con l'assistente.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+   <!-- 4. MODELLI DI BUSINESS & NUOVO POLO UNIFICATO -->
+      <div class="bg-slate-900/90 border-2 border-blue-500/40 rounded-3xl p-6 shadow-xl space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🏛️</span>
+            <h3 class="text-sm font-black text-blue-400 uppercase tracking-wider">Missione 4: Il Nuovo Polo Unificato (10M€)</h3>
+          </div>
+          <span class="text-[10px] bg-blue-950 text-blue-300 px-2.5 py-1 rounded-full font-bold">ACCORDO TERRITORIALE</span>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="bg-slate-950 p-3.5 rounded-2xl border border-slate-800">
+            <p class="font-bold text-white mb-1">🎯 La nuova sfida lanciata dal Comune:</p>
+            <p class="text-slate-400">I mercati di ortofrutta e fiori verranno unificati con 10 milioni di euro. Dobbiamo valorizzare entrambi i comparti e attrarre i giovani operatori.</p>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-bold text-emerald-400 uppercase text-[11px]">🛠️ Idee da sviluppare nei laboratori:</p>
+            <ul class="space-y-1.5 text-slate-300 list-disc pl-4 text-[11px] leading-relaxed">
+              <li><b>Catalogo Digitale Ibrido:</b> Permettere l'acquisto congiunto di prodotti ortofrutticoli e floricoli di Taviano in un unico carrello.</li>
+              <li><b>Logistica e Ritiro Centralizzato:</b> Progettare un punto di ritiro "drive-through" o consegna congiunta nei comuni limitrofi.</li>
+              <li><b>Spazi per i Giovani (Agri-Coworking):</b> Prevedere nel nuovo polo aree digitali dove i giovani gestiscono e-commerce, foto e marketing per gli operatori anziani.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOX SFIDA PER I GRUPPI -->
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center space-y-3 shadow-xl">
+      <h3 class="text-sm font-black text-amber-400 uppercase tracking-wider">
+        🚀 Come ci organizziamo nei prossimi laboratori
+      </h3>
+      <p class="text-xs text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        Ogni gruppo prenderà in carico una missione specifica da sviluppare durante i laboratori pratici e da perfezionare con le foto e i dati raccolti durante le visite ai mercati.
+      </p>
+    </div>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto w-full text-center text-[11px] text-slate-500 pt-8">
+    Agri-Hub Taviano • Percorso Laboratoriale di Competenze Digitali & Imprenditorialità Giovanile
+  </footer>
+
+</body>
+</html>

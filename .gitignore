@@ -1,0 +1,13 @@
+# Sicurezza anti-upload accidentale di documenti amministrativi/personali
+*.pdf
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.p7m
+*.zip
+*.rar
+.env
+.env.local
+.DS_Store
+Thumbs.db

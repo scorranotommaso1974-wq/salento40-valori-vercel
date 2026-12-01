@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crisis Marketing: Emergenza Fragole & SWOT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Fredoka', sans-serif; background-color: #0b1329; color: #f8fafc; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+  <!-- TOP BAR -->
+  <header class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4 bg-slate-900/90 border border-slate-800 p-4 md:p-6 rounded-3xl shadow-xl mb-8">
+    <div class="flex items-center gap-3">
+      <span class="text-3xl">🍓📢</span>
+      <div>
+        <h1 class="text-xl font-black text-rose-400 uppercase tracking-tight">Crisis Marketing: Emergenza Fragole</h1>
+        <p class="text-xs text-slate-400">Costruisci la campagna commerciale d'urto, genera il codice per Google Sites e valuta con la matrice SWOT</p>
+      </div>
+    </div>
+    <a href="/#labs"  class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition">
+      ← Dashboard Corso
+    </a>
+  </header>
+
+  <main class="max-w-7xl mx-auto space-y-10">
+
+    <!-- SEZIONE 1: BUILDER A DUE COLONNE -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- COLONNA SINISTRA: INPUT STRATEGICI -->
+      <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h2 class="text-sm font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
+            <span>⚙️</span> 1. Scelte Strategiche di Campagna
+          </h2>
+          <span class="text-[10px] text-slate-400 italic">Aggiornamento live a destra →</span>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Nome Gruppo / Team:</label>
+          <input type="text" id="camp-team" value="Team 1" oninput="updateLivePreview()" class="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-rose-500">
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Titolo / Brand della Campagna:</label>
+          <input type="text" id="camp-brand" value="Fragola Fest: Raccogli in Serra!" oninput="updateLivePreview()" class="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-rose-500 font-bold">
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Modello Strategico d'Urto:</label>
+          <select id="camp-strategia" onchange="applyStrategyPreset()" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-rose-500 font-bold">
+            <option value="pick">📍 Pick-Your-Own: Raccogli Tu in Serra nel Weekend</option>
+            <option value="antispreco">🌱 Cassa Salva-Raccolto: Solidale e Antispreco a Km 0</option>
+            <option value="bundling">🍯 Kit Confettura Artigianale: 5 Kg + Ricetta della Nonna</option>
+            <option value="b2b">🏪 Accordo Lampo HoReCa: Fornitura Bar, Gelaterie e Pasticcerie</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Claim ad Alto Impatto (Slogan):</label>
+          <textarea id="camp-claim" rows="2" oninput="updateLivePreview()" class="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-rose-500">"Vivi l'esperienza contadina: entra nei filari con i tuoi bambini e raccogli le fragole con le tue mani!"</textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold uppercase text-slate-300 mb-1">Formato Offerta:</label>
+            <input type="text" id="camp-formato" value="Ingresso Famiglia + Cestino 2 Kg" oninput="updateLivePreview()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-rose-500">
+          </div>
+          <div>
+            <label class="block font-bold uppercase text-slate-300 mb-1">Prezzo Offerta (€):</label>
+            <input type="number" id="camp-prezzo" value="10" oninput="updateLivePreview()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-rose-500 font-bold">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Foto o Link Copertina (ImgBB o Web):</label>
+          <input type="url" id="camp-foto" value="https://images.unsplash.com/photo-1596784817254-9b121068fb31?auto=format&fit=crop&w=800&q=80" oninput="updateLivePreview()" class="mono w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-rose-500 text-[11px]">
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Call to Action (Testo del Pulsante):</label>
+          <input type="text" id="camp-cta" value="Prenota il Tuo Turno in Serra" oninput="updateLivePreview()" class="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-rose-500 font-bold">
+        </div>
+
+        <button type="button" onclick="submitCampaignData()" id="btn-save-campaign" class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black uppercase tracking-wider rounded-xl transition shadow-lg text-xs">
+          Pubblica Campagna & Apri Valutazione SWOT 🚀
+        </button>
+      </section>
+
+      <!-- COLONNA DESTRA: ANTEPRIMA LIVE SIMULATA -->
+      <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
+        
+        <!-- Header Finestra Browser -->
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+            <span class="text-slate-400 ml-2 mono text-[11px]">anteprima-live.salento.agrihub/landing</span>
+          </div>
+          <span class="text-[10px] bg-emerald-950 text-emerald-300 border border-emerald-600 px-2 py-0.5 rounded font-bold">
+            ● GENERATA DINAMICAMENTE
+          </span>
+        </div>
+
+        <!-- SCHEDA LANDING COMMERCIALE -->
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+          
+          <!-- Immagine di Copertina con Badge Timer -->
+          <div class="relative h-56 bg-slate-900 overflow-hidden">
+            <img id="prev-img" src="https://images.unsplash.com/photo-1596784817254-9b121068fb31?auto=format&fit=crop&w=800&q=80" alt="Fragole" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+            
+            <div class="absolute top-3 left-3 bg-black/75 backdrop-blur-md px-3 py-1 rounded-full border border-slate-700 text-[11px] font-bold text-white">
+              <span id="prev-team-tag">Team 1</span>
+            </div>
+
+            <div class="absolute top-3 right-3 bg-rose-600 text-white px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider shadow">
+              OFFERTA A TEMPO
+            </div>
+
+            <div class="absolute bottom-3 left-4 right-4">
+              <h3 id="prev-brand" class="text-xl md:text-2xl font-black text-white leading-tight">Fragola Fest: Raccogli in Serra!</h3>
+              <p id="prev-formato" class="text-xs text-amber-400 font-bold">Ingresso Famiglia + Cestino 2 Kg</p>
+            </div>
+          </div>
+
+          <!-- Contenuto Offerta -->
+          <div class="p-5 space-y-4">
+            <p id="prev-claim" class="text-xs text-slate-300 italic leading-relaxed border-l-2 border-rose-500 pl-3">
+              "Vivi l'esperienza contadina: entra nei filari con i tuoi bambini e raccogli le fragole con le tue mani!"
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 bg-slate-900/80 p-3 rounded-xl border border-slate-800 text-xs">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Prezzo Speciale:</span>
+                <span class="text-xl font-black text-emerald-400" id="prev-prezzo">10 €</span>
+                <span class="text-[10px] text-slate-500 line-through ml-1" id="prev-originale">16 €</span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block">Ritiro / Disponibilità:</span>
+                <span class="text-xs font-bold text-white block">Presso serra o punto concordato</span>
+                <span class="text-[10px] text-rose-400 font-semibold">Solo per le prossime 48h</span>
+              </div>
+            </div>
+
+            <!-- IL PULSANTE DI AZIONE CON AZIONE SIMULATA -->
+            <button type="button" onclick="simulateBooking()" id="prev-cta-btn" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black uppercase tracking-wider rounded-xl transition shadow-lg text-xs flex items-center justify-center gap-2">
+              <span>●</span> <span id="prev-cta-text">PRENOTA IL TUO TURNO IN SERRA</span>
+            </button>
+          </div>
+
+        </div>
+
+        <p class="text-[10px] text-slate-500 text-center italic">
+          Questa pagina sarà consultabile da tutti i team per la simulazione e la Peer Review SWOT.
+        </p>
+
+      </section>
+
+    </div>
+
+    <!-- SEZIONE 2: CODICE HTML PRONTO PER GOOGLE SITES -->
+    <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-3">
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🌐</span>
+          <div>
+            <h2 class="text-sm font-black text-white uppercase tracking-wider">
+              Codice HTML della Landing Page (Pronto per Google Sites)
+            </h2>
+            <p class="text-xs text-slate-400">Copia questo codice e incollalo nel blocco <b>"Incorpora > Codice"</b> del tuo sito web</p>
+          </div>
+        </div>
+        <button type="button" onclick="copyEmbedHtml()" id="btn-copy-html" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition shadow flex items-center gap-1.5">
+          <span>Copia Codice HTML</span> 📋
+        </button>
+      </div>
+
+      <pre class="bg-slate-950 border border-slate-800 text-emerald-400 p-4 rounded-2xl text-[11px] mono overflow-x-auto leading-relaxed max-h-56 shadow-inner" id="html-code-box"></pre>
+    </section>
+
+    <!-- SEZIONE 3: PEER REVIEW SWOT TRA GRUPPI -->
+    <section class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+      <div class="border-b border-slate-800 pb-4">
+        <h2 class="text-base font-black text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+          <span>📊</span> 2. Valutazione tra Pari: Matrice SWOT di Campagna
+        </h2>
+        <p class="text-xs text-slate-400 mt-1">
+          Valuta la proposta di un altro gruppo: analizza oggettivamente le leve commerciali, la fattibilità logistica e i rischi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Tuo Gruppo (Valutatore):</label>
+          <input type="text" id="swot-reviewer" placeholder="Es. Team 3 - Ulivi Vivi" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Campagna da Valutare:</label>
+          <input type="text" id="swot-target" placeholder="Es. Fragola Fest (Team 1)" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:ring-2 focus:ring-emerald-500 font-bold">
+        </div>
+      </div>
+
+      <!-- I 4 QUADRANTI SWOT -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+        
+        <!-- Punti di Forza (Strengths) -->
+        <div class="bg-slate-950 p-5 rounded-2xl border-2 border-emerald-500/40 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span>💪</span> Strengths (Punti di Forza)
+            </h3>
+            <span class="text-[10px] bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded font-bold">INTERNO</span>
+          </div>
+          <p class="text-[11px] text-slate-400 italic">Cosa rende attraente l'offerta? Il copy o il prezzo attirano l'attenzione?</p>
+          <textarea id="swot-s" rows="3" placeholder="Es. Ottima leva esperienziale per le famiglie nel weekend; prezzo accessibile." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+        <!-- Debolezze (Weaknesses) -->
+        <div class="bg-slate-950 p-5 rounded-2xl border-2 border-rose-500/40 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span>⚠️</span> Weaknesses (Debolezze)
+            </h3>
+            <span class="text-[10px] bg-rose-950 text-rose-300 px-2 py-0.5 rounded font-bold">INTERNO</span>
+          </div>
+          <p class="text-[11px] text-slate-400 italic">Quali sono i limiti organizzativi o logistici? Il margine copre i costi?</p>
+          <textarea id="swot-w" rows="3" placeholder="Es. Rischio di calpestamento delle piantine in serra; serve personale di presidio." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white focus:ring-2 focus:ring-rose-500"></textarea>
+        </div>
+
+        <!-- Opportunità (Opportunities) -->
+        <div class="bg-slate-950 p-5 rounded-2xl border-2 border-blue-500/40 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span>🚀</span> Opportunities (Opportunità)
+            </h3>
+            <span class="text-[10px] bg-blue-950 text-blue-300 px-2 py-0.5 rounded font-bold">ESTERNO</span>
+          </div>
+          <p class="text-[11px] text-slate-400 italic">Quali sinergie territoriali possono rafforzarla (Pro Loco, scuole, gelaterie)?</p>
+          <textarea id="swot-o" rows="3" placeholder="Es. Possibilità di convenzionarsi con bar locali per granite e merende estive." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <!-- Minacce (Threats) -->
+        <div class="bg-slate-950 p-5 rounded-2xl border-2 border-amber-500/40 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="font-black text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span>⚡</span> Threats (Minacce)
+            </h3>
+            <span class="text-[10px] bg-amber-950 text-amber-300 px-2 py-0.5 rounded font-bold">ESTERNO</span>
+          </div>
+          <p class="text-[11px] text-slate-400 italic">Fattori meteo, deperibilità rapida o concorrenza della grande distribuzione?</p>
+          <textarea id="swot-t" rows="3" placeholder="Es. Se piove nel weekend le famiglie non vengono e il raccolto si perde comunque." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white focus:ring-2 focus:ring-amber-500"></textarea>
+        </div>
+
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-800">
+        <div class="flex items-center gap-3">
+          <label class="text-xs font-bold uppercase text-slate-300">Voto di Solidità Strategica:</label>
+          <select id="swot-score" class="px-4 py-2 bg-slate-950 border border-slate-700 text-amber-400 font-black rounded-xl text-sm">
+            <option value="10">⭐⭐⭐⭐⭐ 10/10 - Strategia Impeccabile</option>
+            <option value="8" selected>⭐⭐⭐⭐ 8/10 - Molto Efficace</option>
+            <option value="6">⭐⭐⭐ 6/10 - Sufficiente con Riserve</option>
+            <option value="4">⭐⭐ 4/10 - Rischio Economico Alto</option>
+          </select>
+        </div>
+
+        <button type="button" onclick="submitSwotReview()" id="btn-save-swot" class="px-8 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase tracking-wider rounded-xl transition shadow-lg text-xs">
+          Invia Valutazione SWOT 📋
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALE SIMULAZIONE PRENOTAZIONE -->
+  <div id="modal-booking" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-emerald-500 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 text-xs">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <h3 class="text-base font-black text-emerald-400 uppercase tracking-tight flex items-center gap-2">
+          <span>🛒</span> Simulatore Ordine Cliente
+        </h3>
+        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      </div>
+
+      <div class="space-y-2 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+        <p class="text-slate-400">Hai cliccato la Call to Action per:</p>
+        <p class="text-white font-bold text-sm" id="modal-brand">Brand</p>
+        <div class="flex justify-between text-slate-300 pt-2 border-t border-slate-800">
+          <span>Formula: <b class="text-amber-400" id="modal-formato">Formula</b></span>
+          <span>Prezzo: <b class="text-emerald-400" id="modal-prezzo">0 €</b></span>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Nome Acquirente / Cliente:</label>
+          <input type="text" id="modal-client" value="Mario Rossi" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white">
+        </div>
+        <div>
+          <label class="block font-bold uppercase text-slate-300 mb-1">Quantità / Slot:</label>
+          <input type="number" id="modal-qty" value="1" min="1" oninput="calculateModalTotal()" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold">
+        </div>
+        <div class="flex justify-between items-center text-sm font-bold bg-slate-950 p-3 rounded-xl">
+          <span class="text-slate-400">Totale Simulato:</span>
+          <span class="text-emerald-400 text-base" id="modal-total">10 €</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="confirmModalBooking()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black uppercase tracking-wider rounded-xl transition shadow">
+        Conferma Prenotazione Simulata ✓
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const strategyPresets = {
+      pick: {
+        brand: "Fragola Fest: Raccogli in Serra!",
+        claim: "Vivi l'esperienza contadina: entra nei filari con i tuoi bambini e raccogli le fragole con le tue mani!",
+        formato: "Ingresso Famiglia + Cestino 2 Kg",
+        prezzo: 10,
+        foto: "https://images.unsplash.com/photo-1596784817254-9b121068fb31?auto=format&fit=crop&w=800&q=80",
+        cta: "Prenota il Tuo Turno in Serra"
+      },
+      antispreco: {
+        brand: "SOS Fragola Salento: Cassa Salva-Raccolto",
+        claim: "Combatti lo spreco alimentare: 3 kg di fragole freschissime raccolte all'alba a prezzo etico di costo.",
+        formato: "Cassetta Salva-Raccolto 3 Kg",
+        prezzo: 7,
+        foto: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80",
+        cta: "Ordina la Tua Cassa Solidale"
+      },
+      bundling: {
+        brand: "Master-Jam: Kit Confettura Tradizionale",
+        claim: "Prepara la scorta per l'inverno: 5 kg di fragole dolcissime, ricetta tipica e barattoli omaggio!",
+        formato: "Super Kit Confettura 5 Kg",
+        prezzo: 14,
+        foto: "https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&w=800&q=80",
+        cta: "Ricevi il Kit Completo a Casa"
+      },
+      b2b: {
+        brand: "Progetto Filiera Corta: HoReCa Express",
+        claim: "Dalla serra al laboratorio in 2 ore: fragole calibro top per gelaterie, pasticcerie e cocktail bar.",
+        formato: "Fornitura 10 Kg per Artigiani",
+        prezzo: 28,
+        foto: "https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=800&q=80",
+        cta: "Richiedi Fornitura Ristorazione"
+      }
+    };
+
+    function applyStrategyPreset() {
+      const key = document.getElementById('camp-strategia').value;
+      const p = strategyPresets[key];
+      if (!p) return;
+
+      document.getElementById('camp-brand').value = p.brand;
+      document.getElementById('camp-claim').value = p.claim;
+      document.getElementById('camp-formato').value = p.formato;
+      document.getElementById('camp-prezzo').value = p.prezzo;
+      document.getElementById('camp-foto').value = p.foto;
+      document.getElementById('camp-cta').value = p.cta;
+
+      updateLivePreview();
+    }
+
+    function updateLivePreview() {
+      const team = document.getElementById('camp-team').value || 'Team';
+      const brand = document.getElementById('camp-brand').value || 'Titolo Campagna';
+      const claim = document.getElementById('camp-claim').value || '';
+      const formato = document.getElementById('camp-formato').value || 'Formato Prodotto';
+      const prezzo = parseFloat(document.getElementById('camp-prezzo').value) || 0;
+      const foto = document.getElementById('camp-foto').value || 'https://images.unsplash.com/photo-1596784817254-9b121068fb31?auto=format&fit=crop&w=800&q=80';
+      const cta = document.getElementById('camp-cta').value || 'Prenota Ora';
+
+      // Aggiornamento componenti visivi anteprima
+      document.getElementById('prev-team-tag').textContent = team;
+      document.getElementById('prev-brand').textContent = brand;
+      document.getElementById('prev-formato').textContent = formato;
+      document.getElementById('prev-claim').textContent = `"${claim}"`;
+      document.getElementById('prev-prezzo').textContent = `${prezzo} €`;
+      document.getElementById('prev-originale').textContent = `${Math.round(prezzo * 1.5)} €`;
+      document.getElementById('prev-img').src = foto;
+      document.getElementById('prev-cta-text').textContent = cta.toUpperCase();
+
+      // Generazione Codice HTML per Google Sites
+      generateEmbedHtml(team, brand, claim, formato, prezzo, foto, cta);
+    }
+
+    function generateEmbedHtml(team, brand, claim, formato, prezzo, foto, cta) {
+      const embedCode = 
+`<!-- LANDING PAGE GENERATA PER GOOGLE SITES -->
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #0f172a; color: #f8fafc; border-radius: 16px; overflow: hidden; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+  <div style="position: relative; height: 220px; overflow: hidden;">
+    <img src="${foto}" style="width: 100%; height: 100%; object-fit: cover;" alt="${brand}">
+    <div style="position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,0.7); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; color: #fff;">${team}</div>
+    <div style="position: absolute; top: 12px; right: 12px; background: #e11d48; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: bold;">OFFERTA A TEMPO</div>
+  </div>
+  <div style="padding: 20px;">
+    <h2 style="margin: 0 0 6px 0; font-size: 22px; color: #ffffff;">${brand}</h2>
+    <p style="margin: 0 0 14px 0; color: #fbbf24; font-size: 13px; font-weight: bold;">${formato}</p>
+    <blockquote style="margin: 0 0 16px 0; padding-left: 12px; border-left: 3px solid #e11d48; font-style: italic; color: #cbd5e1; font-size: 13px;">
+      "${claim}"
+    </blockquote>
+    <div style="display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px;">
+      <div>
+        <span style="display: block; font-size: 10px; color: #94a3b8; text-transform: uppercase;">Prezzo Salva-Raccolto:</span>
+        <span style="font-size: 22px; font-weight: bold; color: #34d399;">${prezzo} €</span>
+      </div>
+      <div style="text-align: right; font-size: 11px; color: #f43f5e; font-weight: bold;">Disponibilità limitata (48h)</div>
+    </div>
+    <button onclick="alert('Prenotazione registrata con successo!')" style="width: 100%; padding: 14px; background: #10b981; color: #022c22; font-weight: bold; font-size: 13px; text-transform: uppercase; border: none; border-radius: 10px; cursor: pointer;">
+      ● ${cta}
+    </button>
+  </div>
+</div>`;
+
+      document.getElementById('html-code-box').textContent = embedCode;
+    }
+
+    function copyEmbedHtml() {
+      const code = document.getElementById('html-code-box').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.getElementById('btn-copy-html');
+        const oldText = btn.innerHTML;
+        btn.innerHTML = "<span>Codice Copiato! ✓</span>";
+        btn.className = "px-4 py-2 bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition shadow flex items-center gap-1.5";
+        setTimeout(() => {
+          btn.innerHTML = oldText;
+          btn.className = "px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition shadow flex items-center gap-1.5";
+        }, 2200);
+      });
+    }
+
+    // GESTIONE SIMULAZIONE PRENOTAZIONE
+    function simulateBooking() {
+      const brand = document.getElementById('camp-brand').value || 'Brand';
+      const formato = document.getElementById('camp-formato').value || 'Formato';
+      const prezzo = document.getElementById('camp-prezzo').value || '0';
+
+      document.getElementById('modal-brand').textContent = brand;
+      document.getElementById('modal-formato').textContent = formato;
+      document.getElementById('modal-prezzo').textContent = prezzo + " €";
+      document.getElementById('modal-qty').value = "1";
+      calculateModalTotal();
+
+      document.getElementById('modal-booking').classList.remove('hidden');
+    }
+
+    function calculateModalTotal() {
+      const prezzoUnitario = parseFloat(document.getElementById('camp-prezzo').value) || 0;
+      const qty = parseInt(document.getElementById('modal-qty').value) || 1;
+      document.getElementById('modal-total').textContent = (prezzoUnitario * qty) + " €";
+    }
+
+    function closeModal() {
+      document.getElementById('modal-booking').classList.add('hidden');
+    }
+
+    function confirmModalBooking() {
+      const client = document.getElementById('modal-client').value || 'Cliente';
+      const total = document.getElementById('modal-total').textContent;
+      closeModal();
+      alert(`🎉 Ottimo lavoro!\n\nOrdine simulato per "${client}" completato (${total}).\nIl meccanismo di vendita è attivo ed efficace.`);
+    }
+
+    
+    async function saveLabToHub(formato, flusso, autore, titolo, testo, tag) {
+      const entry = {
+        tipo: 'idea_agrihub', formato, flusso,
+        autore_gruppo: (autore || 'Team Corso').slice(0, 80),
+        titolo: (titolo || 'Contributo Laboratorio').slice(0, 160),
+        testo: (testo || 'Attività completata nel laboratorio.').slice(0, 2000),
+        valori_ue: [tag || 'Laboratorio Pratico'],
+        approvato: false
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem('salento40_lab_outputs') || '[]');
+        saved.unshift({ ...entry, created_at: new Date().toISOString() });
+        localStorage.setItem('salento40_lab_outputs', JSON.stringify(saved.slice(0, 50)));
+      } catch (e) {}
+      try {
+        const cfgRes = await fetch('/api/config', { cache: 'no-store' });
+        if (cfgRes.ok) {
+          const cfg = await cfgRes.json();
+          if (cfg.configured && cfg.supabaseUrl && cfg.supabaseAnonKey) {
+            const url = cfg.supabaseUrl.replace(/\/$/, '');
+            const r = await fetch(url + '/rest/v1/erasmus_valori_contributi', {
+              method: 'POST',
+              headers: {
+                'apikey': cfg.supabaseAnonKey,
+                'Authorization': 'Bearer ' + cfg.supabaseAnonKey,
+                'Content-Type': 'application/json',
+                'Prefer': 'return=minimal'
+              },
+              body: JSON.stringify(entry)
+            });
+            if (r.ok) return 'supabase';
+          }
+        }
+      } catch (e) {}
+      return 'local';
+    }
+
+    async function submitCampaignData() {
+      const team = document.getElementById('camp-team').value.trim();
+      const brand = document.getElementById('camp-brand').value.trim();
+      const btn = document.getElementById('btn-save-campaign');
+      if (!team || !brand) { alert('Inserisci almeno il nome del Gruppo e il Titolo della Campagna!'); return; }
+      btn.disabled = true; btn.textContent = 'Pubblicazione in corso...';
+      const strat = document.getElementById('camp-strategia').value;
+      const prezzo = document.getElementById('camp-prezzo').value;
+      const claim = document.getElementById('camp-claim').value;
+      const mode = await saveLabToHub(
+        'Agri-Hub Esperienze', 'Crisis Marketing Lab', team,
+        'Campagna Crisis: ' + brand,
+        'Strategia: ' + strat + ' | Prezzo: ' + prezzo + '€ | Claim: ' + claim,
+        'Crisis Marketing'
+      );
+      btn.disabled = false; btn.textContent = 'Pubblica Campagna & Apri Valutazione SWOT 🚀';
+      alert(mode === 'supabase'
+        ? '✓ Campagna inviata su Supabase Agri-Hub! Ora potete procedere con la valutazione SWOT.'
+        : '✓ Campagna salvata localmente! Ora potete procedere con la valutazione SWOT.');
+      document.getElementById('swot-target').value = brand + ' (' + team + ')';
+    }
+
+    async function submitSwotReview() {
+      const reviewer = document.getElementById('swot-reviewer').value.trim();
+      const target = document.getElementById('swot-target').value.trim();
+      const btn = document.getElementById('btn-save-swot');
+      if (!reviewer || !target) { alert('Indica il tuo Gruppo e la Campagna che stai valutando!'); return; }
+      btn.disabled = true; btn.textContent = 'Salvataggio SWOT...';
+      const s = document.getElementById('swot-s').value.trim();
+      const w = document.getElementById('swot-w').value.trim();
+      const o = document.getElementById('swot-o').value.trim();
+      const t = document.getElementById('swot-t').value.trim();
+      const score = document.getElementById('swot-score').value;
+      const mode = await saveLabToHub(
+        'Agri-Hub Esperienze', 'Peer Review SWOT', reviewer,
+        'SWOT su: ' + target,
+        'Punteggio: ' + score + '/10 | S: ' + s + ' | W: ' + w + ' | O: ' + o + ' | T: ' + t,
+        'Valutazione SWOT'
+      );
+      btn.disabled = false; btn.textContent = 'Invia Valutazione SWOT 📋';
+      alert(mode === 'supabase'
+        ? '✓ Scheda SWOT inviata su Supabase Agri-Hub (visibile nell\'Area Docente)!'
+        : '✓ Scheda SWOT salvata localmente!');
+      document.getElementById('swot-s').value = '';
+      document.getElementById('swot-w').value = '';
+      document.getElementById('swot-o').value = '';
+      document.getElementById('swot-t').value = '';
+    }
+
+    // Inizializzazione al caricamento
+    window.addEventListener('load', updateLivePreview);
+  </script>
+</body>
+</html>

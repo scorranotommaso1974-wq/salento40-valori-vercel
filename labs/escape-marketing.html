@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escape Room: Destination Salento & Digital Marketing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Fredoka', sans-serif; background-color: #0c1222; color: #f8fafc; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake-error { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 md:p-8">
+
+  <!-- HEADER -->
+  <header class="max-w-4xl mx-auto w-full mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 p-4 md:p-6 rounded-3xl shadow-2xl backdrop-blur-md">
+    <div class="flex items-center gap-3">
+      <span class="text-3xl">🧭</span>
+      <div>
+        <h1 class="text-lg md:text-xl font-black text-amber-400 uppercase tracking-wider leading-none">Marketing Challenge: Salento Oltre l'Estate</h1>
+        <p class="text-xs text-slate-400">Destagionalizzazione, Realtà Immersiva & Posizionamento di Filiera</p>
+      </div>
+    </div>
+    
+    <!-- Timer -->
+    <div class="flex items-center gap-3 bg-black/60 border border-amber-900/60 px-5 py-2.5 rounded-2xl">
+      <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Tempo Rimasto:</span>
+      <span id="countdown" class="mono text-2xl font-bold text-amber-400 tracking-wider">40:00</span>
+    </div>
+  </header>
+
+  <!-- PROGRESS TRACKER -->
+  <div class="max-w-4xl mx-auto w-full mb-8">
+    <div class="grid grid-cols-4 gap-2 md:gap-4">
+      <div id="prog-1" class="h-2 rounded-full bg-amber-500 transition-all"></div>
+      <div id="prog-2" class="h-2 rounded-full bg-slate-800 transition-all"></div>
+      <div id="prog-3" class="h-2 rounded-full bg-slate-800 transition-all"></div>
+      <div id="prog-4" class="h-2 rounded-full bg-slate-800 transition-all"></div>
+    </div>
+    <div class="flex justify-between text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-wider mt-2 px-1">
+      <span>1. Il Buyer Persona</span>
+      <span>2. Immersive VR Story</span>
+      <span>3. Metriche Funnel (ROAS)</span>
+      <span>4. Il Claim Identitario</span>
+    </div>
+  </div>
+
+  <main class="max-w-4xl mx-auto w-full flex-1 flex flex-col justify-center">
+
+    <!-- STANZA 1: TARGETING & BUYER PERSONA -->
+    <section id="room-1" class="bg-slate-900 border border-slate-800 p-6 md:p-10 rounded-3xl shadow-2xl">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-xs font-black bg-amber-500/20 text-amber-400 px-3 py-1 rounded-full uppercase tracking-wider">Stanza 1 / 4</span>
+        <h2 class="text-xl md:text-2xl font-black text-white">Segmentazione: Il Turista Consapevole</h2>
+      </div>
+      <p class="text-sm text-slate-300 leading-relaxed mb-4">
+        Per contrastare l'iper-turismo balneare estivo, l'agenzia deve profilare il target ideale per il turismo esperienziale autunnale e primaverile nei campi e nelle serre di Taviano.
+      </p>
+
+      <div class="bg-black/40 border border-slate-800 p-4 rounded-2xl mb-6 text-xs space-y-2 text-slate-300">
+        <p class="font-bold text-amber-300 mono uppercase tracking-wider">Identikit del segmento prioritario:</p>
+        <p>• Cerca esperienze autentiche a contatto con i produttori agricoli e memorie locali.</p>
+        <p>• Ha un'alta propensione alla spesa per prodotti biologici certificati a km 0.</p>
+        <p>• Viaggia tra ottobre e aprile per evitare la calura estiva.</p>
+        <p class="italic text-slate-400 pt-2 border-t border-slate-800">
+          Indizio: Come si definisce in ambito turistico internazionale questo viaggiatore attento all'ambiente e alla cultura locale? (Una parola in MAIUSCOLO di 10 lettere).
+        </p>
+      </div>
+
+      <form onsubmit="verifyMarketingRoom(event, 1)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Inserisci Tipologia di Target:</label>
+          <input type="text" id="pass-1" placeholder="ES: ECOTURISTA" class="mono w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white uppercase focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+        <p id="err-1" class="text-xs text-rose-500 font-bold hidden">Termine non corretto. Pensa al prefisso ecologico unito al viaggiatore!</p>
+        <button type="submit" class="w-full py-4 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm uppercase tracking-wider rounded-xl transition shadow-lg">
+          Valida Segmentazione 🎯
+        </button>
+      </form>
+    </section>
+
+    <!-- STANZA 2: REALTÀ IMMERSIVA (VR/AR) & STORYTELLING -->
+    <section id="room-2" class="bg-slate-900 border border-slate-800 p-6 md:p-10 rounded-3xl shadow-2xl hidden">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-xs font-black bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full uppercase tracking-wider">Stanza 2 / 4</span>
+        <h2 class="text-xl md:text-2xl font-black text-white">Lo Storyboard Immersivo a 360°</h2>
+      </div>
+      <p class="text-sm text-slate-300 leading-relaxed mb-4">
+        Per promuovere i mercati dei fiori e le masserie rigenerate alle fiere internazionali di settore, state montando un tour virtuale interattivo.
+      </p>
+
+      <div class="bg-black/40 border border-slate-800 p-4 rounded-2xl mb-6 text-xs text-slate-300 space-y-2">
+        <p class="mono text-cyan-300 font-bold uppercase">Ordine corretto delle scene immersive:</p>
+        <p>1. <strong>[H]</strong> Hook visivo: vista aerea con drone sui terreni rigenerati con carrubi e querce.</p>
+        <p>2. <strong>[R]</strong> Radici: intervista all'anziano custode con audio 3D binaurale.</p>
+        <p>3. <strong>[E]</strong> Esperienza diretta: laboratorio interattivo di raccolta fiori nelle serre.</p>
+        <p>4. <strong>[C]</strong> Call to Action: scansione del QR code per acquistare il box gastronomico.</p>
+        <p class="text-slate-400 italic pt-2">
+          Codice di sblocco: Componi la sigla sequenziale delle 4 tappe (4 lettere maiuscole).
+        </p>
+      </div>
+
+      <form onsubmit="verifyMarketingRoom(event, 2)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Sequenza Storyboard:</label>
+          <input type="text" id="pass-2" placeholder="ES: ABCD" class="mono w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white uppercase focus:outline-none focus:ring-2 focus:ring-cyan-500">
+        </div>
+        <p id="err-2" class="text-xs text-rose-500 font-bold hidden">Sequenza errata. Segui l'ordine narrativo 1 -> 2 -> 3 -> 4.</p>
+        <button type="submit" class="w-full py-4 bg-cyan-600 hover:bg-cyan-700 text-white font-black text-sm uppercase tracking-wider rounded-xl transition shadow-lg">
+          Inietta Script Immersivo 🥽
+        </button>
+      </form>
+    </section>
+
+    <!-- STANZA 3: DIGITAL ADVERTISING & CONVERSIONE (ROAS) -->
+    <section id="room-3" class="bg-slate-900 border border-slate-800 p-6 md:p-10 rounded-3xl shadow-2xl hidden">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-xs font-black bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full uppercase tracking-wider">Stanza 3 / 4</span>
+        <h2 class="text-xl md:text-2xl font-black text-white">Metriche di Campagna & Calcolo ROAS</h2>
+      </div>
+      <p class="text-sm text-slate-300 leading-relaxed mb-4">
+        Il team ha lanciato una campagna social geolocalizzata per promuovere i cesti di prodotti tipici dell'Agri-Hub. Il budget speso in inserzioni pubblicitarie (Ad Spend) è stato di <strong>500 €</strong>. I ricavi generati dalle vendite online tracciate ammontano a <strong>2.500 €</strong>.
+      </p>
+
+      <div class="bg-black/40 border border-slate-800 p-4 rounded-2xl mb-6 text-xs text-slate-300 space-y-2">
+        <p class="mono text-emerald-300 font-bold uppercase">Formula del ROAS (Return On Ad Spend):</p>
+        <p class="mono text-slate-200">ROAS = Ricavi generati da Ads / Spesa pubblicitaria Ads</p>
+        <p class="text-slate-400 italic mt-1">Calcola il valore del moltiplicatore ROAS e inserisci il solo numero intero.</p>
+      </div>
+
+      <form onsubmit="verifyMarketingRoom(event, 3)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Valore Moltiplicatore ROAS (Solo Numero):</label>
+          <input type="text" id="pass-3" placeholder="ES: 3" class="mono w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <p id="err-3" class="text-xs text-rose-500 font-bold hidden">Calcolo errato. Dividi 2500 per 500!</p>
+        <button type="submit" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm uppercase tracking-wider rounded-xl transition shadow-lg">
+          Valida Performance Finanziaria 📈
+        </button>
+      </form>
+    </section>
+
+    <!-- STANZA 4: IL BRAND IDENTITY MANIFESTO -->
+    <section id="room-4" class="bg-slate-900 border border-slate-800 p-6 md:p-10 rounded-3xl shadow-2xl hidden">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="text-xs font-black bg-purple-500/20 text-purple-400 px-3 py-1 rounded-full uppercase tracking-wider">Stanza 4 / 4</span>
+        <h2 class="text-xl md:text-2xl font-black text-white">Il Claim di Destinazione</h2>
+      </div>
+      <p class="text-sm text-slate-300 leading-relaxed mb-4">
+        Per finalizzare il brand territoriale di Taviano e connetterlo al messaggio motivazionale del corso, quale slogan sintetizza la vera vocazione dei giovani innovatori rurali?
+      </p>
+
+      <div class="space-y-3 mb-6">
+        <label class="flex items-start gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800 cursor-pointer hover:border-slate-700">
+          <input type="radio" name="claim_choice" value="W1" class="mt-1">
+          <span class="text-xs text-slate-300"><b>A:</b> "Salento solo sole e mare: abbandoniamo l'agricoltura."</span>
+        </label>
+        <label class="flex items-start gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800 cursor-pointer hover:border-slate-700">
+          <input type="radio" name="claim_choice" value="CORRECT" class="mt-1">
+          <span class="text-xs text-purple-300 font-bold"><b>B:</b> "Ali per volare, radici per restare: tecnologia e terra si incontrano."</span>
+        </label>
+        <label class="flex items-start gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800 cursor-pointer hover:border-slate-700">
+          <input type="radio" name="claim_choice" value="W2" class="mt-1">
+          <span class="text-xs text-slate-300"><b>C:</b> "Competizione sui prezzi bassi e cancellazione delle tradizioni dei nonni."</span>
+        </label>
+      </div>
+
+      <p id="err-4" class="text-xs text-rose-500 font-bold hidden mb-4">Slogan non coerente con i valori di rigenerazione territoriale.</p>
+      <button onclick="verifyClaimRoom()" class="w-full py-4 bg-purple-600 hover:bg-purple-700 text-white font-black text-sm uppercase tracking-wider rounded-xl transition shadow-lg">
+        Lancia la Campagna Globale 🚀
+      </button>
+    </section>
+
+    <!-- VITTORIA -->
+    <section id="room-victory" class="bg-gradient-to-b from-slate-900 to-amber-950 border-2 border-amber-500 p-8 md:p-12 rounded-3xl shadow-2xl text-center hidden">
+      <span class="text-6xl block mb-4">🏆</span>
+      <span class="text-xs font-black text-amber-400 uppercase tracking-widest bg-amber-900/60 px-4 py-1.5 rounded-full inline-block mb-3">
+        Piano di Marketing Territoriale Approvato
+      </span>
+      <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Congratulazioni, Team di Marketing!</h2>
+      <p class="text-slate-300 text-sm md:text-base max-w-xl mx-auto leading-relaxed mb-6">
+        Avete completato con successo l'analisi di mercato, la pianificazione immersiva VR e la strategia di ritorno sugli investimenti.
+      </p>
+
+      <div class="bg-black/50 border border-amber-500/40 p-6 rounded-2xl max-w-md mx-auto mb-8">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Qualifica Acquisita:</p>
+        <p class="text-lg font-black text-amber-400">🌟 Territorium Marketing Designer</p>
+        <p class="text-[11px] text-amber-200 mt-2 font-semibold">
+          Competenza valida per l'Europass Mobility e i moduli esteri in Spagna, Portogallo e Irlanda!
+        </p>
+      </div>
+
+      <a href="/#labs" class="px-8 py-3.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs uppercase tracking-widest rounded-xl transition shadow-lg inline-block">
+        ← Torna alla Dashboard del Corso
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-slate-600 text-xs mt-8">
+    Escape Room Digitale: Territorial & Digital Marketing — ITE De Viti De Marco
+  </footer>
+
+  <script>
+    // 1. Timer di 40 Minuti
+    let timeLeft = 40 * 60;
+    const countdownEl = document.getElementById('countdown');
+    const timerInterval = setInterval(() => {
+      const m = Math.floor(timeLeft / 60);
+      const s = timeLeft % 60;
+      countdownEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        alert('Tempo scaduto! I budget di campagna sono esauriti. Riprova!');
+        location.reload();
+      }
+      timeLeft--;
+    }, 1000);
+
+    // 2. Soluzioni stanze 1, 2 e 3
+    const marketingSolutions = {
+      1: "ECOTURISTA",
+      2: "HREC",
+      3: "5"
+    };
+
+    function verifyMarketingRoom(event, roomNum) {
+      event.preventDefault();
+      const input = document.getElementById(`pass-${roomNum}`);
+      const err = document.getElementById(`err-${roomNum}`);
+      const val = input.value.trim().toUpperCase();
+
+      if (val === marketingSolutions[roomNum]) {
+        err.classList.add('hidden');
+        document.getElementById(`room-${roomNum}`).classList.add('hidden');
+        document.getElementById(`prog-${roomNum}`).classList.remove('bg-amber-500');
+        document.getElementById(`prog-${roomNum}`).classList.add('bg-emerald-500');
+
+        const next = roomNum + 1;
+        document.getElementById(`room-${next}`).classList.remove('hidden');
+        document.getElementById(`prog-${next}`).classList.remove('bg-slate-800');
+        document.getElementById(`prog-${next}`).classList.add('bg-amber-500');
+      } else {
+        err.classList.remove('hidden');
+        input.classList.add('shake-error');
+        setTimeout(() => input.classList.remove('shake-error'), 400);
+      }
+    }
+
+    // 3. Verifica Stanza 4 (Scelta Multipla)
+    function verifyClaimRoom() {
+      const selected = document.querySelector('input[name="claim_choice"]:checked');
+      const err = document.getElementById('err-4');
+
+      if (selected && selected.value === 'CORRECT') {
+        err.classList.add('hidden');
+        document.getElementById('room-4').classList.add('hidden');
+        document.getElementById(`prog-4`).classList.remove('bg-amber-500');
+        document.getElementById(`prog-4`).classList.add('bg-emerald-500');
+        document.getElementById('room-victory').classList.remove('hidden');
+        clearInterval(timerInterval);
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
