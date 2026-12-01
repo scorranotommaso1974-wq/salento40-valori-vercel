@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub Preparazione, Co-design Agri-Hub &amp; Valori UE · Erasmus+ S.A.L.E.N.T.O. 4.0</title>
+  <meta name="description" content="Hub formativo pre-partenza Erasmus+ KA122-VET S.A.L.E.N.T.O. 4.0 (ITE A. De Viti De Marco Casarano): 4 Moduli con Quiz di verifica, Laboratorio Idee per Agri-Hub, Guida Spagna/Portogallo/Irlanda, Valori UE, Role Play e Mostra Europa è...." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #F6F8FC;
+      --card: #FFFFFF;
+      --border: #D9E2EC;
+      --text: #102A43;
+      --muted: #486581;
+      --eu-blue: #003399;
+      --eu-blue-soft: #EAF1FF;
+      --teal: #0D7377;
+      --teal-soft: #E6F7F7;
+      --ok-bg: #ECFDF5;
+      --ok-bdr: #10B981;
+      --ok-txt: #065F46;
+      --warn-bg: #FFFBEB;
+      --warn-bdr: #F59E0B;
+      --warn-txt: #92400E;
+      --err-bg: #FEF2F2;
+      --err-bdr: #EF4444;
+      --err-txt: #991B1B;
+      --radius: 14px;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    body.easy-read { font-size: 17px; line-height: 1.8; letter-spacing: 0.015em; }
+    body.calm-mode * { transition: none !important; animation: none !important; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 16px 44px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(16, 42, 67, 0.04);
+    }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; }
+    .eu-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--eu-blue-soft); color: var(--eu-blue);
+      font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px;
+    }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: #F8FAFC; color: var(--muted);
+    }
+    .status-badge.online { background: var(--ok-bg); border-color: var(--ok-bdr); color: var(--ok-txt); }
+    .status-badge.local { background: var(--warn-bg); border-color: var(--warn-bdr); color: var(--warn-txt); }
+    h1 { margin: 8px 0 4px; font-size: 23px; color: var(--eu-blue); letter-spacing: -0.01em; }
+    h2 { margin: 0 0 6px; font-size: 18px; color: var(--text); }
+    h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--text); }
+    .muted { color: var(--muted); font-size: 13.5px; margin: 0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, a.btn-link {
+      font-family: inherit; cursor: pointer; border-radius: 10px;
+      font-size: 13px; font-weight: 600; padding: 8px 14px;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover, a.btn-link:hover { background: var(--eu-blue-soft); border-color: #9FB8E6; }
+    button.primary, a.btn-link.primary { background: var(--eu-blue); color: #fff; border-color: var(--eu-blue); }
+    button.primary:hover, a.btn-link.primary:hover { background: #002673; }
+    button.success { background: var(--ok-txt); color: #fff; border-color: var(--ok-txt); }
+    button.danger { background: var(--err-bg); color: var(--err-txt); border-color: var(--err-bdr); }
+    button.active-toggle { background: var(--teal); color: #fff; border-color: var(--teal); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .stats-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px;
+    }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+    .tabs button { white-space: nowrap; padding: 10px 15px; border-radius: 12px; }
+    .tabs button.active { background: var(--eu-blue); color: #fff; border-color: var(--eu-blue); }
+    .subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .subtabs button.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; }
+    .value-card {
+      text-align: left; padding: 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #FAFCFF; display: flex; flex-direction: column; gap: 6px;
+    }
+    .value-card.selected { border-color: var(--eu-blue); background: var(--eu-blue-soft); }
+    .detail-box {
+      margin-top: 14px; padding: 16px; border-radius: 12px;
+      background: #F8FAFC; border: 1px solid var(--border);
+    }
+    .example-box {
+      margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+      background: #fff; border-left: 4px solid var(--eu-blue); font-size: 13.5px;
+    }
+    .teal-box {
+      margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+      background: var(--teal-soft); border-left: 4px solid var(--teal); font-size: 13.5px;
+    }
+    .quiz-card {
+      margin-top: 14px; padding: 16px; border-radius: 12px;
+      background: #fff; border: 1.5px solid #BFDBFE;
+    }
+    .quiz-q {
+      padding: 12px; border-radius: 10px; background: #F8FAFC;
+      border: 1px solid var(--border); margin-top: 10px;
+    }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 9px 12px; margin-top: 6px;
+      font-weight: 500; font-size: 13.5px;
+    }
+    .opt-btn.opt-ok { background: var(--ok-bg); border-color: var(--ok-bdr); color: var(--ok-txt); font-weight: 700; }
+    .opt-btn.opt-err { background: var(--err-bg); border-color: var(--err-bdr); color: var(--err-txt); }
+    .info-chip {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+    }
+    .info-chip .k { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+    .info-chip .v { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; }
+    .phrase-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--border);
+    }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border-radius: 10px; background: #fff; border: 1px solid var(--border); cursor: pointer; font-size: 13.5px;
+    }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--eu-blue); cursor: pointer; flex-shrink: 0; }
+    .check-item.done { background: var(--ok-bg); border-color: var(--ok-bdr); }
+    .progress-track { width: 100%; height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: var(--ok-bdr); border-radius: 999px; transition: width 0.25s; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin: 12px 0; }
+    label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    input[type="text"], input[type="email"], input[type="password"], select, textarea {
+      font-family: inherit; font-size: 14px; padding: 9px 11px;
+      border-radius: 9px; border: 1px solid var(--border); background: #fff; color: var(--text); width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--eu-blue); border-color: var(--eu-blue); }
+    .feedback { margin-top: 10px; padding: 10px 13px; border-radius: 10px; font-size: 13px; border: 1px solid; }
+    .feedback.ok { background: var(--ok-bg); border-color: var(--ok-bdr); color: var(--ok-txt); }
+    .feedback.warn { background: var(--warn-bg); border-color: var(--warn-bdr); color: var(--warn-txt); }
+    .feedback.err { background: var(--err-bg); border-color: var(--err-bdr); color: var(--err-txt); }
+    .poster {
+      border: 2.5px solid var(--eu-blue); border-radius: 14px; padding: 20px;
+      background: linear-gradient(160deg, #FFFFFF 0%, #F0F5FF 100%);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 310px;
+    }
+    .tag {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      background: var(--eu-blue-soft); color: var(--eu-blue); font-size: 12px; font-weight: 600; margin: 2px 4px 2px 0;
+    }
+    .tag.pending { background: var(--warn-bg); color: var(--warn-txt); border: 1px solid var(--warn-bdr); }
+    .tag.approved { background: var(--ok-bg); color: var(--ok-txt); border: 1px solid var(--ok-bdr); }
+    .hidden { display: none !important; }
+    ul.clean { padding-left: 18px; margin: 6px 0 0; font-size: 13.5px; }
+    ul.clean li { margin-bottom: 5px; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="header-top">
+        <div>
+          <div class="btn-row" style="margin-bottom:4px;">
+            <span class="eu-pill">
+              <svg width="20" height="14" viewBox="0 0 24 16" aria-hidden="true">
+                <rect width="24" height="16" rx="2" fill="#003399"/>
+                <g fill="#FFCC00" transform="translate(12,8)">
+                  <circle cx="0" cy="-5" r="0.85"/><circle cx="2.5" cy="-4.3" r="0.85"/><circle cx="4.3" cy="-2.5" r="0.85"/>
+                  <circle cx="5" cy="0" r="0.85"/><circle cx="4.3" cy="2.5" r="0.85"/><circle cx="2.5" cy="4.3" r="0.85"/>
+                  <circle cx="0" cy="5" r="0.85"/><circle cx="-2.5" cy="4.3" r="0.85"/><circle cx="-4.3" cy="2.5" r="0.85"/>
+                  <circle cx="-5" cy="0" r="0.85"/><circle cx="-4.3" cy="-2.5" r="0.85"/><circle cx="-2.5" cy="-4.3" r="0.85"/>
+                </g>
+              </svg>
+              Erasmus+ KA122-VET · S.A.L.E.N.T.O. 4.0
+            </span>
+            <span id="dbStatusBadge" class="status-badge">Verifica connessione...</span>
+          </div>
+          <h1>Hub Formativo Pre-Partenza, Co-design Agri-Hub &amp; Valori UE</h1>
+          <p class="muted">ITE "A. De Viti De Marco" Casarano (LE) · 4 Moduli con Quiz di verifica · Laboratorio Idee Studenti · Spagna, Portogallo &amp; Irlanda</p>
+        </div>
+        <div class="btn-row no-print">
+          <button id="btnEasyRead" type="button" onclick="toggleEasyRead()">Aa Lettura Facile</button>
+          <button id="btnCalm" type="button" onclick="toggleCalm()">Modalità Calma</button>
+          <button type="button" class="primary" onclick="exportReport()">Esporta Evidenza INAPP</button>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <div class="btn-row">
+          <span>Moduli superati: <strong id="statCourse">0/4</strong> (<span id="statCoursePts">0/12</span> quiz)</span>
+          <span>·</span>
+          <span>Idee Agri-Hub: <strong id="statIdeas">0</strong></span>
+          <span>·</span>
+          <span>Check-list: <strong id="statChecklist">0/8</strong></span>
+          <span>·</span>
+          <span>Valori UE: <strong id="statQuiz">0/6</strong></span>
+          <span>·</span>
+          <span>Mostra: <strong id="statWorks">0</strong></span>
+        </div>
+        <button type="button" class="no-print" onclick="speakSummary()">🔊 Ascolta guida</button>
+      </div>
+    </header>
+
+    <nav class="tabs no-print" role="tablist">
+      <button id="tab-corso" class="active" onclick="switchTab('corso')">1. Corso (4 Moduli + Quiz) &amp; Idee Agri-Hub</button>
+      <button id="tab-destinazioni" onclick="switchTab('destinazioni')">2. Guida Destinazioni &amp; Tips</button>
+      <button id="tab-valori" onclick="switchTab('valori')">3. Valori UE &amp; Role Play</button>
+      <button id="tab-europa" onclick="switchTab('europa')">4. Mostra "Europa è..."</button>
+      <button id="tab-docente" onclick="switchTab('docente')">5. OLS, Monitoraggio &amp; Docente</button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: CORSO 4 MODULI CON QUIZ + CO-DESIGN IDEE AGRI-HUB  -->
+    <!-- ========================================================= -->
+    <section id="panel-corso">
+      <div class="subtabs no-print">
+        <button id="csub-moduli" class="active" onclick="switchCorsoSub('moduli')">📚 Moduli Formativi &amp; Quiz di Verifica (4)</button>
+        <button id="csub-idee" onclick="switchCorsoSub('idee')">💡 Arricchisci Agri-Hub con le tue Idee</button>
+      </div>
+
+      <!-- Sotto-tab 1A: 4 Moduli con Quiz -->
+      <div id="corso-sub-moduli">
+        <div class="card">
+          <div class="header-top" style="margin-bottom:10px;">
+            <div>
+              <h2>Corso Preliminare alle Mobilità · Verifica Apprendimento</h2>
+              <p class="muted">Studia i 4 moduli e supera i mini-quiz di verifica (almeno 2 risposte esatte su 3 per modulo) per ottenere il pass di preparazione pre-partenza.</p>
+            </div>
+            <div class="btn-row">
+              <a class="btn-link" href="https://agrihub-pilota.vercel.app/" target="_blank" rel="noopener noreferrer">🌱 Pilota ↗</a>
+              <a class="btn-link" href="https://agrihub-esperienze.vercel.app/vie" target="_blank" rel="noopener noreferrer">🗺️ Esperienze ↗</a>
+              <a class="btn-link" href="https://agrihub-inclusione.vercel.app/" target="_blank" rel="noopener noreferrer">🤝 Inclusione ↗</a>
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div class="header-top" style="font-size:12.5px; color:var(--muted);">
+              <span>Avanzamento Corso Pre-Partenza</span>
+              <strong id="courseProgressLabel" style="color:var(--eu-blue);">0 di 4 moduli superati (0%)</strong>
+            </div>
+            <div class="progress-track"><div id="courseProgressBar" class="progress-fill" style="width:0%"></div></div>
+          </div>
+
+          <div id="courseSelector" class="grid-4"></div>
+          <div id="courseDetail" class="detail-box"></div>
+        </div>
+      </div>
+
+      <!-- Sotto-tab 1B: Laboratorio Co-design Idee per Arricchire Agri-Hub -->
+      <div id="corso-sub-idee" class="hidden">
+        <div class="card">
+          <div class="header-top" style="margin-bottom:10px;">
+            <div>
+              <h2>💡 Laboratorio Co-design: Arricchisci le Piattaforme Agri-Hub</h2>
+              <p class="muted">Hai un'idea per migliorare <strong>Agri-Hub Pilota</strong>, <strong>Esperienze</strong> o <strong>Inclusione</strong>? O hai visto una buona pratica in Spagna, Portogallo o Irlanda? Proponila qui per il tavolo tecnico scuola–Comune di Taviano!</p>
+            </div>
+            <button type="button" class="no-print" onclick="loadRemoteContributions()">↻ Aggiorna idee</button>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">Piattaforma da arricchire
+              <select id="ideaPlatform">
+                <option value="Agri-Hub Pilota">🌱 Agri-Hub Pilota (Mercati, QR, IA)</option>
+                <option value="Agri-Hub Esperienze">🗺️ Agri-Hub Esperienze (9 Vie, VR/360°)</option>
+                <option value="Agri-Hub Inclusione">🤝 Agri-Hub Inclusione (Autonomie, Calma)</option>
+              </select>
+            </label>
+            <label class="field">Tipo di contributo
+              <select id="ideaCategory">
+                <option value="Nuova funzione / IA">Nuova funzione digitale / IA</option>
+                <option value="Nuova tappa / Video 360°">Nuova tappa / Video 360°</option>
+                <option value="Accessibilità & Inclusione">Miglioramento accessibilità</option>
+                <option value="Best practice estera">Best practice osservata all'estero</option>
+                <option value="Business Plan Taviano">Idea per Mercati di Taviano</option>
+              </select>
+            </label>
+            <label class="field">Flusso / Classe
+              <select id="ideaFlow">
+                <option>Spagna – IA &amp; Agritech</option>
+                <option>Portogallo – Filiera &amp; Turismo</option>
+                <option>Irlanda – VR/AR &amp; Marketing</option>
+                <option>Portogallo – Percorso Protetto</option>
+                <option>Portogallo – ErasmusPro</option>
+                <option>Corso Pre-Partenza / Piano Estate</option>
+              </select>
+            </label>
+            <label class="field">Gruppo / Nickname (no cognomi minori)
+              <input id="ideaAuthor" type="text" maxlength="80" placeholder="Es. Team SIA 4A / Gruppo PT" />
+            </label>
+          </div>
+
+          <label class="field" style="margin-bottom:10px;">Titolo breve dell'idea
+            <input id="ideaTitle" type="text" maxlength="160" placeholder="Es. Mappa QR degli scarti floricoli per compostaggio circolare" />
+          </label>
+          <label class="field">Descrivi la proposta (Problema → Idea concreta → Beneficio per Taviano / gli utenti)
+            <textarea id="ideaText" rows="3" maxlength="2000" placeholder="Spiega cosa aggiungeresti alla piattaforma, da quale esperienza o bisogno nasce e come aiuterebbe studenti, agricoltori o visitatori..."></textarea>
+          </label>
+          <div id="ideaMsg" class="feedback hidden"></div>
+          <div style="margin-top:10px; text-align:right;">
+            <button id="btnSaveIdea" type="button" class="primary" onclick="saveIdea()">+ Invia proposta per Agri-Hub</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="header-top" style="margin-bottom:12px;">
+            <div>
+              <h3>Bacheca Proposte Studenti per Agri-Hub</h3>
+              <p class="muted">Filtra per piattaforma per raccogliere le idee migliori da sviluppare nei laboratori PNRR e con il Comune di Taviano.</p>
+            </div>
+            <div id="ideaFilterBar" class="btn-row"></div>
+          </div>
+          <div id="ideasList" class="grid-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: GUIDA DESTINAZIONI, TIPS & CHECKLIST PRE-PARTENZA  -->
+    <!-- ========================================================= -->
+    <section id="panel-destinazioni" class="hidden">
+      <div class="card">
+        <div class="header-top" style="margin-bottom:12px;">
+          <div>
+            <h2>Guida Pratica &amp; Tips sui Paesi di Destinazione</h2>
+            <p class="muted">Informazioni essenziali, vita quotidiana, cultura aziendale e mini-frasario con pronuncia audio per Spagna, Portogallo e Irlanda.</p>
+          </div>
+          <div id="destSelector" class="btn-row"></div>
+        </div>
+        <div id="destDetail"></div>
+      </div>
+
+      <div class="card">
+        <div class="header-top">
+          <div>
+            <h3>✅ Check-list Personale Pre-Partenza (Obbligatoria)</h3>
+            <p class="muted">Spunta ogni voce prima della partenza (salvata automaticamente su questo dispositivo).</p>
+          </div>
+          <span id="checklistBadge" class="tag">0/8 completate</span>
+        </div>
+        <div class="progress-track"><div id="checklistBar" class="progress-fill" style="width:0%"></div></div>
+        <div id="checklistGrid" class="grid-2" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: VALORI UE (CARTE + QUIZ + STORIE) & ROLE PLAY      -->
+    <!-- ========================================================= -->
+    <section id="panel-valori" class="hidden">
+      <div class="subtabs no-print">
+        <button id="sub-carte" class="active" onclick="switchValoriSub('carte')">🃏 Gioco Carte dei Valori &amp; Storie</button>
+        <button id="sub-roleplay" onclick="switchValoriSub('roleplay')">🎭 Role Play Europeo (4 scenari)</button>
+      </div>
+
+      <div id="valori-sub-carte">
+        <div class="card">
+          <div class="header-top" style="margin-bottom:12px;">
+            <div>
+              <h2>Le 6 Carte dei Valori Fondamentali UE (Art. 2 TUE)</h2>
+              <p class="muted">Esplora le carte, completa gli abbinamenti e invia una storia del tuo gruppo alla bacheca condivisa.</p>
+            </div>
+            <button type="button" class="primary" onclick="drawRandomCard()">🎲 Pesca una carta</button>
+          </div>
+          <div id="cardsGrid" class="grid-3"></div>
+          <div class="detail-box">
+            <div class="header-top">
+              <h3 id="detailTitle">Seleziona una carta</h3>
+              <button id="btnSpeakCard" type="button" class="hidden" onclick="speakCurrentCard()">🔊 Leggi ad alta voce</button>
+            </div>
+            <p id="detailDesc" class="muted" style="margin-top:4px;"></p>
+            <div id="detailExample" class="example-box hidden"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="header-top" style="margin-bottom:10px;">
+            <div>
+              <h3>Sfida: Abbina la carta alla situazione reale</h3>
+              <p class="muted">Scegli il valore europeo che rappresenta meglio ciascuna situazione di S.A.L.E.N.T.O. 4.0.</p>
+            </div>
+            <span id="quizCounter" class="tag">Situazione 1 di 6</span>
+          </div>
+          <p id="quizScenario" style="font-weight:600; margin:10px 0 12px;"></p>
+          <div id="quizOptions" class="grid-3"></div>
+          <div id="quizFeedback" class="feedback hidden"></div>
+          <div class="header-top" style="margin-top:14px;">
+            <button type="button" onclick="prevQuiz()">← Precedente</button>
+            <button type="button" class="primary" onclick="nextQuiz()">Prossima situazione →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="header-top">
+            <div>
+              <h3>Inventa una storia a partire da una carta</h3>
+              <p class="muted">Usa solo un nome di gruppo o nickname (no cognomi di minori). In modalità Supabase appare dopo approvazione docente.</p>
+            </div>
+            <button type="button" class="no-print" onclick="loadRemoteContributions()">↻ Aggiorna bacheca</button>
+          </div>
+          <div class="form-grid">
+            <label class="field">Valore scelto
+              <select id="storyValue">
+                <option>Dignità Umana</option><option>Libertà</option><option>Democrazia</option>
+                <option>Uguaglianza</option><option>Stato di Diritto</option><option>Diritti Umani</option>
+              </select>
+            </label>
+            <label class="field">Gruppo / Nickname (no dati sensibili)
+              <input id="storyAuthor" type="text" maxlength="80" placeholder="Es. Team Spagna – 4A SIA" />
+            </label>
+            <label class="field">Contesto / Flusso
+              <select id="storyContext">
+                <option>Spagna – Agritech &amp; IA</option>
+                <option>Portogallo – Filiera &amp; Turismo</option>
+                <option>Irlanda – VR/AR &amp; Marketing</option>
+                <option>Portogallo – Percorso Protetto</option>
+                <option>Taviano – Mercati &amp; Agri-Hub</option>
+              </select>
+            </label>
+          </div>
+          <textarea id="storyText" rows="3" maxlength="2000" placeholder="Scrivi qui la storia o situazione reale (min. 5 caratteri)..."></textarea>
+          <div id="storyMsg" class="feedback hidden"></div>
+          <div style="margin-top:10px; text-align:right;">
+            <button id="btnSaveStory" type="button" class="primary" onclick="saveStory()">Invia storia alla bacheca</button>
+          </div>
+          <div id="storiesList" class="grid-2" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <div id="valori-sub-roleplay" class="hidden">
+        <div class="card">
+          <div class="header-top" style="margin-bottom:14px;">
+            <div>
+              <h2>Role Play: Simulazioni sui Valori Europei</h2>
+              <p class="muted">Scegli uno scenario e decidi con il gruppo come agire secondo i valori dell'Unione europea.</p>
+            </div>
+            <div id="rpSelector" class="btn-row"></div>
+          </div>
+          <div id="rpBody" class="detail-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: PROGETTO CREATIVO & MOSTRA "EUROPA È..."           -->
+    <!-- ========================================================= -->
+    <section id="panel-europa" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Officina Creativa: "Europa è..."</h2>
+          <p class="muted">Crea la tua scheda per la mostra scolastica e per le piattaforme Agri-Hub.</p>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+            <label class="field">Completa: "Europa è..."
+              <input id="euHeadline" type="text" maxlength="160" oninput="updatePosterPreview()" placeholder="Es. una terra che trasforma le sfide in futuro per tutti" />
+            </label>
+            <div class="form-grid" style="margin:0;">
+              <label class="field">Formato
+                <select id="euFormat" onchange="updatePosterPreview()">
+                  <option>🖼️ Poster digitale</option><option>🎙️ Script Podcast bilingue</option>
+                  <option>🎥 Storyboard Video 360°</option><option>🧩 Collage Lettura Facile</option>
+                </select>
+              </label>
+              <label class="field">Flusso / Classe
+                <select id="euFlow" onchange="updatePosterPreview()">
+                  <option>Spagna – IA &amp; Agritech</option><option>Portogallo – Filiera &amp; Turismo</option>
+                  <option>Irlanda – VR/AR &amp; Marketing</option><option>Portogallo – Percorso Protetto</option>
+                  <option>Portogallo – ErasmusPro</option><option>Laboratorio di Classe</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">Gruppo / Nickname (no cognomi di minori)
+              <input id="euAuthor" type="text" maxlength="80" oninput="updatePosterPreview()" placeholder="Es. Team Turismo 4B – Casarano" />
+            </label>
+            <div>
+              <div style="font-size:12.5px; font-weight:600; color:var(--muted); margin-bottom:6px;">Valori UE collegati:</div>
+              <div id="euValueChecks" class="btn-row"></div>
+            </div>
+            <label class="field">Testo / Racconto / Traccia Podcast (IT o EN)
+              <textarea id="euBody" rows="3" maxlength="2000" oninput="updatePosterPreview()" placeholder="Scrivi il messaggio per la mostra scolastica..."></textarea>
+            </label>
+            <div id="workMsg" class="feedback hidden"></div>
+            <div class="btn-row" style="justify-content:flex-end;">
+              <button type="button" onclick="window.print()">🖨️ Stampa / PDF</button>
+              <button id="btnSaveWork" type="button" class="primary" onclick="saveEuropaWork()">+ Invia alla Mostra</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:10px;">Anteprima Scheda Mostra</div>
+          <div class="poster">
+            <div>
+              <div class="header-top" style="margin-bottom:10px;">
+                <span id="prevFormat" class="tag">🖼️ Poster digitale</span>
+                <span id="prevFlow" class="muted" style="font-weight:600;">Spagna – IA &amp; Agritech</span>
+              </div>
+              <div style="font-size:12px; font-weight:800; color:var(--eu-blue); letter-spacing:0.08em; text-transform:uppercase;">Europa è...</div>
+              <h3 id="prevHeadline" style="font-size:22px; margin:6px 0 10px; color:var(--text);">una terra che trasforma le sfide in futuro per tutti</h3>
+              <p id="prevBody" class="muted" style="font-size:14px;">Qui apparirà il testo della tua opera creativa per la mostra scolastica S.A.L.E.N.T.O. 4.0.</p>
+              <div id="prevTags" style="margin-top:12px;"></div>
+            </div>
+            <div class="stats-bar" style="margin-top:16px;">
+              <strong id="prevAuthor">Autore: Team ITE Casarano</strong>
+              <span class="muted" style="font-size:12px;">Finanziato dall'UE · Erasmus+ KA122-VET</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="header-top" style="margin-bottom:10px;">
+          <div>
+            <h3>Galleria Mostra "Europa è..."</h3>
+            <p class="muted">Contributi approvati e condivisi per la mostra scolastica e il tavolo con il Comune di Taviano.</p>
+          </div>
+          <div class="btn-row">
+            <span id="galleryCount" class="tag">0 opere</span>
+            <button type="button" class="no-print" onclick="loadRemoteContributions()">↻ Aggiorna</button>
+          </div>
+        </div>
+        <div id="europaGallery" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: OLS, MONITORAGGIO & AREA DOCENTE INAPP             -->
+    <!-- ========================================================= -->
+    <section id="panel-docente" class="hidden">
+      <div class="card">
+        <div class="header-top" style="margin-bottom:10px;">
+          <div>
+            <h2>OLS (Supporto Linguistico) &amp; Form di Monitoraggio INAPP</h2>
+            <p class="muted">Sezione predisposta per centralizzare la preparazione linguistica e i moduli di monitoraggio dei flussi.</p>
+          </div>
+          <span class="tag pending">Prossimo rilascio</span>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="detail-box" style="margin-top:0;">
+            <h3>🗣️ OLS – Online Language Support</h3>
+            <p class="muted" style="margin:6px 0 10px;">Accesso ai percorsi linguistici europei per i 30 partecipanti (Inglese, Spagnolo, Portoghese tecnico Agritech &amp; Turismo).</p>
+            <ul class="clean">
+              <li>Test di posizionamento e corsi gratuiti su EU Academy / OLS</li>
+              <li>Mini-frasari settoriali già attivi nel Tab 2 (Guida Destinazioni)</li>
+              <li>Spazio riservato per caricare i link ai corsi OLS di classe</li>
+            </ul>
+            <div style="margin-top:10px;">
+              <a class="btn-link" href="https://academy.europa.eu/" target="_blank" rel="noopener noreferrer">Apri EU Academy / OLS ↗</a>
+            </div>
+          </div>
+          <div class="detail-box" style="margin-top:0;">
+            <h3>📋 Form di Monitoraggio Flussi (Su Supabase)</h3>
+            <p class="muted" style="margin:6px 0 10px;">Moduli digitali da agganciare qui per documentare il corretto andamento dei 6 flussi in vista della visita INAPP:</p>
+            <ul class="clean">
+              <li><strong>Pre-partenza:</strong> questionario aspettative/autostima e livello DigComp 2.2</li>
+              <li><strong>In itinere:</strong> Logbook settimanale studenti e check-in accompagnatori</li>
+              <li><strong>Post-rientro:</strong> valutazione competenze, feedback tutor e verifica EU Survey</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="header-top" style="margin-bottom:12px;">
+          <div>
+            <h2>Area Docente · Moderazione Idee, Storie &amp; Mostra (Supabase Auth)</h2>
+            <p class="muted">Accedi con il tuo account docente già attivo su <strong>Supabase Auth (Agri-Hub)</strong> per approvare o rimuovere le proposte Agri-Hub, le storie e i poster.</p>
+          </div>
+          <span id="teacherStatusTag" class="tag">Non autenticato</span>
+        </div>
+
+        <div id="teacherLoginBox" class="detail-box" style="margin-top:0;">
+          <div class="form-grid" style="margin-top:0;">
+            <label class="field">Email docente (Supabase Auth)
+              <input id="teacherEmail" type="email" autocomplete="username" placeholder="docente@scuola.edu.it" />
+            </label>
+            <label class="field">Password
+              <input id="teacherPass" type="password" autocomplete="current-password" placeholder="••••••••" />
+            </label>
+          </div>
+          <div id="authMsg" class="feedback hidden"></div>
+          <div class="btn-row" style="justify-content:flex-end; margin-top:8px;">
+            <button id="btnLogin" type="button" class="primary" onclick="teacherLogin()">Accedi come Docente</button>
+          </div>
+        </div>
+
+        <div id="teacherPanelBox" class="hidden">
+          <div class="header-top" style="margin-bottom:12px;">
+            <span id="teacherEmailLabel" class="muted" style="font-weight:600;"></span>
+            <div class="btn-row">
+              <button type="button" onclick="loadRemoteContributions()">↻ Ricarica coda</button>
+              <button type="button" class="danger" onclick="teacherLogout()">Esci</button>
+            </div>
+          </div>
+          <div id="moderationList" class="grid-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Finanziato dall'Unione europea – Programma Erasmus+ KA122-VET (Form ID: KA122-VET-BB856F22) · ITE "A. De Viti De Marco" Casarano (LE) · Tutela privacy minori GDPR (nessun dato sensibile raccolto).
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 4 MODULI CORSO PRE-PARTENZA CON QUIZ DI VERIFICA APPRENDIMENTO
+    // =========================================================================
+    const COURSE_MODULES = [
+      {
+        id: 'mercati',
+        icon: '🌱',
+        badge: 'Modulo 1 · Mercati & IA',
+        title: 'Riqualificazione Mercati & Agricoltura 4.0',
+        platformName: 'Agri-Hub Pilota',
+        platformUrl: 'https://agrihub-pilota.vercel.app/',
+        flows: 'Spagna (8+1) · Portogallo (8+1) · ErasmusPro (2)',
+        summary: 'Come trasformare la crisi post-Xylella e i mercati all\'ingrosso ortofrutticolo e floricolo di Taviano in un hub logistico intelligente, tracciabile e circolare.',
+        easySummary: 'Usiamo computer, codici QR e satelliti per aiutare i mercati di fiori e frutta di Taviano a lavorare meglio, sprecare meno e rispettare chi lavora nei campi.',
+        pillars: [
+          'Osservatorio Mercati & Nomenclatura: 79 prodotti standardizzati, prezzi trasparenti e filtri biologico / nichel-free.',
+          'Tracciabilità Lotti (QR) & Diario di Campo: passaporto digitale dalla serra alla cassetta per certificare origine e operazioni colturali.',
+          'Clima & Economia Circolare: mappa dei terreni incolti "Terra Libera", satelliti Copernicus Sentinel-2 (indice NDVI), meteo agronomico e raccolta scarti.',
+          'Governance, Lavoro Sicuro & Memoria Viva: sicurezza del lavoro agricolo e Tutor AI ancorato ai Saperi Salentini.'
+        ],
+        mission: [
+          'Osservare in Spagna/Portogallo come si usano sensori IoT, dati meteo e IA per prevedere la domanda e ridurre gli sprechi.',
+          'Annotare almeno 2 processi logistici replicabili nei mercati di Taviano e proporli nel Laboratorio Idee Agri-Hub.'
+        ],
+        quiz: [
+          {
+            q: 'A cosa serve l\'indice satellitare Copernicus NDVI presente su Agri-Hub Pilota?',
+            opts: ['A monitorare da satellite il vigore vegetativo e la salute delle colture', 'A calcolare automaticamente il costo del volo aereo', 'A tradurre i menu dei ristoranti in inglese'],
+            ans: 0,
+            exp: 'Esatto! Sentinel-2 (Copernicus) fornisce dati NDVI per monitorare lo stato delle colture e i terreni in rigenerazione post-Xylella.'
+          },
+          {
+            q: 'Qual è lo scopo principale del passaporto digitale con QR code sui lotti?',
+            opts: ['Sostituire i documenti d\'identità degli studenti', 'Garantire trasparenza su origine geografica, certificazioni e diario di campo', 'Nascondere il nome del produttore locale'],
+            ans: 1,
+            exp: 'Esatto! Il QR collega direttamente il campo alla cassetta, rendendo verificabili qualità, origine e filiera.'
+          },
+          {
+            q: 'Cos\'è "Terra Libera" all\'interno di Agri-Hub Pilota?',
+            opts: ['Un videogioco sulle capitali europee', 'La mappatura partecipata dei terreni agricoli incolti e recuperabili post-Xylella', 'Un\'app per prenotare hotel in Spagna'],
+            ans: 1,
+            exp: 'Esatto! "Terra Libera" mappa i terreni recuperabili per favorire la rigenerazione agricola ed economica del Basso Salento.'
+          }
+        ]
+      },
+      {
+        id: 'marketing',
+        icon: '🗺️',
+        badge: 'Modulo 2 · Marketing & VR',
+        title: 'Marketing Territoriale & Realtà Immersiva',
+        platformName: 'Agri-Hub Esperienze',
+        platformUrl: 'https://agrihub-esperienze.vercel.app/vie',
+        flows: 'Irlanda (8+1) · Portogallo (8+1) · Turismo / RIM',
+        summary: 'Destagionalizzare l\'offerta del Basso Salento oltre i soli mesi estivi, trasformando serre, masserie e produzioni tipiche in esperienze digitali immersive (VR/AR e video 360°) per buyer e visitatori europei.',
+        easySummary: 'Raccontiamo i fiori, l\'olio e le campagne del Salento tutto l\'anno usando mappe interattive, video a 360 gradi e visori di realtà virtuale.',
+        pillars: [
+          'Le 9 Vie del Gusto su mappa interattiva: Via del Garofano (identità di Taviano), Olio EVO DOP, Negramaro, Presidi Slow Food, Miele & Api.',
+          'Destagionalizzazione: 11 Giornate del Raccolto da febbraio a novembre con cartelli QR stampabili.',
+          'Immersive Storytelling: video 360° e tour virtuali delle aziende in riconversione da portare alle fiere internazionali (es. Arezzo).',
+          'Accessibilità: la "Via dei Sensi" (1,5 km pianeggiante, tatto/profumi/suoni) come ponte diretto con Agri-Hub Inclusione.'
+        ],
+        mission: [
+          'Studiare in Irlanda e Portogallo storyboard 360°, contenuti AR/VR e strategie di turismo digitale bilingue.',
+          'Proporre una nuova tappa QR o un prototipo immersivo nel Laboratorio Idee per Agri-Hub Esperienze.'
+        ],
+        quiz: [
+          {
+            q: 'Cosa significa "destagionalizzare" il turismo nel Basso Salento?',
+            opts: ['Chiudere le aziende agricole nei mesi estivi', 'Valorizzare il territorio con esperienze e produzioni tipiche durante tutto l\'anno, non solo in estate', 'Promuovere esclusivamente le spiagge ad agosto'],
+            ans: 1,
+            exp: 'Esatto! Itinerari come la Via del Garofano (feb-apr) o dell\'Olio EVO (ott-nov) e i tour VR attraggono visitatori e buyer in ogni stagione.'
+          },
+          {
+            q: 'Quale percorso di Agri-Hub Esperienze è progettato specificamente come ponte accessibile e sensoriale?',
+            opts: ['La Via dei Sensi (1,5 km pianeggiante)', 'La Tangenziale di Lecce', 'La Via dell\'Alta Quota'],
+            ans: 0,
+            exp: 'Esatto! La Via dei Sensi unisce natura lenta, tatto, profumi e suoni in un percorso pianeggiante aperto a tutti.'
+          },
+          {
+            q: 'A cosa servono i video 360° e i visori VR/AR nel progetto S.A.L.E.N.T.O. 4.0?',
+            opts: ['Solo per giocare durante la ricreazione', 'A permettere a buyer e visitatori in fiere internazionali di vivere a distanza serre, raccolti e masserie salentine', 'A sostituire completamente il lavoro degli agricoltori'],
+            ans: 1,
+            exp: 'Esatto! L\'Immersive Storytelling trasforma i prodotti locali in esperienze memorabili visibili ovunque in Europa.'
+          }
+        ]
+      },
+      {
+        id: 'inclusione',
+        icon: '🤝',
+        badge: 'Modulo 3 · Inclusione',
+        title: 'Inclusione, Universal Design & Autonomie',
+        platformName: 'Agri-Hub Inclusione',
+        platformUrl: 'https://agrihub-inclusione.vercel.app/',
+        flows: 'Portogallo Protetto Blended (2+2) · Tutti i 30 partecipanti',
+        summary: 'Costruire un ecosistema educativo e lavorativo che non lascia indietro nessuno: agricoltura sociale (L. 141/2015), Universal Design, tecnologie inclusive (AR/VR) e percorsi personalizzati senza etichette.',
+        easySummary: 'La natura e la tecnologia aiutano ogni ragazzo e ogni ragazza a imparare con i propri tempi, in modo calmo, chiaro e accogliente, senza fretta.',
+        pillars: [
+          'Universal Design nativo: livelli Base e Avanzato (PCTO & Lavoro), Modalità Calma, Lettura Facile e voce guida senza registrazioni.',
+          'Percorsi Sensoriali & 3D/VR: "La Pianta Ti Parla" con dati reali di Taviano, giochi 3D/AR e frutteto a 360° con visori Meta Quest.',
+          'Autonomia Pratica & Orientamento: Laboratorio Contabilità Facilitata (bilancia visiva) e Progetto Agropia (filiera del fico d\'India).',
+          'Rete & Tutela Privacy: dialogo con Comune di Taviano, Amici di Nico e aziende inclusive; nessuna diagnosi clinica salvata online (GDPR).'
+        ],
+        mission: [
+          'Per il flusso protetto Portogallo (7 gg Blended): usare Agri-Hub Inclusione nella fase virtuale pre-partenza per familiarizzare con le routine.',
+          'Segnalare nel Laboratorio Idee nuove funzioni accessibili osservate durante gli stage europei.'
+        ],
+        quiz: [
+          {
+            q: 'Qual è il principio alla base della "Modalità Calma" e della "Lettura Facile" su Agri-Hub Inclusione?',
+            opts: ['Creare un sito separato e nascosto', 'Universal Design: rendere gli strumenti chiari, accessibili e sereni per tutti, senza etichette', 'Ridurre i contenuti togliendo tutte le informazioni utili'],
+            ans: 1,
+            exp: 'Esatto! L\'Universal Design progetta ambienti flessibili che aiutano chi ha bisogni specifici e migliorano l\'esperienza di chiunque.'
+          },
+          {
+            q: 'Quale regola fondamentale sulla privacy dei minori rispetta Agri-Hub Inclusione (e l\'intera selezione Erasmus+)?',
+            opts: ['Pubblicare le certificazioni BES sul sito della scuola', 'Non raccogliere né pubblicare mai diagnosi cliniche o dati sanitari (art. 9 GDPR)', 'Chiedere la password dell\'account personale agli studenti'],
+            ans: 1,
+            exp: 'Esatto! La tutela della dignità e dei dati particolari dei minori è assoluta: nessuna diagnosi clinica viene raccolta o esposta.'
+          },
+          {
+            q: 'Come funziona il percorso protetto Blended in Portogallo per i 2 studenti neurodivergenti?',
+            opts: ['Senza preparazione, da soli per 3 mesi', 'Fase virtuale pre-partenza + 7 giorni protetti con accompagnamento dedicato 1:1 e tempi personalizzati', 'In competizione nella stessa graduatoria meritocratica con media e B2'],
+            ans: 1,
+            exp: 'Esatto! Sfrutta la deroga Erasmus+ per minori opportunità (minimo 2 giorni motivati), fase virtuale e supporto dedicato 1:1.'
+          }
+        ]
+      },
+      {
+        id: 'pronti',
+        icon: '✈️',
+        badge: 'Modulo 4 · Mobilità & Regole',
+        title: 'Pronti a Partire: Sicurezza, Diritti & Destinazioni',
+        platformName: 'Guida Destinazioni (Tab 2)',
+        platformUrl: '#destinazioni',
+        flows: 'Tutti i 30 partecipanti · ES, PT, IE & Staff',
+        summary: 'Tutto ciò che occorre sapere per affrontare la mobilità europea in sicurezza e consapevolezza: documenti obbligatori, formazione 81/08, riconoscimento Europass/PCTO, gestione emergenze e accortezze pratiche nei 3 Paesi.',
+        easySummary: 'Le regole semplici per viaggiare sicuri in Spagna, Portogallo e Irlanda: documenti, tessera sanitaria, numero 112 e cosa mettere in valigia.',
+        pillars: [
+          'Documenti & Sicurezza obbligatori: Documento valido per l\'espatrio, Tessera Sanitaria Europea (TEAM), consenso genitori (minorenni) e corso sicurezza D.Lgs. 81/2008.',
+          'Accordi & Riconoscimento: Learning Agreement prima della partenza, diario di bordo in itinere, EU Survey obbligatoria al rientro e rilascio certificato Europass Mobility.',
+          'Accortezze pratiche Paesi: fuso -1 ora in Portogallo e Irlanda; presa Tipo G (adattatore obbligatorio!) e guida a sinistra in Irlanda; numero emergenze unico europeo 112.',
+          'Scadenza inderogabile ErasmusPro (Portogallo 92 gg): partenza tassativa entro il 24 agosto 2027 per chiudere entro la fine progetto (30/11/2027).'
+        ],
+        mission: [
+          'Completare tutte le 8 voci della Check-list Pre-Partenza nel Tab 2.',
+          'Esercitarsi con il mini-frasario audio del proprio Paese di destinazione e completare il test OLS.'
+        ],
+        quiz: [
+          {
+            q: 'Quali due accortezze pratiche sono indispensabili per chi parte in Irlanda?',
+            opts: ['Cambiare gli Euro in Dollari e guidare a destra', 'Portare un adattatore per prese elettriche Tipo G e guardare prima a destra attraversando la strada (guida a sinistra)', 'Spostare l\'orologio avanti di 3 ore'],
+            ans: 1,
+            exp: 'Esatto! In Irlanda si usa l\'Euro, il fuso è -1h, ma le prese sono Tipo G (3 spinotti piatti) e si guida a sinistra!'
+          },
+          {
+            q: 'Qual è il numero unico gratuito di emergenza valido in Spagna, Portogallo e Irlanda?',
+            opts: ['112 (valido in tutta l\'Unione europea)', '911', '800-000'],
+            ans: 0,
+            exp: 'Esatto! Il 112 funziona gratuitamente in tutta l\'UE (in Irlanda è attivo anche il 999), affiancato dalla Tessera Sanitaria Europea (TEAM).'
+          },
+          {
+            q: 'Quale documento europeo certifica formalmente al rientro le competenze acquisite in mobilità?',
+            opts: ['Lo scontrino del biglietto aereo', 'Il certificato Europass Mobility (firmato da scuola e partner ospitante)', 'Un post sui social'],
+            ans: 1,
+            exp: 'Esatto! L\'Europass Mobility attesta ufficialmente le competenze tecniche, linguistiche e trasversali, integrato con PCTO ed ECVET.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. GUIDA PRATICA & TIPS DESTINAZIONI
+    // =========================================================================
+    const DESTINATIONS = [
+      {
+        id: 'es', flag: '🇪🇸', name: 'Spagna', flowLabel: 'SHORT-01 · 8 studenti + 1 accompagnatore · 30+2 gg (IA & Agritech)', langCode: 'es-ES',
+        meta: [
+          { k: 'Fuso orario', v: 'Stesso dell\'Italia (UTC+2 estate)' },
+          { k: 'Moneta & Prese', v: 'Euro (€) · Prese C/F (come Italia)' },
+          { k: 'Clima Estivo', v: 'Caldo e soleggiato (28–38°C)' },
+          { k: 'Emergenze', v: '112 (Unico Europeo) + TEAM' }
+        ],
+        tips: [
+          'Orari quotidiani: pranzo spesso tra le 14:00 e le 15:30 e cena dalle 21:00; nelle aziende tecnologiche l\'orario lavorativo estivo può essere continuato (es. 8:00–15:00, "jornada intensiva").',
+          'Cultura aziendale: ambiente cordiale e informale (si usa spesso il "tú"), ma puntualità e rispetto delle scadenze sono molto apprezzati.',
+          'Caldo e idratazione: portare borraccia, cappello e abbigliamento leggero ma decoroso per visite in serra o aziende agritech.',
+          'Trasporti: usare le tessere ricaricabili urbane multi-corsa per risparmiare rispetto al biglietto singolo.'
+        ],
+        specialBoxTitle: 'Focus Tecnico Agritech in Spagna',
+        specialBoxText: 'La Spagna è leader europeo nelle serre hi-tech, gestione idrica smart e sensoristica per l\'ortofrutta. Presta attenzione ai sistemi di irrigazione di precisione e ai software di tracciabilità: annota le idee nel Laboratorio Co-design per Agri-Hub Pilota!',
+        phrases: [
+          { it: 'Buongiorno, sono uno studente Erasmus dall\'Italia.', tr: 'Buenos días, soy estudiante Erasmus de Italia.' },
+          { it: 'Come utilizzate i dati per ottimizzare l\'irrigazione?', tr: '¿Cómo utilizan los datos para optimizar el riego?' },
+          { it: 'Può ripetere più lentamente, per favore?', tr: '¿Puede repetir más despacio, por favor?' },
+          { it: 'Posso fare una foto/video per il mio progetto scolastico?', tr: '¿Puedo hacer una foto o un vídeo para mi proyecto escolar?' }
+        ]
+      },
+      {
+        id: 'pt', flag: '🇵🇹', name: 'Portogallo', flowLabel: 'SHORT-02 (8+1, 30 gg) · SHORT-04 Protetto (2+2, 7 gg Blended) · ErasmusPro (2, 92 gg)', langCode: 'pt-PT',
+        meta: [
+          { k: 'Fuso orario', v: '-1 ora rispetto all\'Italia (UTC+1)' },
+          { k: 'Moneta & Prese', v: 'Euro (€) · Prese C/F (come Italia)' },
+          { k: 'Clima Estivo', v: 'Mite/ventoso su costa, caldo interno' },
+          { k: 'Emergenze', v: '112 (Unico Europeo) + TEAM' }
+        ],
+        tips: [
+          'Fuso orario: appena atterri ricorda di spostare l\'orologio indietro di 1 ora rispetto all\'Italia (utile per le call con famiglia e scuola!).',
+          'Clima atlantico: anche in piena estate la sera su costa tira vento fresco — mettere sempre in valigia una felpa o giacca antivento.',
+          'Accoglienza e cortesia: i portoghesi sono molto ospitali e pazienti; tantissimi parlano un ottimo inglese, ma salutare in portoghese apre subito un sorriso.',
+          'Pagamenti: alcuni piccoli negozi locali accettano carte "Multibanco" portoghesi e contanti; tieni sempre una piccola quota in contanti insieme alla carta.'
+        ],
+        specialBoxTitle: 'Doppia Nota: Percorso Protetto (7 gg) & ErasmusPro (92 gg)',
+        specialBoxText: '• Percorso Protetto Blended (2+2): tempi distesi, pause calme programmate, accompagnamento dedicato 1:1 e preparazione virtuale anticipata su Agri-Hub Inclusione.\n• ErasmusPro (2 neodiplomati, 92 gg): partenza tassativa entro il 24 agosto 2027 (chiusura progetto 30/11/2027); organizzare subito abbonamento trasporti e diario settimanale per il Business Plan finale sui mercati di Taviano.',
+        phrases: [
+          { it: 'Buongiorno, grazie per l\'accoglienza!', tr: 'Bom dia, obrigado pela receção!' },
+          { it: 'Lavoriamo su un progetto di agricoltura sostenibile e turismo.', tr: 'Trabalhamos num projeto de agricultura sustentável e turismo.' },
+          { it: 'Avremmo bisogno di una breve pausa tranquilla.', tr: 'Precisaríamos de uma pequena pausa tranquila.' },
+          { it: 'Può spiegarmi come funziona questa attività?', tr: 'Pode explicar-me como funciona esta atividade?' }
+        ]
+      },
+      {
+        id: 'ie', flag: '🇮🇪', name: 'Irlanda', flowLabel: 'SHORT-03 · 8 studenti + 1 accompagnatore · 30+2 gg (VR/AR & Marketing)', langCode: 'en-IE',
+        meta: [
+          { k: 'Fuso orario', v: '-1 ora rispetto all\'Italia (UTC+1)' },
+          { k: 'Moneta & Prese', v: 'Euro (€) · PRESA TIPO G (serve adattatore!)' },
+          { k: 'Clima Estivo', v: 'Fresco e variabile (15–22°C, piogge brevi)' },
+          { k: 'Emergenze', v: '112 oppure 999 + TEAM' }
+        ],
+        tips: [
+          'ADATTATORE OBBLIGATORIO: in Irlanda le prese elettriche sono a 3 spinotti piatti (Tipo G). Porta almeno 1–2 adattatori prima di partire!',
+          'Guida a sinistra: quando attraversi la strada guarda PRIMA A DESTRA (le auto arrivano dal lato opposto rispetto all\'Italia!).',
+          'Abbigliamento "a cipolla": il meteo cambia rapidamente nella stessa giornata; indispensabili k-way/giacca impermeabile con cappuccio e scarpe comode resistenti alla pioggia.',
+          'Trasporti & Cultura: attivare subito la TFI Leap Card per bus/tram; stile comunicativo molto educato ("please", "thank you", "cheers") e massima puntualità.'
+        ],
+        specialBoxTitle: 'Focus Tecnico VR/AR & Digital Marketing in Irlanda',
+        specialBoxText: 'L\'Irlanda è uno dei principali hub europei per agenzie digitali, storytelling multimediale e turismo esperienziale. Condividi le migliori tecniche osservate nel Laboratorio Idee per Agri-Hub Esperienze!',
+        phrases: [
+          { it: 'Piacere di conoscerla, faccio parte del progetto Erasmus+ Salento 4.0.', tr: 'Nice to meet you, I am part of the Erasmus+ Salento 4.0 project.' },
+          { it: 'Stiamo sviluppando tour virtuali 360° per promuovere il turismo rurale.', tr: 'We are developing 360-degree virtual tours to promote rural tourism.' },
+          { it: 'Potrebbe darmi un feedback su questo prototipo?', tr: 'Could you please give me some feedback on this prototype?' },
+          { it: 'Scusi, potrebbe parlare un po\' più lentamente?', tr: 'Excuse me, could you speak a little more slowly?' }
+        ]
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: 'doc', label: 'Carta d\'identità valida per l\'espatrio (o Passaporto) non scaduta' },
+      { id: 'team', label: 'Tessera Sanitaria Europea (TEAM) valida e portata con sé' },
+      { id: 'consenso', label: 'Consenso scritto di entrambi i genitori (per studenti minorenni)' },
+      { id: 'sicurezza', label: 'Attestato formazione sicurezza D.Lgs. 81/2008 (generale + specifica) completato' },
+      { id: 'accordi', label: 'Learning Agreement e Grant Agreement firmati e archiviati' },
+      { id: 'ols', label: 'Accesso piattaforma linguistica OLS e test iniziale completati' },
+      { id: 'emergenze', label: 'Numeri di emergenza salvati (Accompagnatore, Referente Erasmus+, Tutor estero, 112)' },
+      { id: 'bagaglio', label: 'Kit pratico pronto (adattatore Tipo G per Irlanda, antivento/k-way, medicine personali con ricetta)' }
+    ];
+
+    // =========================================================================
+    // 3. VALORI EUROPEI, QUIZ & ROLE PLAY
+    // =========================================================================
+    const EU_VALUES = [
+      { id: 'dignita', name: 'Dignità Umana', icon: '🤝', short: 'Ogni persona ha valore in sé e merita rispetto, ascolto e protezione.', easy: 'Ogni persona vale tantissimo. Nessuno deve essere escluso o preso in giro.', example: 'Esempio S.A.L.E.N.T.O. 4.0: Nel percorso protetto in Portogallo, i ritmi, gli spazi e il supporto 1:1 sono pensati su misura per valorizzare i talenti dei ragazzi neurodivergenti.' },
+      { id: 'liberta', name: 'Libertà', icon: '🕊️', short: 'Libertà di movimento, studio, pensiero, espressione e scelta del proprio futuro.', easy: 'Poter viaggiare, imparare, dire la propria idea con rispetto e costruire il proprio futuro.', example: 'Esempio S.A.L.E.N.T.O. 4.0: Gli studenti del Basso Salento superano l\'isolamento geografico scegliendo tirocini innovativi in Spagna, Portogallo e Irlanda.' },
+      { id: 'democrazia', name: 'Democrazia', icon: '🗳️', short: 'Partecipazione attiva, confronto aperto e decisioni condivise nella comunità.', easy: 'Decidere insieme ascoltando la voce di tutti, a scuola e nel proprio paese.', example: 'Esempio S.A.L.E.N.T.O. 4.0: Studenti, docenti, Comune di Taviano e operatori dei mercati co-progettano le soluzioni digitali di Agri-Hub in un tavolo partecipato.' },
+      { id: 'uguaglianza', name: 'Uguaglianza', icon: '⚖️', short: 'Pari diritti e pari opportunità per tutti, rimuovendo ostacoli economici o sociali.', easy: 'Dare a tutti le stesse possibilità, aiutando di più chi parte con qualche difficoltà.', example: 'Esempio S.A.L.E.N.T.O. 4.0: Almeno il 40% dei posti è riservato a studenti con minori opportunità, con copertura totale dei costi e misure compensative al colloquio.' },
+      { id: 'stato_diritto', name: 'Stato di Diritto', icon: '📜', short: 'Regole chiare, uguali per tutti, trasparenza amministrativa e rispetto della legalità.', easy: 'Regole chiare e giuste, scritte prima e uguali per tutti, senza favoritismi.', example: 'Esempio S.A.L.E.N.T.O. 4.0: Criteri di selezione deliberati in Collegio Docenti, commissione collegiale, gestione conflitti di interesse e tracciabilità trasparente dei lotti QR su Agri-Hub.' },
+      { id: 'diritti_umani', name: 'Diritti Umani', icon: '🌍', short: 'Tutela della salute, sicurezza sul lavoro, privacy, istruzione e non discriminazione.', easy: 'Il diritto di stare al sicuro, di imparare, di lavorare bene e di avere la propria privacy protetta.', example: 'Esempio S.A.L.E.N.T.O. 4.0: Formazione sicurezza D.Lgs. 81/2008 prima della partenza, tutela rigorosa dei dati riservati (art. 9 GDPR) e modulo "Lavoro Agricolo Sicuro" su Agri-Hub Pilota.' }
+    ];
+
+    const QUIZ_ITEMS = [
+      { text: 'La scuola pubblica i criteri di selezione prima dell\'apertura del bando, nomina una commissione e fa firmare la dichiarazione di assenza di conflitto di interessi.', answer: 'stato_diritto', why: 'Esatto! Regole chiare, pubbliche prima della selezione e uguali per tutti rappresentano lo Stato di Diritto.' },
+      { text: 'Una studentessa con basso ISEE ottiene un posto nella quota di riserva Erasmus+ con copertura totale delle spese e il suo ISEE non viene mai pubblicato in graduatoria.', answer: 'uguaglianza', why: 'Esatto! Abbattere le barriere economiche per offrire a tutti le stesse opportunità è il cuore dell\'Uguaglianza.' },
+      { text: 'Due ragazzi neurodivergenti svolgono una mobilità protetta in Portogallo con accompagnamento dedicato 1:1, tempi calmi e attività di agricoltura sociale su misura.', answer: 'dignita', why: 'Esatto! Rispettare i tempi, i bisogni e il valore unico di ciascuno concretizza la Dignità Umana.' },
+      { text: 'Tutti gli studenti completano la formazione sulla sicurezza (D.Lgs. 81/08) e promuovono su Agri-Hub il modulo "Lavoro Agricolo Sicuro" contro lo sfruttamento.', answer: 'diritti_umani', why: 'Esatto! Salute, sicurezza sul lavoro e tutela della persona sono Diritti Umani fondamentali.' },
+      { text: 'Al rientro, gli studenti incontrano il Comune di Taviano, gli agricoltori e i compagni per decidere insieme quali nuove funzioni aggiungere alle piattaforme Agri-Hub.', answer: 'democrazia', why: 'Esatto! Partecipare attivamente alle scelte della propria comunità è esercizio concreto di Democrazia.' },
+      { text: 'Due neodiplomati di Casarano partono per 92 giorni in Portogallo con ErasmusPro, scegliendo liberamente di formarsi all\'estero per poi avviare un\'idea d\'impresa nel Salento.', answer: 'liberta', why: 'Esatto! La libertà di circolazione, studio e iniziativa personale in Europa incarna il valore della Libertà.' }
+    ];
+
+    const ROLEPLAYS = [
+      {
+        id: 'rp1', title: 'Irlanda · Team VR/AR', badge: 'Inclusione & Lingua',
+        context: 'Sei a Dublino con il gruppo di 8 studenti per progettare un tour virtuale 360° delle serre di Taviano. Un compagno ha avuto ottime idee grafiche ma si blocca parlando inglese, e due compagni propongono di lasciarlo solo dietro le quinte durante la presentazione finale.',
+        choices: [
+          { label: 'A. Accetti per fare prima e avere una presentazione più fluida in inglese.', outcome: 'Attenzione: la velocità non giustifica l\'esclusione. Lasciare indietro un membro del gruppo indebolisce la Dignità Umana e l\'Uguaglianza.', good: false, values: ['Dignità Umana', 'Uguaglianza'] },
+          { label: 'B. Proponi una presentazione in coppia con supporti visivi: lui guida la demo VR e introduce una breve parte preparata insieme.', outcome: 'Ottima scelta europea! Valorizzi il talento di ciascuno e applichi concretamente Dignità Umana, Uguaglianza e collaborazione.', good: true, values: ['Dignità Umana', 'Uguaglianza'] },
+          { label: 'C. Chiedi al tutor aziendale di decidere da solo chi deve parlare.', outcome: 'Delegare evita il conflitto ma fa perdere al gruppo l\'occasione di esercitare Democrazia e responsabilità condivisa.', good: false, values: ['Democrazia'] }
+        ],
+        debrief: 'Domanda per la classe: in un gruppo internazionale, come si bilancia la qualità del risultato con il diritto di tutti a partecipare da protagonisti?'
+      },
+      {
+        id: 'rp2', title: 'Portogallo · Fattoria Inclusiva', badge: 'Percorso Protetto',
+        context: 'Durante la settimana blended in Portogallo, il programma prevede 3 attività nella stessa mattina. Uno dei ragazzi del percorso protetto mostra segni di sovraccarico sensoriale prima dell\'ultima visita.',
+        choices: [
+          { label: 'A. Insisti perché segua tutto il programma per non perdere un\'attività.', outcome: 'Forzare i ritmi compromette il benessere. La Dignità Umana richiede adattamento reale, non uniformità forzata.', good: false, values: ['Dignità Umana', 'Diritti Umani'] },
+          { label: 'B. Attivi una pausa tranquilla (stile Modalità Calma di Agri-Hub Inclusione) con l\'accompagnatore dedicato, e l\'attività viene vissuta in versione breve o digitale.', outcome: 'Scelta eccellente! È lo spirito dell\'Universal Design e della mobilità protetta Erasmus+: stessa dignità di esperienza, tempi personalizzati.', good: true, values: ['Dignità Umana', 'Uguaglianza', 'Diritti Umani'] },
+          { label: 'C. Sospendi l\'intera giornata per tutti senza confrontarti con nessuno.', outcome: 'Meglio modulare con flessibilità e dialogo: gli accompagnatori dedicati 1:1 garantiscono serenità a tutti senza bloccare le esperienze.', good: false, values: ['Democrazia', 'Libertà'] }
+        ],
+        debrief: 'Domanda per la classe: qual è la differenza tra trattare tutti allo stesso identico modo e garantire a ciascuno pari opportunità?'
+      },
+      {
+        id: 'rp3', title: 'Taviano · Tracciabilità QR', badge: 'Legalità & Filiera',
+        context: 'Al rientro dalla Spagna, state caricando i lotti su Agri-Hub Pilota. Un produttore vi chiede di scrivere "biologico certificato" anche se il certificato è scaduto da 2 mesi, dicendo "tanto nessuno controlla".',
+        choices: [
+          { label: 'A. Inserisci comunque l\'etichetta per non creare attriti con un\'azienda locale.', outcome: 'Sbagliato: falsificare un dato tracciabile viola lo Stato di Diritto e danneggia la fiducia verso i produttori onesti di Taviano.', good: false, values: ['Stato di Diritto'] },
+          { label: 'B. Spieghi con trasparenza che il passaporto QR pubblica solo dati verificati e proponi di indicare lo stato reale ("in rinnovo") valorizzando le pratiche sostenibili documentate.', outcome: 'Scelta impeccabile! Unisce Stato di Diritto (regole uguali per tutti) e spirito costruttivo da consulente junior del territorio.', good: true, values: ['Stato di Diritto', 'Diritti Umani'] },
+          { label: 'C. Escludi l\'azienda dal progetto senza darle spiegazioni.', outcome: 'La legalità è essenziale, ma nella cittadinanza attiva europea va accompagnata da dialogo trasparente e cultura del miglioramento.', good: false, values: ['Stato di Diritto', 'Democrazia'] }
+        ],
+        debrief: 'Domanda per la classe: perché la trasparenza digitale (QR, dati aperti) è anche uno strumento di legalità e competitività per il Salento?'
+      },
+      {
+        id: 'rp4', title: 'Spagna · Decisione di Gruppo', badge: 'Partecipazione',
+        context: 'Nel tirocinio Agritech in Spagna dovete scegliere il tema del mini-podcast "Europa è...". Metà gruppo vuole parlare solo di IA e sensori, l\'altra metà vuole raccontare il riscatto del Salento post-Xylella e le storie degli agricoltori.',
+        choices: [
+          { label: 'A. Decide il leader del gruppo imponendo la propria preferenza.', outcome: 'Imporre una scelta spegne la motivazione di metà squadra e contraddice la Democrazia partecipativa.', good: false, values: ['Democrazia'] },
+          { label: 'B. Organizzate un confronto di 10 minuti e costruite un podcast in due episodi collegati: tecnologia IA al servizio delle storie reali dei produttori.', outcome: 'Sintesi perfetta! Democrazia e Libertà di espressione generano idee più ricche e raccontano l\'identità di S.A.L.E.N.T.O. 4.0.', good: true, values: ['Democrazia', 'Libertà'] },
+          { label: 'C. Lanciate una moneta per non discutere.', outcome: 'La sorte evita il dialogo: in un laboratorio sui valori europei il confronto argomentato è la vera palestra di cittadinanza.', good: false, values: ['Democrazia'] }
+        ],
+        debrief: 'Domanda per la classe: come possono tecnologia (IA/VR) e radici umane del territorio rafforzarsi a vicenda nel racconto dell\'Europa?'
+      }
+    ];
+
+    // =========================================================================
+    // STATE & SUPABASE
+    // =========================================================================
+    const TABLE = 'erasmus_valori_contributi';
+    let sbConfig = { url: '', key: '', online: false };
+    let authSession = { token: '', email: '' };
+    let remoteRows = [];
+
+    let state = {
+      activeCourseId: 'mercati',
+      moduleAnswers: {}, // { 'mercati_0': 0, ... }
+      ideaFilter: 'Tutte',
+      activeDestId: 'es',
+      checklist: {},
+      currentCardId: 'dignita',
+      quizIdx: 0, quizSolved: {},
+      rpIdx: 0, rpSolved: {},
+      localIdeas: [], localStories: [], localWorks: [],
+      selectedEuValues: ['Dignità Umana', 'Uguaglianza'],
+      easyRead: false, calm: false
+    };
+
+    try {
+      const s = localStorage.getItem('salento40_portal_v3');
+      if (s) state = { ...state, ...JSON.parse(s) };
+      const sess = sessionStorage.getItem('salento40_teacher_auth');
+      if (sess) authSession = JSON.parse(sess);
+    } catch (e) {}
+
+    function persist() {
+      try { localStorage.setItem('salento40_portal_v3', JSON.stringify(state)); } catch (e) {}
+      updateStats();
+    }
+
+    function getModuleScore(mod) {
+      let correct = 0, answered = 0;
+      mod.quiz.forEach((q, idx) => {
+        const key = `${mod.id}_${idx}`;
+        if (state.moduleAnswers[key] !== undefined) {
+          answered++;
+          if (state.moduleAnswers[key] === q.ans) correct++;
+        }
+      });
+      return { correct, answered, total: mod.quiz.length, passed: correct >= 2 };
+    }
+
+    function getActiveIdeas() { return sbConfig.online ? remoteRows.filter(r => r.tipo === 'idea_agrihub' && r.approvato) : state.localIdeas; }
+    function getActiveStories() { return sbConfig.online ? remoteRows.filter(r => r.tipo === 'storia' && r.approvato) : state.localStories; }
+    function getActiveWorks() { return sbConfig.online ? remoteRows.filter(r => r.tipo === 'europa_e' && r.approvato) : state.localWorks; }
+
+    function updateStats() {
+      let passedMods = 0, totalCorrect = 0, totalQs = 0;
+      COURSE_MODULES.forEach(m => {
+        const sc = getModuleScore(m);
+        if (sc.passed) passedMods++;
+        totalCorrect += sc.correct;
+        totalQs += sc.total;
+      });
+      const chkDone = Object.values(state.checklist).filter(Boolean).length;
+      const ideas = getActiveIdeas();
+      const works = getActiveWorks();
+
+      document.getElementById('statCourse').textContent = `${passedMods}/${COURSE_MODULES.length}`;
+      document.getElementById('statCoursePts').textContent = `${totalCorrect}/${totalQs}`;
+      document.getElementById('statIdeas').textContent = `${ideas.length}`;
+      document.getElementById('statChecklist').textContent = `${chkDone}/${CHECKLIST_ITEMS.length}`;
+      document.getElementById('statQuiz').textContent = `${Object.values(state.quizSolved).filter(Boolean).length}/${QUIZ_ITEMS.length}`;
+      document.getElementById('statWorks').textContent = `${works.length}`;
+
+      const pctCourse = Math.round((passedMods / COURSE_MODULES.length) * 100);
+      document.getElementById('courseProgressLabel').textContent = `${passedMods} di ${COURSE_MODULES.length} moduli superati (${pctCourse}%)`;
+      document.getElementById('courseProgressBar').style.width = `${pctCourse}%`;
+
+      document.getElementById('galleryCount').textContent = `${works.length} ${works.length === 1 ? 'opera' : 'opere'}`;
+      document.getElementById('checklistBadge').textContent = `${chkDone}/${CHECKLIST_ITEMS.length} completate`;
+      document.getElementById('checklistBar').style.width = `${Math.round((chkDone / CHECKLIST_ITEMS.length) * 100)}%`;
+    }
+
+    async function initSupabase() {
+      const badge = document.getElementById('dbStatusBadge');
+      try {
+        const res = await fetch('/api/config', { cache: 'no-store' });
+        if (res.ok) {
+          const cfg = await res.json();
+          if (cfg.configured && cfg.supabaseUrl && cfg.supabaseAnonKey) {
+            sbConfig = { url: cfg.supabaseUrl.replace(/\/$/, ''), key: cfg.supabaseAnonKey, online: true };
+            badge.className = 'status-badge online';
+            badge.textContent = '● Connesso a Supabase Agri-Hub';
+            updateTeacherUI();
+            await loadRemoteContributions();
+            return;
+          }
+        }
+      } catch (e) {}
+      sbConfig.online = false;
+      badge.className = 'status-badge local';
+      badge.textContent = '○ Modalità Locale (Offline / LIM)';
+      updateTeacherUI();
+      renderIdeas(); renderStories(); renderEuropaGallery(); updateStats();
+    }
+
+    async function loadRemoteContributions() {
+      if (!sbConfig.online) { renderIdeas(); renderStories(); renderEuropaGallery(); updateStats(); return; }
+      try {
+        const res = await fetch(`${sbConfig.url}/rest/v1/${TABLE}?select=*&order=created_at.desc&limit=200`, {
+          headers: { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token || sbConfig.key}` }
+        });
+        if (res.status === 401 && authSession.token) { teacherLogout(); return; }
+        if (res.ok) remoteRows = await res.json();
+      } catch (e) {}
+      renderIdeas(); renderStories(); renderEuropaGallery(); renderModerationList(); updateStats();
+    }
+
+    function showMsg(elId, type, text) {
+      const el = document.getElementById(elId);
+      el.className = `feedback ${type}`;
+      el.textContent = text;
+    }
+
+    function switchTab(name) {
+      ['corso', 'destinazioni', 'valori', 'europa', 'docente'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
+        document.getElementById('tab-' + t).classList.toggle('active', t === name);
+      });
+    }
+    function switchCorsoSub(sub) {
+      ['moduli', 'idee'].forEach(s => {
+        document.getElementById('corso-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('csub-' + s).classList.toggle('active', s === sub);
+      });
+    }
+    function switchValoriSub(sub) {
+      ['carte', 'roleplay'].forEach(s => {
+        document.getElementById('valori-sub-' + s).classList.toggle('hidden', s !== sub);
+        document.getElementById('sub-' + s).classList.toggle('active', s === sub);
+      });
+    }
+
+    function toggleEasyRead() {
+      state.easyRead = !state.easyRead;
+      document.body.classList.toggle('easy-read', state.easyRead);
+      document.getElementById('btnEasyRead').classList.toggle('active-toggle', state.easyRead);
+      renderCourse(); renderCards(); selectCard(state.currentCardId); persist();
+    }
+    function toggleCalm() {
+      state.calm = !state.calm;
+      document.body.classList.toggle('calm-mode', state.calm);
+      document.getElementById('btnCalm').classList.toggle('active-toggle', state.calm);
+      persist();
+    }
+    function speakText(txt, lang = 'it-IT') {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = lang; u.rate = state.easyRead ? 0.86 : 0.96;
+      window.speechSynthesis.speak(u);
+    }
+    function speakSummary() { speakText('Benvenuti nell\'Hub formativo Salento 4 punto zero. Completa i quattro moduli con i quiz di verifica, proponi nuove idee per le piattaforme Agri-Hub, consulta la guida su Spagna, Portogallo e Irlanda e partecipa ai laboratori sui valori europei.'); }
+    function speakCurrentCard() { const c = EU_VALUES.find(v => v.id === state.currentCardId); if (c) speakText(`${c.name}. ${state.easyRead ? c.easy : c.short}. ${c.example}`); }
+
+    // =========================================================================
+    // TAB 1A: MODULI CORSO + QUIZ DI VERIFICA APPRENDIMENTO
+    // =========================================================================
+    function renderCourse() {
+      document.getElementById('courseSelector').innerHTML = COURSE_MODULES.map(m => {
+        const sel = state.activeCourseId === m.id;
+        const sc = getModuleScore(m);
+        return `
+          <button type="button" class="value-card ${sel ? 'selected' : ''}" onclick="selectCourse('${m.id}')">
+            <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+              <span style="font-size:20px;">${m.icon}</span>
+              <span class="tag ${sc.passed ? 'approved' : ''}" style="margin:0;">${sc.passed ? '✓ Superato' : `${sc.correct}/${sc.total} quiz`}</span>
+            </div>
+            <strong style="font-size:14px; color:var(--eu-blue);">${m.title}</strong>
+            <span style="font-size:12px; font-weight:400; color:var(--muted);">${m.badge}</span>
+          </button>
+        `;
+      }).join('');
+
+      const m = COURSE_MODULES.find(x => x.id === state.activeCourseId) || COURSE_MODULES[0];
+      const sc = getModuleScore(m);
+      const actionLink = m.platformUrl.startsWith('#')
+        ? `<button type="button" class="primary" onclick="switchTab('destinazioni')">Apri Guida Destinazioni →</button>`
+        : `<a class="btn-link primary" href="${m.platformUrl}" target="_blank" rel="noopener noreferrer">Apri ${m.platformName} ↗</a>`;
+
+      document.getElementById('courseDetail').innerHTML = `
+        <div class="header-top">
+          <div>
+            <span class="tag ${sc.passed ? 'approved' : ''}">${sc.passed ? '✓ Modulo Superato (' + sc.correct + '/' + sc.total + ')' : m.badge}</span>
+            <h3 style="margin-top:6px;">${m.icon} ${m.title}</h3>
+            <p class="muted">${m.flows}</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" onclick="speakText(${JSON.stringify(m.title + '. ' + (state.easyRead ? m.easySummary : m.summary))})">🔊 Ascolta</button>
+            ${actionLink}
+          </div>
+        </div>
+        <p style="margin:12px 0 8px;">${state.easyRead ? m.easySummary : m.summary}</p>
+        <div class="example-box">
+          <strong>Contenuti chiave del modulo:</strong>
+          <ul class="clean">${m.pillars.map(p => `<li>${p}</li>`).join('')}</ul>
+        </div>
+        <div class="teal-box">
+          <strong>🎯 Missione operativa per lo stage estero:</strong>
+          <ul class="clean">${m.mission.map(p => `<li>${p}</li>`).join('')}</ul>
+        </div>
+
+        <div class="quiz-card">
+          <div class="header-top">
+            <div>
+              <h3>📝 Mini-Quiz di Verifica Apprendimento (${m.badge})</h3>
+              <p class="muted">Rispondi ad almeno 2 domande su 3 correttamente per superare il modulo.</p>
+            </div>
+            <div class="btn-row">
+              <span class="tag ${sc.passed ? 'approved' : 'pending'}">Punteggio: ${sc.correct}/${sc.total}</span>
+              ${sc.answered > 0 ? `<button type="button" onclick="resetModuleQuiz('${m.id}')">↻ Riprova quiz</button>` : ''}
+            </div>
+          </div>
+
+          ${m.quiz.map((qObj, qIdx) => {
+            const key = `${m.id}_${qIdx}`;
+            const picked = state.moduleAnswers[key];
+            return `
+              <div class="quiz-q">
+                <div style="font-weight:700; font-size:14px;">${qIdx + 1}. ${qObj.q}</div>
+                <div>
+                  ${qObj.opts.map((opt, oIdx) => {
+                    let cls = 'opt-btn';
+                    if (picked !== undefined) {
+                      if (oIdx === qObj.ans) cls += ' opt-ok';
+                      else if (oIdx === picked) cls += ' opt-err';
+                    }
+                    return `<button type="button" class="${cls}" onclick="answerModuleQuiz('${m.id}', ${qIdx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+                  }).join('')}
+                </div>
+                ${picked !== undefined ? `
+                  <div class="feedback ${picked === qObj.ans ? 'ok' : 'warn'}" style="margin-top:8px;">
+                    ${picked === qObj.ans ? '✅ ' : '💡 '}${qObj.exp}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+
+          ${sc.passed ? `
+            <div class="feedback ok" style="margin-top:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <span><strong>🎉 Ottimo lavoro!</strong> Hai superato il ${m.badge}. Ora puoi proporre una tua idea per migliorare la piattaforma!</span>
+              <button type="button" class="primary" onclick="goToIdeaForModule('${m.id}')">💡 Proponi un'idea per Agri-Hub →</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function selectCourse(id) { state.activeCourseId = id; renderCourse(); }
+    function answerModuleQuiz(modId, qIdx, optIdx) {
+      state.moduleAnswers[`${modId}_${qIdx}`] = optIdx;
+      persist();
+      renderCourse();
+    }
+    function resetModuleQuiz(modId) {
+      COURSE_MODULES.find(m => m.id === modId).quiz.forEach((_, idx) => { delete state.moduleAnswers[`${modId}_${idx}`]; });
+      persist();
+      renderCourse();
+    }
+    function goToIdeaForModule(modId) {
+      const map = { mercati: 'Agri-Hub Pilota', marketing: 'Agri-Hub Esperienze', inclusione: 'Agri-Hub Inclusione', pronti: 'Agri-Hub Pilota' };
+      document.getElementById('ideaPlatform').value = map[modId] || 'Agri-Hub Pilota';
+      switchCorsoSub('idee');
+      document.getElementById('ideaTitle').focus();
+    }
+
+    // =========================================================================
+    // TAB 1B: LABORATORIO IDEE STUDENTI PER ARRICCHIRE AGRI-HUB
+    // =========================================================================
+    async function saveIdea() {
+      const platform = document.getElementById('ideaPlatform').value;
+      const category = document.getElementById('ideaCategory').value;
+      const flusso = document.getElementById('ideaFlow').value;
+      const autore_gruppo = document.getElementById('ideaAuthor').value.trim() || 'Gruppo Studenti';
+      const titolo = document.getElementById('ideaTitle').value.trim();
+      const testo = document.getElementById('ideaText').value.trim();
+
+      if (titolo.length < 3 || testo.length < 8) {
+        showMsg('ideaMsg', 'warn', 'Inserisci un titolo (min. 3 caratteri) e una breve descrizione della tua idea.');
+        return;
+      }
+
+      if (sbConfig.online) {
+        const btn = document.getElementById('btnSaveIdea'); btn.disabled = true;
+        try {
+          const res = await fetch(`${sbConfig.url}/rest/v1/${TABLE}`, {
+            method: 'POST',
+            headers: {
+              'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token || sbConfig.key}`,
+              'Content-Type': 'application/json', 'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify({
+              tipo: 'idea_agrihub',
+              formato: platform,
+              flusso,
+              autore_gruppo,
+              titolo,
+              testo,
+              valori_ue: [category],
+              approvato: Boolean(authSession.token)
+            })
+          });
+          if (!res.ok) throw new Error('Errore Supabase');
+          document.getElementById('ideaTitle').value = '';
+          document.getElementById('ideaText').value = '';
+          showMsg('ideaMsg', 'ok', authSession.token
+            ? '✅ Idea pubblicata subito nella Bacheca Co-design Agri-Hub!'
+            : '✅ Idea inviata! Sarà visibile nella Bacheca Agri-Hub appena approvata dal docente.');
+          await loadRemoteContributions();
+        } catch (e) {
+          showMsg('ideaMsg', 'err', 'Errore durante l\'invio su Supabase. Assicurati di aver rieseguito il nuovo supabase_schema.sql (con idea_agrihub).');
+        } finally { btn.disabled = false; }
+      } else {
+        state.localIdeas.unshift({
+          id: String(Date.now()), tipo: 'idea_agrihub', formato: platform, flusso, autore_gruppo,
+          titolo, testo, valori_ue: [category], approvato: true, created_at: new Date().toISOString()
+        });
+        document.getElementById('ideaTitle').value = '';
+        document.getElementById('ideaText').value = '';
+        persist(); renderIdeas();
+        showMsg('ideaMsg', 'ok', '✅ Idea salvata localmente nella Bacheca Co-design Agri-Hub!');
+      }
+    }
+
+    function deleteLocalIdea(id) { state.localIdeas = state.localIdeas.filter(x => x.id !== id); persist(); renderIdeas(); }
+    function setIdeaFilter(f) { state.ideaFilter = f; renderIdeas(); }
+
+    function renderIdeas() {
+      const filters = ['Tutte', 'Agri-Hub Pilota', 'Agri-Hub Esperienze', 'Agri-Hub Inclusione'];
+      document.getElementById('ideaFilterBar').innerHTML = filters.map(f =>
+        `<button type="button" class="${state.ideaFilter === f ? 'primary' : ''}" onclick="setIdeaFilter('${f}')">${f}</button>`
+      ).join('');
+
+      const all = getActiveIdeas();
+      const filtered = state.ideaFilter === 'Tutte' ? all : all.filter(i => i.formato === state.ideaFilter);
+      const box = document.getElementById('ideasList');
+      if (!filtered.length) {
+        box.innerHTML = '<p class="muted">Nessuna proposta presente in questa categoria: invia la prima idea per arricchire Agri-Hub qui sopra!</p>';
+        return;
+      }
+      box.innerHTML = filtered.map(item => `
+        <div class="detail-box" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="header-top">
+              <div>
+                <span class="tag">${esc(item.formato)}</span>
+                ${(item.valori_ue || []).map(c => `<span class="tag approved">${esc(c)}</span>`).join('')}
+              </div>
+              ${!sbConfig.online ? `<button type="button" class="no-print" onclick="deleteLocalIdea('${esc(item.id)}')">✕</button>` : ''}
+            </div>
+            <h3 style="margin:8px 0 6px;">💡 ${esc(item.titolo)}</h3>
+            <p class="muted">${esc(item.testo)}</p>
+          </div>
+          <div class="stats-bar" style="margin-top:10px; font-size:12px;">
+            <span><strong>${esc(item.autore_gruppo)}</strong> · ${esc(item.flusso)}</span>
+            <span>${new Date(item.created_at).toLocaleDateString('it-IT')}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // TAB 2: DESTINAZIONI & CHECKLIST
+    // =========================================================================
+    function renderDestinations() {
+      document.getElementById('destSelector').innerHTML = DESTINATIONS.map(d =>
+        `<button type="button" class="${state.activeDestId === d.id ? 'primary' : ''}" onclick="selectDest('${d.id}')">${d.flag} ${d.name}</button>`
+      ).join('');
+
+      const d = DESTINATIONS.find(x => x.id === state.activeDestId) || DESTINATIONS[0];
+      document.getElementById('destDetail').innerHTML = `
+        <div class="detail-box" style="margin-top:0;">
+          <div class="header-top" style="margin-bottom:10px;">
+            <div><h3>${d.flag} Guida ${d.name}</h3><p class="muted">${d.flowLabel}</p></div>
+            <button type="button" onclick="speakText(${JSON.stringify('Consigli utili per ' + d.name + '. ' + d.tips.join(' '))})">🔊 Ascolta consigli</button>
+          </div>
+          <div class="grid-4" style="margin-bottom:12px;">
+            ${d.meta.map(m => `<div class="info-chip"><div class="k">${m.k}</div><div class="v">${m.v}</div></div>`).join('')}
+          </div>
+          <div class="example-box">
+            <strong>💡 Consigli pratici, cultura e vita quotidiana:</strong>
+            <ul class="clean">${d.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+          </div>
+          <div class="teal-box" style="white-space:pre-line;">
+            <strong>📌 ${d.specialBoxTitle}</strong><br/>${d.specialBoxText}
+          </div>
+          <div style="margin-top:14px;">
+            <strong style="font-size:13.5px; display:block; margin-bottom:8px;">🗣️ Mini-frasario utile (clicca 🔊 per ascoltare la pronuncia in lingua):</strong>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${d.phrases.map((ph, idx) => `
+                <div class="phrase-row">
+                  <div>
+                    <div style="font-weight:700; color:var(--eu-blue); font-size:14px;">${ph.tr}</div>
+                    <div class="muted" style="font-size:12.5px;">${ph.it}</div>
+                  </div>
+                  <button type="button" onclick="speakPhrase('${d.id}', ${idx})">🔊 Ascolta</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function selectDest(id) { state.activeDestId = id; renderDestinations(); }
+    function speakPhrase(destId, idx) { const d = DESTINATIONS.find(x => x.id === destId); if (d && d.phrases[idx]) speakText(d.phrases[idx].tr, d.langCode); }
+
+    function renderChecklist() {
+      document.getElementById('checklistGrid').innerHTML = CHECKLIST_ITEMS.map(item => {
+        const checked = Boolean(state.checklist[item.id]);
+        return `<label class="check-item ${checked ? 'done' : ''}"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}')" /><span>${item.label}</span></label>`;
+      }).join('');
+    }
+    function toggleCheck(id) { state.checklist[id] = !state.checklist[id]; persist(); renderChecklist(); }
+
+    // =========================================================================
+    // TAB 3: VALORI UE & ROLE PLAY
+    // =========================================================================
+    function renderCards() {
+      document.getElementById('cardsGrid').innerHTML = EU_VALUES.map(v => `
+        <button type="button" class="value-card ${state.currentCardId === v.id ? 'selected' : ''}" onclick="selectCard('${v.id}')">
+          <div style="display:flex; justify-content:space-between; width:100%; align-items:center;">
+            <span style="font-size:20px;">${v.icon}</span>
+            <span style="font-size:11px; color:var(--muted);">Art. 2 TUE</span>
+          </div>
+          <strong style="font-size:14.5px; color:var(--eu-blue);">${v.name}</strong>
+          <span style="font-size:12.5px; font-weight:400; color:var(--muted);">${state.easyRead ? v.easy : v.short}</span>
+        </button>
+      `).join('');
+    }
+    function selectCard(id) {
+      state.currentCardId = id;
+      const c = EU_VALUES.find(v => v.id === id); if (!c) return;
+      document.getElementById('detailTitle').textContent = `${c.icon} ${c.name}`;
+      document.getElementById('detailDesc').textContent = state.easyRead ? c.easy : c.short;
+      const ex = document.getElementById('detailExample');
+      ex.textContent = c.example; ex.classList.remove('hidden');
+      document.getElementById('btnSpeakCard').classList.remove('hidden');
+      renderCards();
+    }
+    function drawRandomCard() { const o = EU_VALUES.filter(v => v.id !== state.currentCardId); selectCard(o[Math.floor(Math.random() * o.length)].id); }
+
+    function renderQuiz() {
+      const q = QUIZ_ITEMS[state.quizIdx];
+      document.getElementById('quizCounter').textContent = `Situazione ${state.quizIdx + 1} di ${QUIZ_ITEMS.length}`;
+      document.getElementById('quizScenario').textContent = q.text;
+      document.getElementById('quizFeedback').classList.add('hidden');
+      document.getElementById('quizOptions').innerHTML = EU_VALUES.map(v => `<button type="button" onclick="answerQuiz('${v.id}')">${v.icon} ${v.name}</button>`).join('');
+      if (state.quizSolved[state.quizIdx]) showMsg('quizFeedback', 'ok', '✅ ' + q.why);
+    }
+    function answerQuiz(id) {
+      const q = QUIZ_ITEMS[state.quizIdx];
+      if (id === q.answer) { state.quizSolved[state.quizIdx] = true; persist(); showMsg('quizFeedback', 'ok', '✅ ' + q.why); }
+      else { const ch = EU_VALUES.find(v => v.id === id); showMsg('quizFeedback', 'warn', `💡 Quasi! "${ch.name}" è importante, ma rileggi il punto centrale della situazione e riprova.`); }
+    }
+    function nextQuiz() { state.quizIdx = (state.quizIdx + 1) % QUIZ_ITEMS.length; renderQuiz(); }
+    function prevQuiz() { state.quizIdx = (state.quizIdx - 1 + QUIZ_ITEMS.length) % QUIZ_ITEMS.length; renderQuiz(); }
+
+    async function saveStory() {
+      const value = document.getElementById('storyValue').value;
+      const autore_gruppo = document.getElementById('storyAuthor').value.trim() || 'Gruppo Classe';
+      const flusso = document.getElementById('storyContext').value;
+      const testo = document.getElementById('storyText').value.trim();
+      if (testo.length < 5) { showMsg('storyMsg', 'warn', 'Scrivi una storia di almeno 5 caratteri prima di inviare.'); return; }
+
+      if (sbConfig.online) {
+        const btn = document.getElementById('btnSaveStory'); btn.disabled = true;
+        try {
+          const res = await fetch(`${sbConfig.url}/rest/v1/${TABLE}`, {
+            method: 'POST',
+            headers: { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token || sbConfig.key}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+            body: JSON.stringify({ tipo: 'storia', formato: 'Storia Carta Valori', flusso, autore_gruppo, titolo: value, testo, valori_ue: [value], approvato: Boolean(authSession.token) })
+          });
+          if (!res.ok) throw new Error('Errore Supabase');
+          document.getElementById('storyText').value = '';
+          showMsg('storyMsg', 'ok', authSession.token ? '✅ Storia pubblicata subito nella bacheca!' : '✅ Storia inviata! Sarà visibile dopo approvazione docente.');
+          await loadRemoteContributions();
+        } catch (e) { showMsg('storyMsg', 'err', 'Errore invio su Supabase.'); }
+        finally { btn.disabled = false; }
+      } else {
+        state.localStories.unshift({ id: String(Date.now()), tipo: 'storia', titolo: value, autore_gruppo, flusso, testo, valori_ue: [value], approvato: true, created_at: new Date().toISOString() });
+        document.getElementById('storyText').value = '';
+        persist(); renderStories(); showMsg('storyMsg', 'ok', '✅ Storia salvata localmente.');
+      }
+    }
+    function deleteLocalStory(id) { state.localStories = state.localStories.filter(s => s.id !== id); persist(); renderStories(); }
+    function renderStories() {
+      const el = document.getElementById('storiesList');
+      const items = getActiveStories();
+      if (!items.length) { el.innerHTML = '<p class="muted">Nessuna storia approvata ancora. Scrivete la prima storia di gruppo qui sopra!</p>'; return; }
+      el.innerHTML = items.map(s => `
+        <div class="detail-box" style="margin-top:0;">
+          <div class="header-top"><span class="tag">${esc(s.titolo)}</span>${!sbConfig.online ? `<button type="button" class="no-print" onclick="deleteLocalStory('${esc(s.id)}')">✕</button>` : ''}</div>
+          <p style="margin:8px 0 6px;">${esc(s.testo)}</p>
+          <p class="muted" style="font-size:12px;">${esc(s.autore_gruppo)} · ${esc(s.flusso)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderRolePlay() {
+      document.getElementById('rpSelector').innerHTML = ROLEPLAYS.map((rp, idx) =>
+        `<button type="button" class="${idx === state.rpIdx ? 'primary' : ''}" onclick="selectRp(${idx})">${state.rpSolved[rp.id] !== undefined ? '✓ ' : ''}${rp.title}</button>`
+      ).join('');
+      const rp = ROLEPLAYS[state.rpIdx];
+      const chosen = state.rpSolved[rp.id];
+      document.getElementById('rpBody').innerHTML = `
+        <div class="header-top" style="margin-bottom:8px;">
+          <span class="tag">${rp.badge}</span>
+          <button type="button" onclick="speakText(${JSON.stringify(rp.title + '. ' + rp.context)})">🔊 Ascolta scenario</button>
+        </div>
+        <h3>${rp.title}</h3>
+        <p style="margin:8px 0 14px;">${rp.context}</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${rp.choices.map((c, i) => `<button type="button" style="text-align:left; padding:12px 14px; ${chosen === i ? 'border:2px solid var(--eu-blue); background:var(--eu-blue-soft);' : ''}" onclick="chooseRp('${rp.id}', ${i})">${c.label}</button>`).join('')}
+        </div>
+        ${chosen !== undefined ? `
+          <div class="feedback ${rp.choices[chosen].good ? 'ok' : 'warn'}">
+            <div style="font-weight:700; margin-bottom:4px;">${rp.choices[chosen].good ? '✅ ' : '💬 '}${rp.choices[chosen].outcome}</div>
+            <div style="font-size:12.5px;">Valori europei in gioco: <strong>${rp.choices[chosen].values.join(', ')}</strong></div>
+            <div style="font-size:13px; margin-top:8px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.08);"><strong>Debriefing in classe:</strong> ${rp.debrief}</div>
+          </div>
+        ` : ''}
+      `;
+    }
+    function selectRp(i) { state.rpIdx = i; renderRolePlay(); }
+    function chooseRp(id, i) { state.rpSolved[id] = i; persist(); renderRolePlay(); }
+
+    // =========================================================================
+    // TAB 4: EUROPA È...
+    // =========================================================================
+    function renderEuValueChecks() {
+      document.getElementById('euValueChecks').innerHTML = EU_VALUES.map(v => `<button type="button" class="${state.selectedEuValues.includes(v.name) ? 'primary' : ''}" onclick="toggleEuValue('${v.name}')">${v.icon} ${v.name}</button>`).join('');
+    }
+    function toggleEuValue(name) {
+      state.selectedEuValues = state.selectedEuValues.includes(name) ? state.selectedEuValues.filter(x => x !== name) : [...state.selectedEuValues, name];
+      renderEuValueChecks(); updatePosterPreview();
+    }
+    function updatePosterPreview() {
+      document.getElementById('prevFormat').textContent = document.getElementById('euFormat').value;
+      document.getElementById('prevFlow').textContent = document.getElementById('euFlow').value;
+      document.getElementById('prevHeadline').textContent = document.getElementById('euHeadline').value.trim() || 'una terra che trasforma le sfide in futuro per tutti';
+      document.getElementById('prevBody').textContent = document.getElementById('euBody').value.trim() || 'Qui apparirà il testo della tua opera creativa per la mostra scolastica S.A.L.E.N.T.O. 4.0.';
+      document.getElementById('prevAuthor').textContent = 'Autore: ' + (document.getElementById('euAuthor').value.trim() || 'Team ITE Casarano');
+      document.getElementById('prevTags').innerHTML = state.selectedEuValues.map(v => `<span class="tag">${esc(v)}</span>`).join('');
+    }
+    async function saveEuropaWork() {
+      const titolo = document.getElementById('euHeadline').value.trim();
+      const testo = document.getElementById('euBody').value.trim() || 'Contributo creativo per la mostra Erasmus+ S.A.L.E.N.T.O. 4.0.';
+      if (titolo.length < 2) { showMsg('workMsg', 'warn', 'Completa prima la frase "Europa è..." (min. 2 caratteri).'); document.getElementById('euHeadline').focus(); return; }
+      const formato = document.getElementById('euFormat').value;
+      const flusso = document.getElementById('euFlow').value;
+      const autore_gruppo = document.getElementById('euAuthor').value.trim() || 'Team ITE Casarano';
+      const valori_ue = [...state.selectedEuValues];
+
+      if (sbConfig.online) {
+        const btn = document.getElementById('btnSaveWork'); btn.disabled = true;
+        try {
+          const res = await fetch(`${sbConfig.url}/rest/v1/${TABLE}`, {
+            method: 'POST',
+            headers: { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token || sbConfig.key}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+            body: JSON.stringify({ tipo: 'europa_e', formato, flusso, autore_gruppo, titolo, testo, valori_ue, approvato: Boolean(authSession.token) })
+          });
+          if (!res.ok) throw new Error('Errore Supabase');
+          document.getElementById('euHeadline').value = ''; document.getElementById('euBody').value = '';
+          updatePosterPreview();
+          showMsg('workMsg', 'ok', authSession.token ? '✅ Opera pubblicata subito nella Mostra!' : '✅ Opera inviata! Apparirà nella Galleria dopo approvazione docente.');
+          await loadRemoteContributions();
+        } catch (e) { showMsg('workMsg', 'err', 'Errore durante l\'invio su Supabase.'); }
+        finally { btn.disabled = false; }
+      } else {
+        state.localWorks.unshift({ id: String(Date.now()), tipo: 'europa_e', formato, flusso, autore_gruppo, titolo, testo, valori_ue, approvato: true, created_at: new Date().toISOString() });
+        document.getElementById('euHeadline').value = ''; document.getElementById('euBody').value = '';
+        persist(); renderEuropaGallery(); updatePosterPreview();
+        showMsg('workMsg', 'ok', '✅ Opera salvata localmente nella Galleria.');
+      }
+    }
+    function deleteLocalWork(id) { state.localWorks = state.localWorks.filter(w => w.id !== id); persist(); renderEuropaGallery(); }
+    function renderEuropaGallery() {
+      const g = document.getElementById('europaGallery');
+      const items = getActiveWorks();
+      if (!items.length) { g.innerHTML = '<p class="muted">La galleria è ancora vuota: invia la prima opera "Europa è..." qui sopra!</p>'; return; }
+      g.innerHTML = items.map(w => `
+        <div class="detail-box" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="header-top"><span class="tag">${esc(w.formato)}</span>${!sbConfig.online ? `<button type="button" class="no-print" onclick="deleteLocalWork('${esc(w.id)}')">✕</button>` : ''}</div>
+            <h3 style="margin:8px 0 6px;">Europa è... ${esc(w.titolo)}</h3>
+            <p class="muted">${esc(w.testo)}</p>
+            <div style="margin-top:8px;">${(w.valori_ue || []).map(v => `<span class="tag">${esc(v)}</span>`).join('')}</div>
+          </div>
+          <div class="stats-bar" style="margin-top:10px; font-size:12px;"><span>${esc(w.autore_gruppo)}</span><span>${new Date(w.created_at).toLocaleDateString('it-IT')}</span></div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // TAB 5: AREA DOCENTE (MODERAZIONE TUTTI I 3 TIPI: IDEE, STORIE, EUROPA È)
+    // =========================================================================
+    function updateTeacherUI() {
+      const tag = document.getElementById('teacherStatusTag');
+      const loginBox = document.getElementById('teacherLoginBox');
+      const panelBox = document.getElementById('teacherPanelBox');
+      if (!sbConfig.online) { tag.textContent = 'Modalità offline'; loginBox.classList.add('hidden'); panelBox.classList.add('hidden'); return; }
+      if (authSession.token) {
+        tag.className = 'tag approved'; tag.textContent = 'Docente autenticato';
+        loginBox.classList.add('hidden'); panelBox.classList.remove('hidden');
+        document.getElementById('teacherEmailLabel').textContent = `Accesso attivo: ${authSession.email}`;
+      } else {
+        tag.className = 'tag'; tag.textContent = 'Non autenticato';
+        loginBox.classList.remove('hidden'); panelBox.classList.add('hidden');
+      }
+    }
+    async function teacherLogin() {
+      const email = document.getElementById('teacherEmail').value.trim();
+      const password = document.getElementById('teacherPass').value;
+      if (!email || !password) { showMsg('authMsg', 'warn', 'Inserisci email e password docente.'); return; }
+      const btn = document.getElementById('btnLogin'); btn.disabled = true;
+      try {
+        const res = await fetch(`${sbConfig.url}/auth/v1/token?grant_type=password`, {
+          method: 'POST', headers: { 'apikey': sbConfig.key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.access_token) { showMsg('authMsg', 'err', 'Credenziali non valide o utente non abilitato su Supabase Auth.'); return; }
+        authSession = { token: data.access_token, email: data.user?.email || email };
+        sessionStorage.setItem('salento40_teacher_auth', JSON.stringify(authSession));
+        document.getElementById('teacherPass').value = '';
+        updateTeacherUI(); await loadRemoteContributions();
+      } catch (e) { showMsg('authMsg', 'err', 'Impossibile contattare Supabase Auth.'); }
+      finally { btn.disabled = false; }
+    }
+    function teacherLogout() { authSession = { token: '', email: '' }; sessionStorage.removeItem('salento40_teacher_auth'); updateTeacherUI(); loadRemoteContributions(); }
+    async function toggleApprove(id, nextVal) {
+      if (!authSession.token) return;
+      await fetch(`${sbConfig.url}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(id)}`, {
+        method: 'PATCH', headers: { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ approvato: nextVal })
+      });
+      await loadRemoteContributions();
+    }
+    async function deleteRemote(id) {
+      if (!authSession.token) return;
+      await fetch(`${sbConfig.url}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(id)}`, {
+        method: 'DELETE', headers: { 'apikey': sbConfig.key, 'Authorization': `Bearer ${authSession.token}` }
+      });
+      await loadRemoteContributions();
+    }
+    function renderModerationList() {
+      const box = document.getElementById('moderationList');
+      if (!authSession.token) return;
+      if (!remoteRows.length) { box.innerHTML = '<p class="muted">Nessun contributo presente su Supabase al momento.</p>'; return; }
+      const typeLabel = t => t === 'idea_agrihub' ? '💡 Idea Agri-Hub' : (t === 'storia' ? '🃏 Storia Valori UE' : '🎨 Mostra Europa è...');
+      box.innerHTML = remoteRows.map(r => `
+        <div class="detail-box" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <div class="header-top">
+              <span class="tag ${r.approvato ? 'approved' : 'pending'}">${r.approvato ? '✓ Approvato' : '⏳ In attesa'}</span>
+              <span class="tag">${typeLabel(r.tipo)} · ${esc(r.formato)}</span>
+            </div>
+            <h3 style="margin:8px 0 4px;">${r.tipo === 'europa_e' ? 'Europa è... ' : ''}${esc(r.titolo)}</h3>
+            <p class="muted">${esc(r.testo)}</p>
+            <p class="muted" style="font-size:12px; margin-top:6px;">${esc(r.autore_gruppo)} · ${esc(r.flusso)} · ${new Date(r.created_at).toLocaleDateString('it-IT')}</p>
+          </div>
+          <div class="btn-row">
+            ${r.approvato ? `<button type="button" onclick="toggleApprove('${esc(r.id)}', false)">Nascondi</button>` : `<button type="button" class="success" onclick="toggleApprove('${esc(r.id)}', true)">✓ Approva</button>`}
+            <button type="button" class="danger" onclick="deleteRemote('${esc(r.id)}')">Elimina</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function exportReport() {
+      const ideas = getActiveIdeas();
+      const stories = getActiveStories();
+      const works = getActiveWorks();
+      const modSummary = COURSE_MODULES.map(m => {
+        const sc = getModuleScore(m);
+        return `   - ${m.badge} (${m.title}): ${sc.correct}/${sc.total} risposte esatte [${sc.passed ? 'SUPERATO' : 'IN CORSO'}]`;
+      });
+      const chkDone = Object.values(state.checklist).filter(Boolean).length;
+      const lines = [
+        'VERBALE ATTIVITÀ – CORSO PRE-PARTENZA, CO-DESIGN AGRI-HUB E VALORI EUROPEI',
+        'Progetto Erasmus+ KA122-VET "S.A.L.E.N.T.O. 4.0" (Form ID: KA122-VET-BB856F22)',
+        'ITE "A. De Viti De Marco" – Casarano (LE) | Data: ' + new Date().toLocaleDateString('it-IT'),
+        'Archivio: ' + (sbConfig.online ? 'Supabase Agri-Hub (condiviso)' : 'Locale (aula/LIM)'),
+        '========================================================================',
+        '1. CORSO PRELIMINARE ALLE MOBILITÀ (VERIFICA APPRENDIMENTO):',
+        ...modSummary,
+        `2. CHECK-LIST PRE-PARTENZA (ES/PT/IE): ${chkDone}/${CHECKLIST_ITEMS.length} requisiti spuntati.`,
+        `3. LABORATORIO IDEE STUDENTI PER AGRI-HUB (${ideas.length} proposte pubblicate):`,
+        ...ideas.map(i => `   - [${i.formato} | ${(i.valori_ue || []).join(', ')}] "${i.titolo}" – ${i.autore_gruppo} (${i.flusso})\n     Proposta: ${i.testo}`),
+        `4. VALORI UE (Art. 2 TUE): ${Object.values(state.quizSolved).filter(Boolean).length}/${QUIZ_ITEMS.length} abbinamenti | Role Play: ${Object.keys(state.rpSolved).length}/${ROLEPLAYS.length}`,
+        `5. STORIE CARTE VALORI (${stories.length}):`,
+        ...stories.map(s => `   - [${s.titolo}] (${s.autore_gruppo}, ${s.flusso}): ${s.testo}`),
+        `6. OPERE MOSTRA "EUROPA È..." (${works.length}):`,
+        ...works.map(w => `   - [${w.formato}] "Europa è... ${w.titolo}" – ${w.autore_gruppo} (${w.flusso}) | Valori: ${(w.valori_ue || []).join(', ')}\n     Testo: ${w.testo}`),
+        '========================================================================',
+        'Evidenza per la Cartella 08 (Preparazione, Disseminazione & Valori UE) – Archivio INAPP.'
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'Evidenza_INAPP_Corso_e_Valori_SALENTO_4.0.txt'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])); }
+
+    if (state.easyRead) { document.body.classList.add('easy-read'); document.getElementById('btnEasyRead').classList.add('active-toggle'); }
+    if (state.calm) { document.body.classList.add('calm-mode'); document.getElementById('btnCalm').classList.add('active-toggle'); }
+    renderCourse(); renderIdeas(); renderDestinations(); renderChecklist();
+    renderCards(); selectCard(state.currentCardId || 'dignita');
+    renderQuiz(); renderRolePlay(); renderEuValueChecks(); updatePosterPreview();
+    initSupabase();
+  </script>
+</body>
+</html>
