@@ -164,7 +164,33 @@
     .hidden { display: none !important; }
     ul.clean { padding-left: 18px; margin: 6px 0 0; font-size: 13.5px; }
     ul.clean li { margin-bottom: 5px; }
-    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); }
+    footer { font-size: 12px; color: var(--muted); margin-top: 26px; padding: 18px 20px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+    .inst-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .inst-logos-left { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+    .inst-logo-ue { height: 46px; width: auto; display: block; }
+    .inst-logo-erasmus { height: 40px; width: auto; display: block; }
+    .inst-logo-ite { height: 48px; width: auto; display: block; }
+    .project-meta {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 12px;
+    }
+    .meta-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #F1F5F9; border: 1px solid var(--border); color: var(--text);
+      padding: 3px 9px; border-radius: 8px; font-weight: 600;
+    }
+    .meta-pill span { color: var(--muted); font-weight: 500; }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px; text-align: left; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .footer-grid h4 { margin: 0 0 6px; font-size: 13px; color: var(--eu-blue); }
+    .footer-grid p { margin: 0 0 4px; line-height: 1.5; }
+    .footer-grid a { color: var(--eu-blue); text-decoration: none; font-weight: 600; }
+    .footer-grid a:hover { text-decoration: underline; }
+    .eu-disclaimer { margin-top: 10px; font-size: 11.5px; color: var(--muted); line-height: 1.5; text-align: center; }
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; }
@@ -175,25 +201,29 @@
 <body>
   <div class="container">
     <header class="card">
+      <div class="inst-bar">
+        <div class="inst-logos-left">
+          <img class="inst-logo-ue" src="assets/logo-cofinanziato-ue.svg" alt="Cofinanziato dall'Unione europea" />
+          <img class="inst-logo-erasmus" src="assets/logo-erasmus-plus.png" alt="Erasmus+ – Arricchisce la vita, apre la mente." />
+        </div>
+        <a href="https://itedevitidemarco.edu.it" target="_blank" rel="noopener noreferrer" title="Sito ufficiale ITE A. De Viti De Marco – Casarano (LE)">
+          <img class="inst-logo-ite" src="assets/logo-ite-devitidemarco.png" alt="Istituto Tecnico Economico A. De Viti De Marco – Casarano" />
+        </a>
+      </div>
+
       <div class="header-top">
         <div>
           <div class="btn-row" style="margin-bottom:4px;">
-            <span class="eu-pill">
-              <svg width="20" height="14" viewBox="0 0 24 16" aria-hidden="true">
-                <rect width="24" height="16" rx="2" fill="#003399"/>
-                <g fill="#FFCC00" transform="translate(12,8)">
-                  <circle cx="0" cy="-5" r="0.85"/><circle cx="2.5" cy="-4.3" r="0.85"/><circle cx="4.3" cy="-2.5" r="0.85"/>
-                  <circle cx="5" cy="0" r="0.85"/><circle cx="4.3" cy="2.5" r="0.85"/><circle cx="2.5" cy="4.3" r="0.85"/>
-                  <circle cx="0" cy="5" r="0.85"/><circle cx="-2.5" cy="4.3" r="0.85"/><circle cx="-4.3" cy="2.5" r="0.85"/>
-                  <circle cx="-5" cy="0" r="0.85"/><circle cx="-4.3" cy="-2.5" r="0.85"/><circle cx="-2.5" cy="-4.3" r="0.85"/>
-                </g>
-              </svg>
-              Erasmus+ KA122-VET · S.A.L.E.N.T.O. 4.0
-            </span>
+            <span class="eu-pill">Erasmus+ KA122-VET · Call 2026 · INAPP</span>
             <span id="dbStatusBadge" class="status-badge">Verifica connessione...</span>
           </div>
-          <h1>Hub Formativo Pre-Partenza, Co-design Agri-Hub &amp; Valori UE</h1>
-          <p class="muted">ITE "A. De Viti De Marco" Casarano (LE) · 4 Moduli con Quiz di verifica · Laboratorio Idee Studenti · Spagna, Portogallo &amp; Irlanda</p>
+          <h1>S.A.L.E.N.T.O. 4.0 · Hub Formativo, Laboratori Agri-Hub &amp; Valori UE</h1>
+          <p class="muted">L'intelligenza artificiale e la realtà immersiva come volano per la resilienza agricola e turistica · I.T.E. "A. De Viti De Marco" – Casarano (LE)</p>
+          <div class="project-meta">
+            <span class="meta-pill"><span>Progetto:</span> 2026-1-IT01-KA122-VET-000411680</span>
+            <span class="meta-pill"><span>OID:</span> E10341221</span>
+            <span class="meta-pill"><span>CUP:</span> D74C26000170006</span>
+          </div>
         </div>
         <div class="btn-row no-print">
           <button id="btnEasyRead" type="button" onclick="toggleEasyRead()">Aa Lettura Facile</button>
@@ -786,7 +816,27 @@
     </section>
 
     <footer>
-      Finanziato dall'Unione europea – Programma Erasmus+ KA122-VET (Form ID: KA122-VET-BB856F22) · ITE "A. De Viti De Marco" Casarano (LE) · Tutela privacy minori GDPR (nessun dato sensibile raccolto).
+      <div class="footer-grid">
+        <div>
+          <h4>Programma Erasmus+ · Azione KA122-VET (Call 2026)</h4>
+          <p><strong>S.A.L.E.N.T.O. 4.0:</strong> L'intelligenza artificiale e la realtà immersiva come volano per la resilienza agricola e turistica</p>
+          <p><strong>Codice Progetto:</strong> 2026-1-IT01-KA122-VET-000411680 · <strong>Form ID:</strong> KA122-VET-BB856F22</p>
+          <p><strong>OID:</strong> E10341221 · <strong>CUP:</strong> D74C26000170006 · <strong>Agenzia Nazionale:</strong> Erasmus+ INAPP (IT01)</p>
+        </div>
+        <div>
+          <h4>Istituto Tecnico Economico "A. De Viti De Marco"</h4>
+          <p>Viale Francesco Ferrari, 73 – 73042 Casarano (LE) · Tel. 0833/504014</p>
+          <p><strong>C.F.:</strong> 90058490757 · <strong>Cod. Meccanografico:</strong> LETD140007</p>
+          <p>
+            E-mail: <a href="mailto:letd140007@istruzione.it">letd140007@istruzione.it</a> ·
+            PEC: <a href="mailto:letd140007@pec.istruzione.it">letd140007@pec.istruzione.it</a> ·
+            Web: <a href="https://itedevitidemarco.edu.it" target="_blank" rel="noopener noreferrer">itedevitidemarco.edu.it</a>
+          </p>
+        </div>
+      </div>
+      <div class="eu-disclaimer">
+        Finanziato dall'Unione europea. Le opinioni espresse appartengono tuttavia al solo o ai soli autori e non riflettono necessariamente le opinioni dell'Unione europea o dell'Agenzia Nazionale Erasmus+ INAPP. Né l'Unione europea né l'amministrazione erogatrice possono esserne ritenute responsabili. · Tutela privacy minori GDPR (Reg. UE 2016/679 – nessun dato sensibile raccolto).
+      </div>
     </footer>
   </div>
 
@@ -2009,10 +2059,11 @@
       });
       const chkDone = Object.values(state.checklist).filter(Boolean).length;
       const lines = [
-        'VERBALE ATTIVITÀ – CORSO PRE-PARTENZA, CO-DESIGN AGRI-HUB, VALORI UE & CONTEST LOGO',
-        'Progetto Erasmus+ KA122-VET "S.A.L.E.N.T.O. 4.0" (Form ID: KA122-VET-BB856F22)',
-        'ITE "A. De Viti De Marco" – Casarano (LE) | Data: ' + new Date().toLocaleDateString('it-IT'),
-        'Archivio: ' + (sbConfig.online ? 'Supabase Agri-Hub (condiviso)' : 'Locale (aula/LIM)'),
+        'VERBALE ATTIVITÀ – CORSO PRE-PARTENZA, LABORATORI AGRI-HUB, VALORI UE & CONTEST LOGO',
+        'Progetto Erasmus+ Azione KA122-VET "S.A.L.E.N.T.O. 4.0: L\'intelligenza artificiale e la realtà immersiva come volano per la resilienza agricola e turistica"',
+        'Codice Progetto: 2026-1-IT01-KA122-VET-000411680 | Form ID: KA122-VET-BB856F22 | OID: E10341221 | CUP: D74C26000170006',
+        'Istituto Tecnico Economico "A. De Viti De Marco" – Viale F. Ferrari, 73 – Casarano (LE) | C.F. 90058490757 | C.M. LETD140007',
+        'Data: ' + new Date().toLocaleDateString('it-IT') + ' | Archivio: ' + (sbConfig.online ? 'Supabase Agri-Hub (condiviso)' : 'Locale (aula/LIM)'),
         '========================================================================',
         '1. CORSO PRELIMINARE ALLE MOBILITÀ (VERIFICA APPRENDIMENTO):',
         ...modSummary,
