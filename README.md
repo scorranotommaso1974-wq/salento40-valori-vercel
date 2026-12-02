@@ -24,10 +24,13 @@ Portale digitale per il progetto **Erasmus+ Azione KA122-VET – Call 2026 "S.A.
 
 ## Aggiornamento rapido
 1. Esegui `supabase_schema.sql` nell'**SQL Editor** di Supabase *(crea/aggiorna `erasmus_valori_contributi`, `erasmus_logo_contest` e `vota_logo_erasmus`, senza toccare le altre tabelle Agri-Hub)*.
-2. Estrai i file nella tua cartella locale `salento40-valori-vercel` *(inclusi `.gitignore`, `labs/` e `assets/`)* e lancia:
+2. *(Opzionale per il Tutor Gemini nell'Agri-Startup Lab)* Su **Vercel → Settings → Environment Variables** aggiungi:
+   * `GEMINI_API_KEY` = la tua API Key di Google AI Studio *(rimane solo lato server in `api/tutor.js`, mai visibile nel browser)*;
+   * `GEMINI_MODEL` *(opzionale)* = `gemini-3.5-flash-lite` *(valore di default con fallback automatico su `gemini-3.8-flash`; modificabile in futuro senza toccare il codice)*.
+3. Estrai i file nella tua cartella locale `salento40-valori-vercel` *(inclusi `.gitignore`, `api/`, `labs/` e `assets/`)* e lancia:
 ```bash
 git add index.html supabase_schema.sql README.md .gitignore vercel.json api labs assets
 git status
-git commit -m "Loghi istituzionali EU/Erasmus+/ITE, dati progetto CUP/OID, 8 laboratori e Contest Logo"
+git commit -m "Agri-Startup Lab + Tutor Gemini (3.5 Flash-Lite), loghi UE/Erasmus+/ITE e dati CUP"
 git push
 ```

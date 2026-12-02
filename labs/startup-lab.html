@@ -414,18 +414,34 @@
         <!-- Colonna Destra: Tutor Agri-Hub AI + Supporto Didattico -->
         <aside class="no-print">
           <div class="tutor-card">
-            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-              <span style="font-size:28px;">🧑‍🏫</span>
-              <div>
-                <h3 style="color:#34D399; margin:0;">Tutor Agri-Hub AI</h3>
-                <p style="margin:0; font-size:12px; color:#94A3B8;">Guida operativa step-by-step</p>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:28px;">🧑‍🏫</span>
+                <div>
+                  <h3 style="color:#34D399; margin:0;">Tutor Agri-Hub AI</h3>
+                  <p style="margin:0; font-size:12px; color:#94A3B8;">Coach Startup · Erasmus+ S.A.L.E.N.T.O. 4.0</p>
+                </div>
+              </div>
+              <span id="geminiBadge" style="font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(148,163,184,0.2); color:#CBD5E1; border:1px solid rgba(148,163,184,0.35);">Verifica Gemini...</span>
+            </div>
+
+            <div id="tutorBox" class="tutor-msg"></div>
+
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="btnReviewAi" onclick="askTutor('review')" style="background:#2563EB; color:#fff; border-color:#3B82F6; font-size:12px; flex:1; justify-content:center;">✨ Valuta la mia Startup</button>
+              <button type="button" onclick="speakTutor()" style="background:#1E293B; color:#E2E8F0; border-color:#475569; font-size:12px;">🔊 Ascolta</button>
+              <button type="button" onclick="fillExampleStartup()" style="background:#065F46; color:#ECFDF5; border-color:#10B981; font-size:12px;">✨ Esempio</button>
+            </div>
+
+            <div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(148,163,184,0.2);">
+              <label for="tutorQuestion" style="display:block; font-size:11.5px; font-weight:700; color:#94A3B8; margin-bottom:5px;">💬 Fai una domanda al Tutor (no nomi/dati personali):</label>
+              <div style="display:flex; gap:6px;">
+                <input id="tutorQuestion" type="text" placeholder="Es. Conviene S.s. o S.r.l.s.? Quale bando?" style="background:#0F172A; color:#F8FAFC; border:1px solid #475569; font-size:12.5px; padding:8px 10px;" onkeydown="if(event.key==='Enter'){event.preventDefault();askTutor('ask');}" />
+                <button type="button" id="btnAskAi" onclick="askTutor('ask')" style="background:#059669; color:#fff; border-color:#10B981; font-size:12px; white-space:nowrap;">Chiedi →</button>
               </div>
             </div>
-            <div id="tutorBox" class="tutor-msg"></div>
-            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" onclick="speakTutor()" style="background:#1E293B; color:#E2E8F0; border-color:#475569; font-size:12px;">🔊 Ascolta Tutor</button>
-              <button type="button" onclick="fillExampleStartup()" style="background:#065F46; color:#ECFDF5; border-color:#10B981; font-size:12px;">✨ Carica esempio "Agropia"</button>
-            </div>
+
+            <div id="aiReplyBox" class="hidden" style="margin-top:12px; background:rgba(16,185,129,0.12); border:1px solid rgba(52,211,153,0.4); border-radius:10px; padding:12px; font-size:13px; line-height:1.6; color:#F1F5F9;"></div>
           </div>
 
           <div class="card">
@@ -1214,6 +1230,136 @@
       renderChecklist();
     }
 
+    // =========================================================================
+    // TUTOR GEMINI AI (ENDPOINT SICURO /api/tutor CON FALLBACK LOCALE)
+    // =========================================================================
+    let geminiReady = false;
+    let lastAiCallAt = 0;
+
+    async function initGeminiTutor() {
+      const badge = document.getElementById('geminiBadge');
+      try {
+        const r = await fetch('/api/tutor');
+        if (r.ok) {
+          const info = await r.json();
+          if (info.enabled) {
+            geminiReady = true;
+            badge.textContent = `✨ Gemini attivo (${info.model})`;
+            badge.style.background = 'rgba(16,185,129,0.22)';
+            badge.style.color = '#6EE7B7';
+            badge.style.borderColor = 'rgba(52,211,153,0.5)';
+            return;
+          }
+        }
+      } catch (_) {}
+      geminiReady = false;
+      badge.textContent = '○ Coach Guidato Locale';
+    }
+
+    function formatAiReply(raw) {
+      let s = esc(raw || '');
+      s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/^\s*[-*]\s+/gm, '• ');
+      return s.replace(/\n/g, '<br>');
+    }
+
+    function buildLocalCoachFeedback(d, mode, q) {
+      const missing = [];
+      if (!d.nome) missing.push('Nome della startup (Step 1)');
+      if (!d.proposta) missing.push('Proposta di valore rurale (Step 1)');
+      if (!d.canali) missing.push('Canali & storytelling (Step 2)');
+      if (!d.smart) missing.push('Tecnologie Smart Farming / NDVI / QR (Step 3)');
+      if (!d.costi) missing.push('Costi, ricavi e Break-Even Point (Step 4)');
+
+      const bando = d.forma.includes('Cooperativa')
+        ? 'CSR Puglia (SRE01 / investimenti sociali) e bandi Agricoltura Sociale L. 141/2015'
+        : d.forma.includes('S.r.l.s.')
+          ? 'Autoimpiego Centro-Sud / Resto al Sud 2.0 (Invitalia) ed Erasmus for Young Entrepreneurs (EYE)'
+          : 'ISMEA Generazione Terra / Più Impresa + CSR Puglia SRE01 Insediamento Giovani Agricoltori';
+
+      if (mode === 'ask' && q) {
+        return `<strong>💡 Modalità Coach Locale</strong> *(chiave GEMINI_API_KEY non ancora attiva su Vercel)*:<br>Per rispondere a "<em>${esc(q)}</em>", confronta la tabella <strong>Forme Giuridiche (Art. 2135 c.c.)</strong> e i <strong>Bandi Giovani</strong> nel Tab 3, e verifica la sostenibilità economica con il calcolatore BEP/Cespiti/Cuneo del Tab 2!`;
+      }
+
+      return [
+        `<strong>📋 Diagnosi Rapida Locale</strong> <span style="color:#94A3B8;font-size:11.5px;">(attiva GEMINI_API_KEY su Vercel per feedback AI personalizzato)</span>`,
+        d.nome ? `• <strong>Progetto:</strong> ${esc(d.nome)} (${esc(d.forma)})` : '• Inserisci un nome memorabile per la tua startup nello Step 1.',
+        missing.length
+          ? `• <strong>Campi ancora da completare:</strong> ${missing.join(', ')}.`
+          : '• <strong>Ottimo!</strong> Tutti i pilastri principali del Business Plan sono compilati.',
+        d.scartiKg > 0
+          ? `• <strong>Sostenibilità ISPRA:</strong> ottimo dato (${esc(d.co2)} kg CO₂ evitata/anno) da citare nel pitch europeo!`
+          : '• <strong>Suggerimento circolare:</strong> inserisci gli scarti recuperati nello Step 4 per calcolare la CO₂ evitata.',
+        `• <strong>Bando consigliato:</strong> approfondisci <em>${bando}</em> nel Tab 3.`
+      ].join('<br>');
+    }
+
+    async function askTutor(mode) {
+      const replyBox = document.getElementById('aiReplyBox');
+      const btnRev = document.getElementById('btnReviewAi');
+      const btnAsk = document.getElementById('btnAskAi');
+      const qInput = document.getElementById('tutorQuestion');
+      const question = qInput ? qInput.value.trim() : '';
+
+      if (mode === 'ask' && !question) {
+        replyBox.classList.remove('hidden');
+        replyBox.innerHTML = '✍️ Scrivi una domanda nella casella qui sopra (es. <em>"Quale bando conviene?"</em>).';
+        return;
+      }
+
+      const now = Date.now();
+      if (geminiReady && now - lastAiCallAt < 5000) {
+        replyBox.classList.remove('hidden');
+        replyBox.innerHTML = '⏳ Attendi qualche secondo prima della prossima richiesta al Tutor Gemini.';
+        return;
+      }
+      lastAiCallAt = now;
+
+      const d = collectStartupData();
+      replyBox.classList.remove('hidden');
+      replyBox.innerHTML = '⏳ Il Tutor Agri-Hub sta analizzando la tua startup...';
+      btnRev.disabled = true;
+      btnAsk.disabled = true;
+
+      try {
+        const res = await fetch('/api/tutor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode,
+            step: currentStep,
+            question,
+            startup: {
+              nome: d.nome,
+              forma: d.forma,
+              flusso: d.flusso,
+              proposta: d.proposta,
+              custodia: d.custodia,
+              canali: d.canali,
+              radici: d.radici,
+              smart: d.smart,
+              costi: d.costi,
+              scartiKg: d.scartiKg,
+              co2: d.co2,
+              prompt: d.prompt
+            }
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok && data.reply) {
+          replyBox.innerHTML = `<div style="font-size:11px; color:#6EE7B7; font-weight:700; margin-bottom:6px;">✨ Feedback Tutor Gemini (${esc(data.model)})</div>${formatAiReply(data.reply)}`;
+          if (mode === 'ask' && qInput) qInput.value = '';
+        } else {
+          replyBox.innerHTML = buildLocalCoachFeedback(d, mode, question);
+        }
+      } catch (_) {
+        replyBox.innerHTML = buildLocalCoachFeedback(d, mode, question);
+      } finally {
+        btnRev.disabled = false;
+        btnAsk.disabled = false;
+      }
+    }
+
     // Init
     goStep(1);
     calcBEP();
@@ -1221,6 +1367,7 @@
     calcCuneo();
     renderQuiz();
     renderChecklist();
+    initGeminiTutor();
   </script>
 </body>
 </html>
