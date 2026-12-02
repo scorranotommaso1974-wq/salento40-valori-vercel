@@ -263,8 +263,9 @@
     <section id="panel-corso">
       <div class="subtabs no-print">
         <button id="csub-moduli" class="active" onclick="switchCorsoSub('moduli')">📚 Moduli Formativi &amp; Quiz (4)</button>
-        <button id="csub-labs" onclick="switchCorsoSub('labs')">🎮 Laboratori Pratici Sperimentati (8)</button>
+        <button id="csub-labs" onclick="switchCorsoSub('labs')">🎮 Laboratori Pratici Sperimentati (9)</button>
         <button id="csub-idee" onclick="switchCorsoSub('idee')">💡 Arricchisci Agri-Hub con le tue Idee</button>
+        <a class="btn-link primary" href="labs/startup-lab.html" style="background:#059669; border-color:#059669; border-radius:10px;">🚀 Agri-Startup Lab →</a>
       </div>
 
       <!-- Sotto-tab 1A: 4 Moduli con Quiz -->
@@ -273,7 +274,7 @@
           <div class="header-top" style="margin-bottom:10px;">
             <div>
               <h2>Corso Preliminare alle Mobilità · Verifica Apprendimento</h2>
-              <p class="muted">Studia i 4 moduli, svolgi i <strong>Laboratori Pratici Sperimentati</strong> e supera i mini-quiz di verifica (almeno 2 risposte esatte su 3 per modulo) per ottenere il pass di preparazione pre-partenza.</p>
+              <p class="muted">Studia i 4 moduli, svolgi i <strong>9 Laboratori Pratici</strong> (incluso il nuovo <strong>Agri-Startup Lab</strong>) e supera i mini-quiz di verifica (almeno 2 risposte esatte su 3 per modulo).</p>
             </div>
             <div class="btn-row">
               <a class="btn-link" href="https://agrihub-pilota.vercel.app/" target="_blank" rel="noopener noreferrer">🌱 Pilota ↗</a>
@@ -295,15 +296,33 @@
         </div>
       </div>
 
-      <!-- Sotto-tab 1B: 8 Laboratori Pratici Sperimentati (integrati dal Corso Agri-Hub) -->
+      <!-- Sotto-tab 1B: 9 Laboratori Pratici Sperimentati (integrati dal Corso Agri-Hub + Startup Lab) -->
       <div id="corso-sub-labs" class="hidden">
         <div class="card">
           <div class="header-top" style="margin-bottom:12px;">
             <div>
-              <h2>🎮 Laboratori Pratici Sperimentati · Corso Agri-Hub</h2>
-              <p class="muted">Tutte le attività interattive già sperimentate in aula con gli studenti — Escape Room, Modelli Europei, Laboratorio VR 360°, Crisis Marketing e Guide di Team — ora integrate nativamente su Vercel e collegate all'archivio <strong>Supabase</strong> del progetto.</p>
+              <h2>🎮 Laboratori Pratici Sperimentati &amp; Agri-Startup Lab</h2>
+              <p class="muted">Tutte le attività interattive sperimentate in aula — <strong>Startup Lab Agricolo</strong>, Escape Room, Modelli Europei, Laboratorio VR 360°, Crisis Marketing e Guide di Team — integrate su Vercel e collegate all'archivio <strong>Supabase</strong> del progetto.</p>
             </div>
-            <span class="tag approved">8 attività attive</span>
+            <span class="tag approved">9 attività attive</span>
+          </div>
+
+          <!-- Hero Card Featured: Agri-Startup Lab -->
+          <div class="detail-box" style="margin:0 0 18px; background:linear-gradient(135deg, #ECFDF5 0%, #EAF1FF 100%); border:1.5px solid #10B981;">
+            <div class="header-top">
+              <div>
+                <div class="btn-row" style="margin-bottom:6px;">
+                  <span class="tag approved">Nuovo · Autoimprenditorialità</span>
+                  <span class="tag">Modello Agri-Hub + ContaScuola I.T.E.</span>
+                  <span class="tag approved">Salva su Supabase</span>
+                </div>
+                <h3 style="font-size:17px; color:var(--eu-blue);">🚀 Agri-Startup Lab &amp; Simulatore d'Impresa Agricola 4.0</h3>
+                <p class="muted" style="margin-top:4px; max-width:740px;">Progetta la tua impresa agricola post-Xylella con il <strong>Business Plan Wizard in 5 step + Tutor AI</strong>, usa i simulatori economici ispirati a <strong>ContaScuola</strong> (Break-Even Point con +15% Smart Farming, Piano Ammortamento Cespiti, Cuneo Fiscale), confronta le <strong>forme giuridiche (art. 2135 c.c.)</strong> e scopri i <strong>bandi per giovani (ISMEA, CSR Puglia SRE01, Resto al Sud 2.0, Erasmus EYE)</strong>.</p>
+              </div>
+              <div class="btn-row">
+                <a class="btn-link primary" href="labs/startup-lab.html" style="background:#059669; border-color:#059669; padding:11px 18px;">Apri Agri-Startup Lab →</a>
+              </div>
+            </div>
           </div>
 
           <h3 style="margin:14px 0 8px; color:var(--eu-blue);">🏛️ 1. Mercati all'Ingrosso, Modelli Europei &amp; Sfide del Salento</h3>
@@ -866,6 +885,7 @@
           'Annotare almeno 2 processi logistici replicabili nei mercati di Taviano e proporli nel Laboratorio Idee Agri-Hub.'
         ],
         labs: [
+          { label: '🚀 Agri-Startup Lab & Simulatore d\'Impresa', url: 'labs/startup-lab.html' },
           { label: '🏛️ Best Practices Europee (Polo 10M€)', url: 'labs/best-practices.html' },
           { label: '📋 Piano d\'Azione (19 Schede Audit)', url: 'labs/action-plan.html' }
         ],
@@ -1407,7 +1427,7 @@
           <div class="detail-box" style="margin-top:12px; background:#f8fafc;">
             <div class="header-top" style="margin-bottom:8px;">
               <strong>🎮 Laboratori pratici collegati a questo modulo:</strong>
-              <button type="button" onclick="switchCorsoSub('labs')">Vedi tutti gli 8 laboratori →</button>
+              <button type="button" onclick="switchCorsoSub('labs')">Vedi tutti i 9 laboratori →</button>
             </div>
             <div class="btn-row">
               ${m.labs.map(l => `<a class="btn-link primary" href="${l.url}">${l.label} →</a>`).join('')}

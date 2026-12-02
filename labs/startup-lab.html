@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agri-Startup Lab &amp; Simulatore d'Impresa · Erasmus+ S.A.L.E.N.T.O. 4.0</title>
+  <meta name="description" content="Startup Lab per imprese agricole 4.0: Business Plan Wizard in 5 step, Tutor AI, calcolatori BEP/Ammortamenti/Cuneo Fiscale ispirati a ContaScuola e guida bandi autoimprenditorialità giovanile." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #F4F7FB;
+      --card: #FFFFFF;
+      --border: #D9E2EC;
+      --text: #102A43;
+      --muted: #486581;
+      --eu-blue: #003399;
+      --eu-soft: #EAF1FF;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --teal: #0D7377;
+      --teal-soft: #E6F7F7;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --radius: 14px;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px 42px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(16, 42, 67, 0.04);
+    }
+    .inst-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .inst-logos-left { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    h1 { margin: 6px 0 4px; font-size: 24px; color: var(--eu-blue); letter-spacing: -0.015em; }
+    h2 { margin: 0 0 8px; font-size: 18px; color: var(--text); }
+    h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--text); }
+    .muted { color: var(--muted); font-size: 13.5px; margin: 0; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--emerald-soft); color: #065F46; border: 1px solid #A7F3D0;
+    }
+    .pill.blue { background: var(--eu-soft); color: var(--eu-blue); border-color: #BFDBFE; }
+    .pill.amber { background: var(--amber-soft); color: #92400E; border-color: #FDE68A; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, a.btn-link {
+      font-family: inherit; cursor: pointer; border-radius: 10px;
+      font-size: 13px; font-weight: 600; padding: 9px 14px;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover, a.btn-link:hover { background: var(--eu-soft); border-color: #9FB8E6; }
+    button.primary, a.btn-link.primary { background: var(--eu-blue); color: #fff; border-color: var(--eu-blue); }
+    button.primary:hover, a.btn-link.primary:hover { background: #002673; }
+    button.emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    button.emerald:hover { background: #047857; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; }
+    .tabs button { white-space: nowrap; padding: 10px 16px; border-radius: 12px; }
+    .tabs button.active { background: var(--eu-blue); color: #fff; border-color: var(--eu-blue); }
+    .hidden { display: none !important; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .grid-wizard { display: grid; grid-template-columns: minmax(0, 2fr) minmax(290px, 1fr); gap: 18px; }
+    @media (max-width: 880px) { .grid-wizard { grid-template-columns: 1fr; } }
+
+    /* Stepper */
+    .stepper {
+      display: flex; justify-content: space-between; align-items: center; position: relative;
+      margin-bottom: 18px; padding: 6px 4px;
+    }
+    .stepper::before {
+      content: ""; position: absolute; left: 24px; right: 24px; top: 24px; height: 3px; background: #E2E8F0; z-index: 0;
+    }
+    .step-progress-line {
+      position: absolute; left: 24px; top: 24px; height: 3px; background: var(--emerald); z-index: 1; transition: width 0.3s;
+    }
+    .step-btn {
+      position: relative; z-index: 2; background: transparent; border: none; padding: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;
+    }
+    .step-btn:hover { background: transparent; }
+    .step-circle {
+      width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; background: #E2E8F0; color: #64748B; border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .step-btn.done .step-circle { background: var(--emerald); color: #fff; }
+    .step-btn.active .step-circle { background: var(--eu-blue); color: #fff; box-shadow: 0 0 0 4px #BFDBFE; }
+    .step-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: center; }
+    .step-btn.active .step-label { color: var(--eu-blue); }
+    @media (max-width: 640px) { .step-label { display: none; } }
+
+    /* Form controls */
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 13px; }
+    .field label { font-size: 13px; font-weight: 700; color: #334155; }
+    input[type="text"], input[type="number"], input[type="url"], select, textarea {
+      font-family: inherit; font-size: 14px; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid #CBD5E1; background: #fff; color: var(--text); width: 100%;
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--eu-blue); border-color: var(--eu-blue); }
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+    /* Tutor & boxes */
+    .tutor-card {
+      background: linear-gradient(155deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC; border-radius: var(--radius); padding: 18px;
+      border: 1px solid #334155; margin-bottom: 16px;
+    }
+    .tutor-msg {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 13px; font-size: 13.5px; line-height: 1.6; color: #E2E8F0;
+    }
+    .box-soft {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .box-emerald {
+      background: var(--emerald-soft); border: 1px solid #A7F3D0; border-left: 4px solid var(--emerald);
+      border-radius: 10px; padding: 12px 14px; font-size: 13.5px; color: #065F46;
+    }
+    .box-blue {
+      background: var(--eu-soft); border: 1px solid #BFDBFE; border-left: 4px solid var(--eu-blue);
+      border-radius: 10px; padding: 12px 14px; font-size: 13.5px; color: #1E3A8A;
+    }
+    .box-amber {
+      background: var(--amber-soft); border: 1px solid #FDE68A; border-left: 4px solid var(--amber);
+      border-radius: 10px; padding: 12px 14px; font-size: 13.5px; color: #92400E;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .kpi {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px;
+    }
+    .kpi .k { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; }
+    .kpi .v { font-size: 19px; font-weight: 800; color: var(--eu-blue); margin-top: 3px; }
+    .kpi.ok .v { color: var(--emerald); }
+    .kpi.warn .v { color: var(--amber); }
+    .kpi.err .v { color: var(--danger); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #E2E8F0; text-align: left; }
+    th { background: #F1F5F9; color: #334155; font-weight: 700; font-size: 12px; text-transform: uppercase; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Cuneo bar */
+    .cuneo-bar {
+      display: flex; height: 26px; border-radius: 999px; overflow: hidden;
+      background: #E2E8F0; margin: 10px 0; border: 1px solid #CBD5E1;
+    }
+    .cuneo-seg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 800; white-space: nowrap; overflow: hidden; }
+    .feedback { margin-top: 10px; padding: 11px 14px; border-radius: 10px; font-size: 13.5px; border: 1px solid; }
+    .feedback.ok { background: var(--emerald-soft); border-color: #10B981; color: #065F46; }
+    .feedback.warn { background: var(--amber-soft); border-color: #F59E0B; color: #92400E; }
+    .feedback.err { background: var(--danger-soft); border-color: #EF4444; color: #991B1B; }
+
+    /* Quiz & checklist */
+    .opt-btn { width: 100%; text-align: left; margin-top: 6px; font-weight: 500; }
+    .opt-btn.opt-ok { background: var(--emerald-soft); border-color: #10B981; color: #065F46; font-weight: 700; }
+    .opt-btn.opt-err { background: var(--danger-soft); border-color: #EF4444; color: #991B1B; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border-radius: 10px; background: #fff; border: 1px solid var(--border); cursor: pointer; font-size: 13.5px; margin-bottom: 8px;
+    }
+    .check-item.done { background: var(--emerald-soft); border-color: #10B981; }
+    .check-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--emerald); }
+
+    /* Printable pitch */
+    .pitch-sheet {
+      background: #fff; border: 2px solid var(--eu-blue); border-radius: 14px; padding: 22px; margin-top: 16px;
+    }
+    .media-frame {
+      position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 12px;
+      overflow: hidden; background: #0F172A; border: 1px solid #CBD5E1; margin-top: 10px;
+    }
+    .media-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .res-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .res-card h3 { color: var(--eu-blue); }
+    ul.clean { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; }
+    ul.clean li { margin-bottom: 5px; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border-color: #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER ISTITUZIONALE -->
+    <header class="card">
+      <div class="inst-bar">
+        <div class="inst-logos-left">
+          <img src="/assets/logo-cofinanziato-ue.svg" alt="Cofinanziato dall'Unione europea" style="height:42px;width:auto;display:block;" />
+          <img src="/assets/logo-erasmus-plus.png" alt="Erasmus+ – Arricchisce la vita, apre la mente." style="height:36px;width:auto;display:block;" />
+        </div>
+        <a href="https://itedevitidemarco.edu.it" target="_blank" rel="noopener noreferrer">
+          <img src="/assets/logo-ite-devitidemarco.png" alt="I.T.E. A. De Viti De Marco – Casarano" style="height:44px;width:auto;display:block;" />
+        </a>
+      </div>
+
+      <div class="header-top">
+        <div>
+          <div class="btn-row" style="margin-bottom:4px;">
+            <span class="pill">🚀 Startup Lab · Autoimprenditorialità Agricola 4.0</span>
+            <span class="pill blue">Erasmus+ S.A.L.E.N.T.O. 4.0 · CUP D74C26000170006</span>
+          </div>
+          <h1>Agri-Startup Lab &amp; Simulatore d'Impresa Agricola</h1>
+          <p class="muted">Progetta la tua startup rurale post-Xylella in 5 step con il Tutor AI, simula Break-Even Point, ammortamenti e costo del lavoro (modello ContaScuola I.T.E.) ed esplora i bandi per giovani imprenditori agricoli.</p>
+        </div>
+        <div class="btn-row no-print">
+          <a href="/#labs" class="btn-link">← Torna ai Laboratori</a>
+          <a href="/#idee" class="btn-link primary">💡 Bacheca Idee</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGAZIONE INTERNA 4 TAB -->
+    <nav class="tabs no-print" role="tablist">
+      <button id="stab-wizard" class="active" onclick="switchStartupTab('wizard')">🚀 1. Startup Lab Wizard (5 Step + Tutor AI)</button>
+      <button id="stab-finance" onclick="switchStartupTab('finance')">📊 2. Simulatore Economico (BEP · Cespiti · Cuneo)</button>
+      <button id="stab-resources" onclick="switchStartupTab('resources')">🏛️ 3. Bandi Giovani, Forme Giuridiche &amp; Filiere</button>
+      <button id="stab-quiz" onclick="switchStartupTab('quiz')">🎯 4. Quiz &amp; Check-list Lancio Startup</button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: WIZARD 5 STEP (DAL VECCHIO AGRI-HUB + UPGRADE)     -->
+    <!-- ========================================================= -->
+    <section id="spanel-wizard">
+      <div class="card no-print" style="padding:16px 20px;">
+        <div class="stepper">
+          <div id="stepProgressLine" class="step-progress-line" style="width:0%;"></div>
+          <button type="button" class="step-btn active" data-step="1" onclick="goStep(1)">
+            <div class="step-circle">1</div>
+            <span class="step-label">Ideazione &amp; Custodi</span>
+          </button>
+          <button type="button" class="step-btn" data-step="2" onclick="goStep(2)">
+            <div class="step-circle">2</div>
+            <span class="step-label">Storytelling &amp; Radici</span>
+          </button>
+          <button type="button" class="step-btn" data-step="3" onclick="goStep(3)">
+            <div class="step-circle">3</div>
+            <span class="step-label">Smart Farming</span>
+          </button>
+          <button type="button" class="step-btn" data-step="4" onclick="goStep(4)">
+            <div class="step-circle">4</div>
+            <span class="step-label">Circolare &amp; Costi</span>
+          </button>
+          <button type="button" class="step-btn" data-step="5" onclick="goStep(5)">
+            <div class="step-circle">5</div>
+            <span class="step-label">Creatività &amp; Agenti IA</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-wizard">
+        <!-- Colonna Sinistra: Form 5 Step -->
+        <div>
+          <form id="startupForm" class="card" onsubmit="submitStartup(event)">
+            <!-- STEP 1 -->
+            <div class="wizard-step" data-step="1">
+              <h2>🌵 Step 1 · Startup Lab, Identità &amp; Custodi del Bosco</h2>
+              <p class="muted" style="margin-bottom:14px;">Definisci il DNA della tua impresa agricola o agrituristica e come rigenera il territorio salentino.</p>
+              <div class="form-row">
+                <div class="field">
+                  <label for="stName">Nome della Startup *</label>
+                  <input id="stName" type="text" placeholder="Es. Agropia Salento, Oasi Arida, FloraSmart Taviano..." required />
+                </div>
+                <div class="field">
+                  <label for="stGroup">Team / Classe (no cognomi – GDPR) *</label>
+                  <input id="stGroup" type="text" placeholder="Es. Team Eco 4ª AFM / Gruppo 2" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="stLegal">Forma giuridica ipotizzata</label>
+                  <select id="stLegal">
+                    <option value="Impresa Individuale Agricola (IAP / CD)">Impresa Individuale Agricola (IAP / Coltivatore Diretto)</option>
+                    <option value="Società Semplice Agricola">Società Semplice Agricola (familiare o tra giovani)</option>
+                    <option value="Cooperativa Agricola / Sociale (L. 141/2015)">Cooperativa Agricola / Sociale Inclusiva (L. 141/2015)</option>
+                    <option value="S.r.l.s. Agricola Innovativa">S.r.l.s. Agricola / Agritech Innovativa</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="stFlow">Collegamento Mobilità Erasmus+</label>
+                  <select id="stFlow">
+                    <option value="Spagna – Agritech & IA">🇪🇸 Spagna – Agritech &amp; IA (30 gg)</option>
+                    <option value="Portogallo – Turismo & Inclusione">🇵🇹 Portogallo – Turismo / ErasmusPro (30/92 gg)</option>
+                    <option value="Irlanda – Marketing Digitale & VR">🇮🇪 Irlanda – Marketing Digitale &amp; VR (30 gg)</option>
+                    <option value="Corso Preparazione Taviano">🌱 Corso Preparazione ITE Casarano / Taviano</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="stProposal">Proposta di Valore (la tua idea imprenditoriale rurale) *</label>
+                <textarea id="stProposal" rows="3" placeholder="Quale problema del territorio salentino risolvi? Quali prodotti/servizi innovativi, arido-tolleranti o esperienziali offri?"></textarea>
+              </div>
+              <div class="field">
+                <label for="stCustody">Strategia di Custodia Paesaggistica &amp; Rimboschimento (I Custodi del Bosco)</label>
+                <textarea id="stCustody" rows="3" placeholder="Come recuperi i terreni incolti post-Xylella (es. Terra Libera / comodato)? Quali specie autoctone (carrubo, fico d'India, macchia mediterranea) o serre circolari inserisci?"></textarea>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="wizard-step hidden" data-step="2">
+              <h2>🎥 Step 2 · Storytelling, 9 Vie del Gusto &amp; Le Radici</h2>
+              <p class="muted" style="margin-bottom:14px;">Racconta il valore autentico del Basso Salento per attrarre clienti locali, turisti destagionalizzati e buyer europei.</p>
+              <div class="field">
+                <label for="stChannels">Canali Commerciali &amp; Relazione con i Clienti</label>
+                <textarea id="stChannels" rows="4" placeholder="Vetrina Agri-Hub, Polo Unificato Taviano, vendite dirette con QR code, social storytelling, export B2B verso Spagna/Portogallo/Irlanda..."></textarea>
+              </div>
+              <div class="field">
+                <label for="stRoots">Integrazione Intergenerazionale (Le Radici &amp; Saperi Salentini)</label>
+                <textarea id="stRoots" rows="4" placeholder="Quali memorie, tecniche di aridocoltura o tradizioni contadine locali (es. interviste agli anziani del territorio) integri nel tuo brand narrativo?"></textarea>
+              </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="wizard-step hidden" data-step="3">
+              <h2>📡 Step 3 · Smart Farming, Copernicus NDVI &amp; Qualità 4.0</h2>
+              <p class="muted" style="margin-bottom:14px;">Spiega come la tecnologia digitale rende la tua startup misurabile, sostenibile e competitiva sul mercato europeo.</p>
+              <div class="field">
+                <label for="stSmart">Tecnologie 4.0, Efficienza Idrica &amp; Tracciabilità QR</label>
+                <textarea id="stSmart" rows="5" placeholder="Come usi i dati satellitari Copernicus Sentinel-2 (indice NDVI), i sensori IoT di umidità del suolo e il passaporto digitale QR per certificare la qualità e sbloccare il Premium Price del +15%?"></textarea>
+              </div>
+              <div class="box-emerald">
+                <strong>💡 Tip Smart Farming:</strong> nel <strong>Tab 2 (Simulatore Economico)</strong> puoi calcolare subito quanto il <strong>+15% di Premium Price</strong> riduce il tuo Break-Even Point e aumenta il margine annuo!
+              </div>
+            </div>
+
+            <!-- STEP 4 -->
+            <div class="wizard-step hidden" data-step="4">
+              <h2>🔄 Step 4 · Economia Circolare, Struttura Costi &amp; Impatto CO₂</h2>
+              <p class="muted" style="margin-bottom:14px;">Fai quadrare i conti della startup e misura il risparmio ambientale secondo la formula ISPRA.</p>
+              <div class="field">
+                <label for="stCosts">Struttura Costi, Ricavi, Bandi &amp; Break-Even Point</label>
+                <textarea id="stCosts" rows="4" placeholder="Quali investimenti iniziali servono (serra, sensori, attrezzature)? Quale bando attivi (ISMEA, CSR Puglia SRE01, Resto al Sud 2.0)? Come generi ricavi (vendita prodotti, esperienze, riuso scarti)?"></textarea>
+              </div>
+              <div class="box-soft">
+                <label style="font-weight:700; font-size:13px; display:block; margin-bottom:8px;">🌿 Calcolatore CO₂ Evitata (Formula ISPRA: 1 kg scarto potatura recuperato = 1,5 kg CO₂ evitata)</label>
+                <div class="form-row" style="align-items:center;">
+                  <div>
+                    <input id="stScartiKg" type="number" min="0" step="10" placeholder="Scarti agricoli recuperati (kg/anno)" oninput="updateCO2()" />
+                  </div>
+                  <div class="box-emerald" style="text-align:center; font-weight:800; font-size:16px;">
+                    ≈ <span id="co2Result">0.0</span> kg CO₂ evitata / anno
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 5 -->
+            <div class="wizard-step hidden" data-step="5">
+              <h2>🤖 Step 5 · Creatività, Prototipi &amp; Agenti IA Agricoli</h2>
+              <p class="muted" style="margin-bottom:14px;">Collega i tuoi prototipi creativi, le simulazioni contabili e progetta l'Agente IA della tua startup.</p>
+              <div class="form-row">
+                <div class="field">
+                  <label for="stMixboard">Link Brainstorming / Canvas (Mixboard, Canva, Drive)</label>
+                  <input id="stMixboard" type="url" placeholder="https://..." />
+                </div>
+                <div class="field">
+                  <label for="stVideo">Link Video Pitch 60&quot; / Tour 360°</label>
+                  <input id="stVideo" type="url" placeholder="https://..." />
+                </div>
+              </div>
+              <div class="field">
+                <label for="stScore">Punteggio Simulazione Contabile / ContaScuola / Godot (facoltativo)</label>
+                <input id="stScore" type="number" min="0" placeholder="Es. 850" />
+              </div>
+              <div class="field">
+                <label for="stPrompt">System Prompt dell'Agente IA della tua Startup</label>
+                <textarea id="stPrompt" rows="4" placeholder="Es. Sei l'assistente bilingue IT/EN di Agropia Salento: spieghi ai buyer europei la tracciabilità QR, i valori nutrizionali del fico d'India e prenoti visite sulla Via dei Sensi..."></textarea>
+              </div>
+            </div>
+
+            <!-- Pulsanti Navigazione Wizard -->
+            <div class="header-top no-print" style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
+              <button type="button" id="btnPrevStep" onclick="goStep(currentStep - 1)" disabled>← Indietro</button>
+              <div class="btn-row">
+                <button type="button" onclick="renderPitchPreview()">📄 Anteprima Business Plan</button>
+                <button type="button" id="btnNextStep" class="emerald" onclick="goStep(currentStep + 1)">Avanti →</button>
+                <button type="submit" id="btnSubmitStartup" class="primary hidden">🚀 Invia Startup su Supabase</button>
+              </div>
+            </div>
+            <div id="startupMsg" class="feedback hidden"></div>
+          </form>
+
+          <!-- Anteprima Business Plan Stampabile -->
+          <div id="pitchPreviewBox" class="pitch-sheet hidden"></div>
+        </div>
+
+        <!-- Colonna Destra: Tutor Agri-Hub AI + Supporto Didattico -->
+        <aside class="no-print">
+          <div class="tutor-card">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <span style="font-size:28px;">🧑‍🏫</span>
+              <div>
+                <h3 style="color:#34D399; margin:0;">Tutor Agri-Hub AI</h3>
+                <p style="margin:0; font-size:12px; color:#94A3B8;">Guida operativa step-by-step</p>
+              </div>
+            </div>
+            <div id="tutorBox" class="tutor-msg"></div>
+            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" onclick="speakTutor()" style="background:#1E293B; color:#E2E8F0; border-color:#475569; font-size:12px;">🔊 Ascolta Tutor</button>
+              <button type="button" onclick="fillExampleStartup()" style="background:#065F46; color:#ECFDF5; border-color:#10B981; font-size:12px;">✨ Carica esempio "Agropia"</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="header-top" style="margin-bottom:8px;">
+              <h3 style="margin:0;">📖 Supporto Didattico</h3>
+              <div class="btn-row">
+                <button type="button" id="btnMediaSlide" class="primary" style="padding:5px 10px; font-size:12px;" onclick="setMediaMode('slide')">Slide</button>
+                <button type="button" id="btnMediaVideo" style="padding:5px 10px; font-size:12px;" onclick="setMediaMode('video')">Video</button>
+              </div>
+            </div>
+            <p class="muted" style="font-size:12.5px;">Presentazione e video introduttivo del modulo Startup Lab Agri-Hub.</p>
+            <div class="media-frame">
+              <iframe id="mediaSlideFrame" src="https://docs.google.com/presentation/d/e/2PACX-1vSxSQ8y311cU3NVRVNbw5TJX03jwjS2YRqizxFjXLEkadaLh_7PV_K5DCyvJfar3gDtk9Bt0DnzRndH/pubembed?start=false&loop=false&delayms=3000" allowfullscreen></iframe>
+              <iframe id="mediaVideoFrame" class="hidden" src="https://www.youtube.com/embed/MJiwCFVLkEY" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: SIMULATORE ECONOMICO-FINANZIARIO (CONTASCUOLA ITE) -->
+    <!-- ========================================================= -->
+    <section id="spanel-finance" class="hidden">
+      <!-- 2A. Break-Even Point + Smart Farming +15% -->
+      <div class="card">
+        <div class="header-top" style="margin-bottom:10px;">
+          <div>
+            <h2>📈 1. Simulatore Break-Even Point (BEP) &amp; Effetto Smart Farming (+15%)</h2>
+            <p class="muted">Verifica quante unità (cassette, kg, box o esperienze turistiche) devi vendere per coprire tutti i costi e raggiungere l'utile.</p>
+          </div>
+          <span class="pill">Economia Aziendale I.T.E.</span>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="bepCf">Costi Fissi Annui (€) <small style="font-weight:400;">(affitto, amm.ti, assicurazioni)</small></label>
+            <input id="bepCf" type="number" value="18000" min="0" step="500" oninput="calcBEP()" />
+          </div>
+          <div class="field">
+            <label for="bepCv">Costo Variabile Unitario (€) <small style="font-weight:400;">(imballaggio, acqua, raccolta)</small></label>
+            <input id="bepCv" type="number" value="4.50" min="0" step="0.5" oninput="calcBEP()" />
+          </div>
+          <div class="field">
+            <label for="bepP">Prezzo Vendita Base (€ / unità)</label>
+            <input id="bepP" type="number" value="12.00" min="0.5" step="0.5" oninput="calcBEP()" />
+          </div>
+          <div class="field">
+            <label for="bepQ">Quantità Annua Stimata (unità)</label>
+            <input id="bepQ" type="number" value="3200" min="0" step="100" oninput="calcBEP()" />
+          </div>
+        </div>
+
+        <label class="check-item" style="margin-top:4px;">
+          <input type="checkbox" id="bepSmartCheck" checked onchange="calcBEP()" />
+          <span><strong>Attiva Certificazione Smart Farming / Copernicus NDVI / QR Tracciabilità:</strong> applica il <strong>+15% di Premium Price</strong> sul prezzo di vendita!</span>
+        </label>
+
+        <div id="bepOut"></div>
+      </div>
+
+      <!-- 2B. Piano Ammortamento Cespiti Agricoli (da ContaScuola ApiCespiti) -->
+      <div class="card">
+        <div class="header-top" style="margin-bottom:10px;">
+          <div>
+            <h2>🚜 2. Piano di Ammortamento Cespiti Agricoli (Modello ContaScuola)</h2>
+            <p class="muted">Calcola le quote annuali di ammortamento, il fondo progressivo e le scritture in Partita Doppia per gli investimenti della tua startup.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" onclick="presetCespite('Serra Smart 4.0', 35000, 10)">🌿 Serra 10%</button>
+            <button type="button" onclick="presetCespite('Impianto Irrigazione IoT', 12000, 12.5)">💧 Irrigazione 12,5%</button>
+            <button type="button" onclick="presetCespite('Drone & Sensori NDVI', 8000, 20)">🛸 Drone NDVI 20%</button>
+            <button type="button" onclick="presetCespite('Trattore Compatto', 28000, 15)">🚜 Trattore 15%</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cespName">Nome Bene Strumentale (Cespite)</label>
+            <input id="cespName" type="text" value="Impianto Irrigazione IoT" oninput="calcAmmortamento()" />
+          </div>
+          <div class="field">
+            <label for="cespCost">Costo Storico (€)</label>
+            <input id="cespCost" type="number" value="12000" min="100" step="500" oninput="calcAmmortamento()" />
+          </div>
+          <div class="field">
+            <label for="cespRate">Aliquota Ammortamento Annua (%)</label>
+            <input id="cespRate" type="number" value="12.5" min="1" max="50" step="0.5" oninput="calcAmmortamento()" />
+          </div>
+          <div class="field">
+            <label for="cespYear">Anno di Acquisto</label>
+            <input id="cespYear" type="number" value="2026" min="2024" max="2035" oninput="calcAmmortamento()" />
+          </div>
+        </div>
+
+        <div id="ammOut"></div>
+      </div>
+
+      <!-- 2C. Simulatore Costo del Lavoro & Cuneo Fiscale (da ContaScuola ApiPersonale) -->
+      <div class="card">
+        <div class="header-top" style="margin-bottom:10px;">
+          <div>
+            <h2>👥 3. Simulatore Costo del Lavoro &amp; Cuneo Fiscale (Modello ContaScuola)</h2>
+            <p class="muted">Prima di assumere il primo collaboratore nella tua startup agricola, simula la differenza tra <strong>Netto in busta</strong> e <strong>Costo totale azienda</strong> (aliquote didattiche medie).</p>
+          </div>
+          <span class="pill amber">Simulazione didattica</span>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="cuneoCcnl">Profilo CCNL</label>
+            <select id="cuneoCcnl" onchange="calcCuneo()">
+              <option value="13">Agricoltura / Florovivaismo (13 mensilità)</option>
+              <option value="14">Agriturismo / Commercio / Turismo (14 mensilità)</option>
+              <option value="13">Agritech / Servizi Digitali (13 mensilità)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cuneoLordo">Retribuzione Lorda Mensile (€)</label>
+            <input id="cuneoLordo" type="number" value="1650" min="600" max="8000" step="50" oninput="calcCuneo()" />
+          </div>
+        </div>
+
+        <div id="cuneoOut"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: RISORSE TEMATICHE, BANDI GIOVANI & FORME GIURIDICHE -->
+    <!-- ========================================================= -->
+    <section id="spanel-resources" class="hidden">
+      <!-- 3A. Bandi & Finanziamenti per Giovani Imprenditori -->
+      <div class="card">
+        <h2>💶 Bandi &amp; Strumenti per l'Autoimprenditorialità Giovanile Agricola</h2>
+        <p class="muted" style="margin-bottom:14px;">Le principali leve pubbliche italiane, regionali (Puglia) ed europee per avviare un'impresa agricola, agritech o agrituristica dopo il diploma I.T.E.</p>
+        <div class="grid-2">
+          <div class="res-card">
+            <div class="header-top"><span class="pill">Under 41 · Nazionale</span><span class="pill blue">ISMEA</span></div>
+            <h3>🌱 ISMEA – Generazione Terra &amp; Più Impresa</h3>
+            <p class="muted">Strumenti nazionali per l'acquisto di terreni agricoli (finanziamento fino al 100% della durata massima di 30 anni) e per il subentro o l'ampliamento di imprese agricole guidate da giovani Under 41 o donne (mutuo a tasso zero + quota a fondo perduto).</p>
+            <ul class="clean">
+              <li><strong>Target:</strong> Giovani Imprenditori Agricoli (IAP / Coltivatori Diretti) o neo-diplomati in percorso di insediamento.</li>
+              <li><strong>Ideale per:</strong> Recupero terreni post-Xylella, nuove serre e impianti innovativi.</li>
+            </ul>
+            <div class="btn-row" style="margin-top:auto;">
+              <a class="btn-link primary" href="https://www.ismea.it/" target="_blank" rel="noopener noreferrer">Portale ISMEA ↗</a>
+            </div>
+          </div>
+
+          <div class="res-card">
+            <div class="header-top"><span class="pill">Under 41 · Regione Puglia</span><span class="pill blue">PAC / CSR 2023–2027</span></div>
+            <h3>🏛️ CSR Puglia – Insediamento Giovani Agricoltori (SRE01)</h3>
+            <p class="muted">Premio forfettario di primo insediamento a fondo perduto per giovani che si insediano per la prima volta come capo azienda agricola in Puglia, spesso abbinabile agli interventi per investimenti produttivi sostenibili e digitali (SRD01 / SRD02).</p>
+            <ul class="clean">
+              <li><strong>Chiave di accesso:</strong> Presentazione di un <em>Piano Aziendale</em> sostenibile (proprio come il Business Plan che eserciti qui!).</li>
+              <li><strong>Premialità:</strong> Punteggi extra per agricoltura biologica, risparmio idrico e filiera corta.</li>
+            </ul>
+            <div class="btn-row" style="margin-top:auto;">
+              <a class="btn-link primary" href="https://psr.regione.puglia.it/" target="_blank" rel="noopener noreferrer">PSR / CSR Puglia ↗</a>
+            </div>
+          </div>
+
+          <div class="res-card">
+            <div class="header-top"><span class="pill">Under 35 · Mezzogiorno</span><span class="pill blue">Invitalia</span></div>
+            <h3>🚀 Autoimpiego Centro-Sud / Resto al Sud 2.0</h3>
+            <p class="muted">Incentivi Invitalia rivolti ai giovani Under 35 nel Mezzogiorno (inclusa la Puglia) tramite voucher di avvio e contributi a fondo perduto per nuove attività imprenditoriali, servizi digitali, trasformazione alimentare e turismo esperienziale.</p>
+            <ul class="clean">
+              <li><strong>Ideale per:</strong> Startup di marketing territoriale, servizi droni/IoT per l'agricoltura, trasformazione artigianale e turismo slow.</li>
+              <li><strong>Nota pratica:</strong> Si integra bene con le attività connesse all'agricoltura (art. 2135 c.c.).</li>
+            </ul>
+            <div class="btn-row" style="margin-top:auto;">
+              <a class="btn-link primary" href="https://www.invitalia.it/" target="_blank" rel="noopener noreferrer">Portale Invitalia ↗</a>
+            </div>
+          </div>
+
+          <div class="res-card">
+            <div class="header-top"><span class="pill">Europa · Post-Diploma</span><span class="pill blue">Unione Europea</span></div>
+            <h3>🇪🇺 Erasmus for Young Entrepreneurs (EYE)</h3>
+            <p class="muted">Il passo naturale dopo <strong>S.A.L.E.N.T.O. 4.0</strong>! Programma europeo che finanzia un soggiorno da 1 a 6 mesi presso un imprenditore esperto in un altro Paese UE (es. Spagna, Portogallo o Irlanda) per perfezionare il proprio Business Plan.</p>
+            <ul class="clean">
+              <li><strong>Chi può partecipare:</strong> Aspiranti imprenditori (anche senza P.IVA ancora aperta) con una solida idea progettuale.</li>
+              <li><strong>Vantaggio:</strong> Mentorship reale all'estero + rete di partner europei per l'export.</li>
+            </ul>
+            <div class="btn-row" style="margin-top:auto;">
+              <a class="btn-link primary" href="https://www.erasmus-entrepreneurs.eu/" target="_blank" rel="noopener noreferrer">Erasmus EYE ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3B. Forme Giuridiche per l'Impresa Agricola (Art. 2135 c.c.) -->
+      <div class="card">
+        <h2>⚖️ Scegliere la Forma Giuridica dell'Impresa Agricola (Art. 2135 c.c.)</h2>
+        <p class="muted">Ricorda: è imprenditore agricolo chi esercita coltivazione del fondo, selvicoltura, allevamento e <strong>attività connesse</strong> (trasformazione, vendita diretta, agriturismo, agricoltura sociale) utilizzando prevalentemente prodotti del proprio fondo.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Forma Giuridica</th>
+                <th>Capitale Minimo</th>
+                <th>Responsabilità</th>
+                <th>Fiscalità Tipica</th>
+                <th>Quando sceglierla</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Impresa Individuale Agricola</strong><br><small style="color:var(--muted);">Coltivatore Diretto / IAP</small></td>
+                <td>Nessuno</td>
+                <td>Illimitata (personale)</td>
+                <td>Reddito agrario (catastale) · IVA agricola speciale/ordinaria</td>
+                <td>Avvio rapido e snello di un singolo giovane agricoltore; accesso diretto a premio SRE01.</td>
+              </tr>
+              <tr>
+                <td><strong>Società Semplice Agricola (S.s.)</strong></td>
+                <td>Nessuno</td>
+                <td>Illimitata (salvo patto soci non amm.)</td>
+                <td>Tassazione catastale (opzione agricola)</td>
+                <td>2 o più compagni o familiari che uniscono terreni, lavoro e competenze con costi di gestione bassi.</td>
+              </tr>
+              <tr>
+                <td><strong>Cooperativa Agricola / Sociale</strong><br><small style="color:var(--muted);">L. 141/2015 Agricoltura Sociale</small></td>
+                <td>Quote soci (min. 25 €/socio)</td>
+                <td>Limitata al capitale</td>
+                <td>Agevolazioni fiscali mutualità prevalente</td>
+                <td>Gruppi di giovani, filiere di comunità, orti sensoriali inclusivi e convenzioni con Comuni/ETS.</td>
+              </tr>
+              <tr>
+                <td><strong>S.r.l.s. Agricola / Startup Innovativa</strong></td>
+                <td>Da 1 € a 9.999 €</td>
+                <td>Limitata alla società</td>
+                <td>IRES (o opzione catastale se S.r.l. agricola)</td>
+                <td>Progetti ad alto contenuto tecnologico (IoT, AI, VR, e-commerce, trasformazione) che cercano investitori.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3C. 4 Filiere-Opportunità del Basso Salento -->
+      <div class="card">
+        <h2>🌾 4 Filiere-Opportunità nel Basso Salento per la tua Startup</h2>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="box-soft">
+            <h3>🌵 1. Aridocoltura &amp; Nutraceutica (Modello Agropia)</h3>
+            <p class="muted">Riconversione dei terreni post-Xylella con <strong>fico d'India, carrubo, melograno, mandorlo e officinali</strong> a basso consumo idrico, valorizzando sottoprodotti cosmetici, farine funzionali e crediti ambientali CO₂.</p>
+          </div>
+          <div class="box-soft">
+            <h3>🌺 2. Florovivaismo 4.0 &amp; Polo Mercatale Taviano (10M€)</h3>
+            <p class="muted">Serre smart con sensori IoT, etichetta QR di tracciabilità, riduzione sprechi logistici e vendita B2B/B2C sul modello europeo di FloraHolland e Mercabarna.</p>
+          </div>
+          <div class="box-soft">
+            <h3>🗺️ 3. Turismo Rurale Immersivo (9 Vie del Gusto)</h3>
+            <p class="muted">Destagionalizzazione da febbraio a novembre (Via del Garofano, Olio EVO, Miele), anteprime in <strong>Realtà Virtuale 360°</strong> alle fiere internazionali e degustazioni in masseria.</p>
+          </div>
+          <div class="box-soft">
+            <h3>🤝 4. Agricoltura Sociale &amp; Percorsi Sensoriali</h3>
+            <p class="muted">Aziende multifunzionali (L. 141/2015) che offrono ortoterapia, percorsi accessibili come la <em>Via dei Sensi</em>, laboratori scolastici e inserimento lavorativo inclusivo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: QUIZ AUTOIMPRENDITORIALITÀ & CHECK-LIST LANCIO     -->
+    <!-- ========================================================= -->
+    <section id="spanel-quiz" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="header-top" style="margin-bottom:8px;">
+            <div>
+              <h2>🎯 Mini-Quiz Autoimprenditorialità Agricola</h2>
+              <p class="muted">Metti alla prova le tue conoscenze economico-giuridiche prima di lanciare il progetto.</p>
+            </div>
+            <span id="qScoreTag" class="pill blue">0/5</span>
+          </div>
+          <div id="startupQuizBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="header-top" style="margin-bottom:8px;">
+            <div>
+              <h2>✅ Check-list: I 7 Passi per Avviare la Startup</h2>
+              <p class="muted">Spunta i traguardi completati dal tuo gruppo (salvato in locale sul dispositivo).</p>
+            </div>
+            <span id="chkTag" class="pill">0/7</span>
+          </div>
+          <div id="startupChecklistBox" style="margin-top:10px;"></div>
+          <div class="box-blue" style="margin-top:12px;">
+            <strong>🏆 Pronti per il Pitch?</strong> Torna al <strong>Tab 1</strong>, clicca su <em>"Anteprima Business Plan"</em> per stampare la scheda del tuo gruppo e inviala su <strong>Supabase</strong> per presentarla al docente!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER ISTITUZIONALE -->
+    <footer class="card" style="font-size:12px; color:var(--muted); margin-top:20px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+        <div>
+          <strong style="color:var(--eu-blue);">Erasmus+ KA122-VET "S.A.L.E.N.T.O. 4.0"</strong> · Progetto n. <strong>2026-1-IT01-KA122-VET-000411680</strong> · OID <strong>E10341221</strong> · CUP <strong>D74C26000170006</strong>
+        </div>
+        <div>
+          <strong>I.T.E. "A. De Viti De Marco"</strong> · Viale F. Ferrari, 73 – Casarano (LE) · C.F. 90058490757 · C.M. LETD140007
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // NAVIGAZIONE TAB & WIZARD 5 STEP
+    // =========================================================================
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    const TUTOR_TIPS = {
+      1: "<strong>Benvenuto nello Startup Lab!</strong> Dai un nome memorabile alla tua impresa e scegli la forma giuridica più adatta (puoi confrontarle nel Tab 3). Se punti sul recupero post-Xylella (<em>I Custodi del Bosco</em>), valorizza specie resistenti come carrubo, fico d'India e macchia mediterranea.",
+      2: "<strong>Racconta le radici autentiche!</strong> I mercati europei premiano le storie vere: recupera i saperi contadini salentini sull'aridocoltura e trasforma ogni prodotto in un'esperienza collegata alle <em>9 Vie del Gusto</em> e ai mercati di Taviano.",
+      3: "<strong>Dati = Valore (+15%)!</strong> Spiega come i satelliti <strong>Copernicus (NDVI)</strong>, i sensori IoT di irrigazione a goccia e il passaporto QR dimostrano la qualità reale del raccolto, giustificando un <strong>Premium Price del +15%</strong>.",
+      4: "<strong>Fai quadrare conti e sostenibilità!</strong> Inserisci i chilogrammi di scarti di potatura recuperati per stimare la CO₂ evitata (formula ISPRA: 1 kg = 1,5 kg CO₂), poi apri il <strong>Tab 2</strong> per calcolare Break-Even Point, ammortamenti e costo del lavoro!",
+      5: "<strong>L'impresa agricola nell'era IA!</strong> Progetta un System Prompt chiaro per il tuo Agente IA (es. assistente export bilingue IT/EN/ES/PT per i buyer europei o guida inclusiva per i visitatori). Poi clicca su <em>Anteprima Business Plan</em> e invia su Supabase!"
+    };
+
+    function switchStartupTab(tab) {
+      ['wizard', 'finance', 'resources', 'quiz'].forEach(t => {
+        document.getElementById('spanel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('stab-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    function goStep(step) {
+      if (step < 1 || step > totalSteps) return;
+      currentStep = step;
+      document.querySelectorAll('.wizard-step').forEach(el => {
+        el.classList.toggle('hidden', parseInt(el.dataset.step, 10) !== step);
+      });
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        const s = parseInt(btn.dataset.step, 10);
+        btn.classList.toggle('active', s === step);
+        btn.classList.toggle('done', s < step);
+      });
+      const pct = ((step - 1) / (totalSteps - 1)) * 100;
+      document.getElementById('stepProgressLine').style.width = `calc(${pct}% - ${pct > 0 ? 48 * (pct / 100) : 0}px)`;
+      document.getElementById('btnPrevStep').disabled = (step === 1);
+      document.getElementById('btnNextStep').classList.toggle('hidden', step === totalSteps);
+      document.getElementById('btnSubmitStartup').classList.toggle('hidden', step !== totalSteps);
+      document.getElementById('tutorBox').innerHTML = TUTOR_TIPS[step];
+    }
+
+    function setMediaMode(mode) {
+      const sFrame = document.getElementById('mediaSlideFrame');
+      const vFrame = document.getElementById('mediaVideoFrame');
+      const bS = document.getElementById('btnMediaSlide');
+      const bV = document.getElementById('btnMediaVideo');
+      if (mode === 'slide') {
+        sFrame.classList.remove('hidden'); vFrame.classList.add('hidden');
+        bS.classList.add('primary'); bV.classList.remove('primary');
+      } else {
+        vFrame.classList.remove('hidden'); sFrame.classList.add('hidden');
+        bV.classList.add('primary'); bS.classList.remove('primary');
+      }
+    }
+
+    function speakTutor() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const plain = document.getElementById('tutorBox').innerText;
+      const u = new SpeechSynthesisUtterance(plain);
+      u.lang = 'it-IT'; u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function updateCO2() {
+      const kg = parseFloat(document.getElementById('stScartiKg').value) || 0;
+      document.getElementById('co2Result').textContent = (kg * 1.5).toFixed(1);
+    }
+
+    function fillExampleStartup() {
+      document.getElementById('stName').value = 'Agropia Salento 4.0';
+      document.getElementById('stGroup').value = 'Team Demo 4ª AFM';
+      document.getElementById('stLegal').value = 'Cooperativa Agricola / Sociale (L. 141/2015)';
+      document.getElementById('stProposal').value = 'Recupero di terreni incolti post-Xylella tra Taviano e Casarano con filiera biologica di fico d\'India, carrubo ed esperienze sensoriali inclusive per turisti e buyer europei.';
+      document.getElementById('stCustody').value = 'Comodato d\'uso tramite mappa Terra Libera, messa a dimora di 400 piante arido-tolleranti e siepi di macchia mediterranea per contrastare erosione e siccità.';
+      document.getElementById('stChannels').value = 'Vetrina digitale Agri-Hub, Polo Unificato Mercati di Taviano, cassette con passaporto QR e visite prenotabili sulla Via dei Sensi.';
+      document.getElementById('stRoots').value = 'Video-interviste ai contadini locali sull\'aridocoltura tradizionale trasformate in pillole QR sulle confezioni e nei tour VR 360°.';
+      document.getElementById('stSmart').value = 'Monitoraggio mensile Copernicus Sentinel-2 (indice NDVI) abbinato a sensori IoT di umidità e irrigazione a goccia: -35% acqua e +15% Premium Price certificato.';
+      document.getElementById('stCosts').value = 'Investimento iniziale 30.000 € (impianto irrigazione IoT + laboratorio trasformazione) cofinanziato con CSR Puglia SRE01 e ISMEA; Break-Even raggiunto a 2.400 box/anno.';
+      document.getElementById('stScartiKg').value = '1200';
+      updateCO2();
+      document.getElementById('stPrompt').value = 'Sei l\'assistente bilingue IT/EN di Agropia Salento: spieghi l\'origine tracciata QR dei frutti, i benefici ambientali della CO2 evitata e guidi i buyer europei alla prenotazione di visite in campo.';
+      renderPitchPreview();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function collectStartupData() {
+      const kg = parseFloat(document.getElementById('stScartiKg').value) || 0;
+      return {
+        nome: document.getElementById('stName').value.trim(),
+        gruppo: document.getElementById('stGroup').value.trim(),
+        forma: document.getElementById('stLegal').value,
+        flusso: document.getElementById('stFlow').value,
+        proposta: document.getElementById('stProposal').value.trim(),
+        custodia: document.getElementById('stCustody').value.trim(),
+        canali: document.getElementById('stChannels').value.trim(),
+        radici: document.getElementById('stRoots').value.trim(),
+        smart: document.getElementById('stSmart').value.trim(),
+        costi: document.getElementById('stCosts').value.trim(),
+        scartiKg: kg,
+        co2: (kg * 1.5).toFixed(1),
+        mixboard: document.getElementById('stMixboard').value.trim(),
+        video: document.getElementById('stVideo').value.trim(),
+        score: document.getElementById('stScore').value.trim(),
+        prompt: document.getElementById('stPrompt').value.trim()
+      };
+    }
+
+    function renderPitchPreview() {
+      const d = collectStartupData();
+      const box = document.getElementById('pitchPreviewBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="header-top" style="border-bottom:2px solid var(--eu-blue); padding-bottom:10px; margin-bottom:14px;">
+          <div>
+            <span class="pill blue">Business Plan Canvas · S.A.L.E.N.T.O. 4.0</span>
+            <h2 style="color:var(--eu-blue); margin-top:6px;">🚀 ${esc(d.nome || 'Startup Agricola senza titolo')}</h2>
+            <p class="muted"><strong>Team:</strong> ${esc(d.gruppo || '—')} · <strong>Forma giuridica:</strong> ${esc(d.forma)} · <strong>Ambito:</strong> ${esc(d.flusso)}</p>
+          </div>
+          <div class="btn-row no-print">
+            <button type="button" class="primary" onclick="window.print()">🖨️ Stampa / Salva PDF</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="box-soft"><strong>1. Proposta di Valore &amp; Custodia</strong><p class="muted" style="margin-top:4px;">${esc(d.proposta || 'Da compilare')}</p><p class="muted" style="margin-top:6px;"><em>Custodia:</em> ${esc(d.custodia || '—')}</p></div>
+          <div class="box-soft"><strong>2. Storytelling, Canali &amp; Radici</strong><p class="muted" style="margin-top:4px;">${esc(d.canali || 'Da compilare')}</p><p class="muted" style="margin-top:6px;"><em>Radici:</em> ${esc(d.radici || '—')}</p></div>
+          <div class="box-soft"><strong>3. Smart Farming &amp; Copernicus NDVI</strong><p class="muted" style="margin-top:4px;">${esc(d.smart || 'Da compilare')}</p></div>
+          <div class="box-soft"><strong>4. Sostenibilità Economica &amp; CO₂</strong><p class="muted" style="margin-top:4px;">${esc(d.costi || 'Da compilare')}</p><p style="margin-top:6px; font-weight:700; color:var(--emerald);">🌿 Impatto ISPRA: ${esc(d.scartiKg)} kg scarti → ${esc(d.co2)} kg CO₂ evitata/anno</p></div>
+        </div>
+        ${d.prompt ? `<div class="box-blue" style="margin-top:12px;"><strong>5. Agente IA Startup (System Prompt):</strong><br>${esc(d.prompt)}</div>` : ''}
+      `;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    async function submitStartup(e) {
+      e.preventDefault();
+      const d = collectStartupData();
+      const msg = document.getElementById('startupMsg');
+      const btn = document.getElementById('btnSubmitStartup');
+      if (!d.nome || !d.gruppo) {
+        msg.className = 'feedback warn';
+        msg.textContent = 'Inserisci almeno Nome della Startup e Team/Classe nello Step 1.';
+        goStep(1);
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Salvataggio in corso...';
+
+      const summaryText = [
+        `Forma giuridica: ${d.forma}`,
+        `Proposta di valore: ${d.proposta || '—'}`,
+        d.custodia ? `Custodia paesaggistica: ${d.custodia}` : '',
+        d.canali ? `Canali & Storytelling: ${d.canali}` : '',
+        d.radici ? `Radici & Saperi: ${d.radici}` : '',
+        d.smart ? `Smart Farming (NDVI/IoT): ${d.smart}` : '',
+        d.costi ? `Costi & BEP: ${d.costi}` : '',
+        `CO2 evitata stimata (ISPRA): ${d.co2} kg/anno (${d.scartiKg} kg scarti)`,
+        d.prompt ? `Agente IA: ${d.prompt}` : '',
+        d.mixboard ? `Link Canvas: ${d.mixboard}` : '',
+        d.video ? `Link Video: ${d.video}` : ''
+      ].filter(Boolean).join(' | ');
+
+      const payload = {
+        tipo: 'idea_agrihub',
+        formato: 'Startup Lab Agricola',
+        titolo: `🚀 Startup: ${d.nome}`,
+        testo: summaryText,
+        autore_gruppo: d.gruppo,
+        flusso: d.flusso,
+        valori_ue: ['Startup Lab', d.forma, 'Autoimprenditorialità'],
+        approvato: false
+      };
+
+      // Fallback locale sempre salvato
+      try {
+        const saved = JSON.parse(localStorage.getItem('salento40_startups_local') || '[]');
+        saved.unshift({ ...d, created_at: new Date().toISOString() });
+        localStorage.setItem('salento40_startups_local', JSON.stringify(saved.slice(0, 20)));
+      } catch (_) {}
+
+      let onlineOk = false;
+      try {
+        const cfgRes = await fetch('/api/config');
+        if (cfgRes.ok) {
+          const cfg = await cfgRes.json();
+          if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
+            const r = await fetch(`${cfg.supabaseUrl.replace(/\/$/, '')}/rest/v1/erasmus_valori_contributi`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'apikey': cfg.supabaseAnonKey,
+                'Authorization': `Bearer ${cfg.supabaseAnonKey}`,
+                'Prefer': 'return=minimal'
+              },
+              body: JSON.stringify(payload)
+            });
+            if (r.ok) onlineOk = true;
+          }
+        }
+      } catch (_) {}
+
+      btn.disabled = false;
+      btn.textContent = '🚀 Invia Startup su Supabase';
+      renderPitchPreview();
+      if (onlineOk) {
+        msg.className = 'feedback ok';
+        msg.textContent = '✅ Startup inviata su Supabase! È in coda di moderazione nell\'Area Docente (Tab 5) e puoi stampare subito il Business Plan qui sotto.';
+      } else {
+        msg.className = 'feedback warn';
+        msg.textContent = '💾 Startup salvata in locale su questo dispositivo (modalità offline/LIM). Puoi stampare subito il Business Plan qui sotto in PDF!';
+      }
+    }
+
+    // =========================================================================
+    // TAB 2: SIMULATORI ECONOMICO-FINANZIARI (BEP, AMMORTAMENTI, CUNEO FISCALE)
+    // =========================================================================
+    function fmtEur(n) {
+      return new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(n || 0);
+    }
+
+    function calcBEP() {
+      const cf = parseFloat(document.getElementById('bepCf').value) || 0;
+      const cv = parseFloat(document.getElementById('bepCv').value) || 0;
+      const pBase = parseFloat(document.getElementById('bepP').value) || 0;
+      const q = parseFloat(document.getElementById('bepQ').value) || 0;
+      const smartOn = document.getElementById('bepSmartCheck').checked;
+      const pEff = smartOn ? pBase * 1.15 : pBase;
+      const out = document.getElementById('bepOut');
+
+      const mcuBase = pBase - cv;
+      const mcuEff = pEff - cv;
+      if (mcuEff <= 0) {
+        out.innerHTML = `<div class="feedback err">⚠️ Attenzione: il prezzo di vendita (${fmtEur(pEff)}) è inferiore o uguale al costo variabile unitario (${fmtEur(cv)}). Aumenta il prezzo o riduci i costi variabili!</div>`;
+        return;
+      }
+      const bepQBase = mcuBase > 0 ? Math.ceil(cf / mcuBase) : Infinity;
+      const bepQEff = Math.ceil(cf / mcuEff);
+      const bepRevEff = bepQEff * pEff;
+      const revEff = q * pEff;
+      const totCost = cf + (q * cv);
+      const profitEff = revEff - totCost;
+      const profitBase = (q * pBase) - totCost;
+      const extraMargin = profitEff - profitBase;
+
+      out.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k">Prezzo Applicato</div><div class="v">${fmtEur(pEff)}</div></div>
+          <div class="kpi"><div class="k">Margine Contrib. Unit.</div><div class="v">${fmtEur(mcuEff)}</div></div>
+          <div class="kpi warn"><div class="k">Break-Even (Unità)</div><div class="v">${bepQEff.toLocaleString('it-IT')} u.</div></div>
+          <div class="kpi"><div class="k">Fatturato Pareggio</div><div class="v">${fmtEur(bepRevEff)}</div></div>
+          <div class="kpi ${profitEff >= 0 ? 'ok' : 'err'}"><div class="k">Risultato Stimato (${q} u.)</div><div class="v">${fmtEur(profitEff)}</div></div>
+        </div>
+        ${smartOn ? `
+          <div class="box-emerald" style="margin-top:12px;">
+            <strong>📡 Effetto Smart Farming (+15% Premium Price):</strong> il punto di pareggio scende da <strong>${isFinite(bepQBase) ? bepQBase.toLocaleString('it-IT') : '∞'}</strong> a <strong>${bepQEff.toLocaleString('it-IT')} unità</strong> e il risultato annuo migliora di <strong>+${fmtEur(extraMargin)}</strong>!
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function presetCespite(nome, costo, aliq) {
+      document.getElementById('cespName').value = nome;
+      document.getElementById('cespCost').value = costo;
+      document.getElementById('cespRate').value = aliq;
+      calcAmmortamento();
+    }
+
+    function calcAmmortamento() {
+      const nome = document.getElementById('cespName').value.trim() || 'Cespite agricolo';
+      const costo = parseFloat(document.getElementById('cespCost').value) || 0;
+      const aliq = parseFloat(document.getElementById('cespRate').value) || 0;
+      const startYear = parseInt(document.getElementById('cespYear').value, 10) || 2026;
+      const out = document.getElementById('ammOut');
+      if (costo <= 0 || aliq <= 0) {
+        out.innerHTML = '<div class="feedback warn">Inserisci costo storico e aliquota superiori a 0.</div>';
+        return;
+      }
+      const quotaStd = Math.round((costo * aliq / 100) * 100) / 100;
+      let residuo = costo;
+      let fondo = 0;
+      const rows = [];
+      let yr = startYear;
+      let guard = 0;
+      while (residuo > 0.01 && guard < 40) {
+        const q = residuo < quotaStd ? Math.round(residuo * 100) / 100 : quotaStd;
+        fondo = Math.round((fondo + q) * 100) / 100;
+        residuo = Math.max(0, Math.round((costo - fondo) * 100) / 100);
+        rows.push({ yr, q, fondo, residuo });
+        yr++; guard++;
+      }
+
+      out.innerHTML = `
+        <div class="box-blue" style="margin-top:10px;">
+          <strong>✍️ Scrittura in Partita Doppia al 31/12 (Modello ContaScuola):</strong><br>
+          <code>DARE: Ammortamento ${esc(nome)}</code> (${fmtEur(rows[0].q)}) &nbsp;|&nbsp;
+          <code>AVERE: Fondo amm.to ${esc(nome)}</code> (${fmtEur(rows[0].q)})
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Anno</th><th class="num">Costo Storico</th><th class="num">Quota Annua (${aliq}%)</th><th class="num">Fondo Amm.to</th><th class="num">Valore Residuo</th></tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td><strong>${r.yr}</strong></td>
+                  <td class="num">${fmtEur(costo)}</td>
+                  <td class="num">${fmtEur(r.q)}</td>
+                  <td class="num">${fmtEur(r.fondo)}</td>
+                  <td class="num"><strong>${fmtEur(r.residuo)}</strong></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function calcCuneo() {
+      const lordo = parseFloat(document.getElementById('cuneoLordo').value) || 0;
+      const mensilita = parseInt(document.getElementById('cuneoCcnl').value, 10) || 13;
+      const out = document.getElementById('cuneoOut');
+      if (lordo <= 0) { out.innerHTML = ''; return; }
+
+      // Aliquote didattiche ContaScuola
+      const inpsDip = lordo * 0.0919;
+      const imponibile = lordo - inpsDip;
+      const impAnnuo = imponibile * 12;
+
+      // Scaglioni IRPEF 2024/2026: 23% fino a 28.000, 35% 28.000-50.000, 43% oltre 50.000
+      let irpefAnnua = 0;
+      if (impAnnuo <= 28000) irpefAnnua = impAnnuo * 0.23;
+      else if (impAnnuo <= 50000) irpefAnnua = 28000 * 0.23 + (impAnnuo - 28000) * 0.35;
+      else irpefAnnua = 28000 * 0.23 + 22000 * 0.35 + (impAnnuo - 50000) * 0.43;
+
+      // Detrazione lavoro dipendente didattica semplificata
+      let detrAnnua = 0;
+      if (impAnnuo <= 15000) detrAnnua = 1955;
+      else if (impAnnuo <= 28000) detrAnnua = 1910 + 1190 * ((28000 - impAnnuo) / 13000);
+      else if (impAnnuo <= 50000) detrAnnua = 1910 * ((50000 - impAnnuo) / 22000);
+      const irpefNetta = Math.max(0, (irpefAnnua - detrAnnua) / 12);
+      const netto = lordo - inpsDip - irpefNetta;
+
+      // Costo azienda
+      const inpsDat = lordo * 0.2381;
+      const rateo13 = lordo / 12;
+      const rateo14 = mensilita === 14 ? lordo / 12 : 0;
+      const tfr = lordo * 0.0691;
+      const costoAz = lordo + inpsDat + rateo13 + rateo14 + tfr;
+      const cuneoEuro = costoAz - netto;
+      const cuneoPct = (cuneoEuro / costoAz) * 100;
+
+      const pctNetto = (netto / costoAz) * 100;
+      const pctTrattDip = ((inpsDip + irpefNetta) / costoAz) * 100;
+      const pctOneriAz = 100 - pctNetto - pctTrattDip;
+
+      out.innerHTML = `
+        <div class="kpi-grid">
+          <div class="kpi ok"><div class="k">Netto in Busta (mese)</div><div class="v">${fmtEur(netto)}</div></div>
+          <div class="kpi warn"><div class="k">Costo Azienda (mese)</div><div class="v">${fmtEur(costoAz)}</div></div>
+          <div class="kpi"><div class="k">Costo Azienda Annuo</div><div class="v">${fmtEur(costoAz * 12)}</div></div>
+          <div class="kpi err"><div class="k">Cuneo Fiscale</div><div class="v">${cuneoPct.toFixed(1)}%</div></div>
+        </div>
+        <div class="cuneo-bar" title="Ripartizione del Costo Azienda">
+          <div class="cuneo-seg" style="width:${pctNetto.toFixed(1)}%; background:#059669;">Netto ${pctNetto.toFixed(0)}%</div>
+          <div class="cuneo-seg" style="width:${pctTrattDip.toFixed(1)}%; background:#D97706;">INPS+IRPEF ${pctTrattDip.toFixed(0)}%</div>
+          <div class="cuneo-seg" style="width:${pctOneriAz.toFixed(1)}%; background:#003399;">Oneri/TFR ${pctOneriAz.toFixed(0)}%</div>
+        </div>
+        <div class="grid-2" style="margin-top:10px; font-size:13px;">
+          <div class="box-soft">
+            <strong>Dipendente:</strong> Lordo ${fmtEur(lordo)} − INPS (9,19%) ${fmtEur(inpsDip)} − IRPEF netta ${fmtEur(irpefNetta)} = <strong style="color:var(--emerald);">${fmtEur(netto)}</strong>
+          </div>
+          <div class="box-soft">
+            <strong>Azienda:</strong> Lordo ${fmtEur(lordo)} + INPS datore (23,81%) ${fmtEur(inpsDat)} + Ratei (${mensilita}ª) ${fmtEur(rateo13 + rateo14)} + TFR ${fmtEur(tfr)} = <strong style="color:var(--eu-blue);">${fmtEur(costoAz)}</strong>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 4: MINI-QUIZ & CHECK-LIST LANCIO STARTUP
+    // =========================================================================
+    const STARTUP_QUIZ = [
+      {
+        q: 'Secondo l\'art. 2135 del Codice Civile, quando l\'agriturismo o la trasformazione rientrano nell\'attività agricola?',
+        opts: ['Solo se si vendono prodotti importati dall\'estero', 'Quando sono attività connesse svolte prevalentemente con prodotti del proprio fondo', 'Mai, sono sempre attività industriali'],
+        ans: 1,
+        exp: 'Esatto! Le attività connesse (trasformazione, vendita diretta, agriturismo) restano agricole grazie al criterio della prevalenza dei propri prodotti.'
+      },
+      {
+        q: 'Cosa rappresenta il Break-Even Point (Punto di Pareggio) per una nuova startup agricola?',
+        opts: ['Il volume di vendite in cui i ricavi totali coprono esattamente i costi totali (utile = 0)', 'Il numero massimo di dipendenti assumibili', 'La scadenza per pagare l\'F24'],
+        ans: 0,
+        exp: 'Esatto! Superato il Break-Even Point, ogni cassetta o esperienza venduta genera margine di utile effettivo.'
+      },
+      {
+        q: 'Con la formula ISPRA usata nello Startup Lab, 1.000 kg di scarti di potatura recuperati quanta CO₂ evitano?',
+        opts: ['150 kg di CO₂', '1.500 kg di CO₂ (fattore 1,5 kg CO₂ per kg di scarto)', '10.000 kg di CO₂'],
+        ans: 1,
+        exp: 'Esatto! 1 kg di scarto recuperato = 1,5 kg di CO₂ evitata, un dato concreto da inserire nel bilancio di sostenibilità.'
+      },
+      {
+        q: 'Quale programma europeo permette a un neo-diplomato con un\'idea d\'impresa di affiancare un imprenditore esperto in Spagna, Portogallo o Irlanda?',
+        opts: ['Erasmus for Young Entrepreneurs (EYE)', 'Patente europea B', 'Bollettino catastale'],
+        ans: 0,
+        exp: 'Esatto! Erasmus for Young Entrepreneurs (EYE) finanzia da 1 a 6 mesi di scambio con un imprenditore ospitante in Europa.'
+      },
+      {
+        q: 'Perché nel conto economico di una startup il Costo Azienda di un dipendente è più alto della retribuzione lorda in busta?',
+        opts: ['Perché l\'azienda paga anche i contributi INPS datore, i ratei di 13ª/14ª e l\'accantonamento TFR', 'Per un errore del software contabile', 'Solo nel settore turistico'],
+        ans: 0,
+        exp: 'Esatto! Come visto nel simulatore ContaScuola, al lordo vanno aggiunti INPS datore (~23,81%), ratei mensilità aggiuntive e TFR (6,91%).'
+      }
+    ];
+
+    const STARTUP_CHECKLIST = [
+      'Identificato il problema locale e il prodotto/servizio agricolo 4.0 (Step 1)',
+      'Scelta la forma giuridica più adatta (IAP, S.s., Cooperativa o S.r.l.s.)',
+      'Definiti canali digitali, QR di tracciabilità e storytelling territoriale (Step 2)',
+      'Integrati strumenti Smart Farming (Copernicus NDVI / IoT) e calcolato il Premium Price +15%',
+      'Simulati Break-Even Point, piano ammortamento cespiti e costo del lavoro (Tab 2)',
+      'Individuato il bando più coerente (ISMEA, CSR Puglia SRE01, Resto al Sud 2.0 o Erasmus EYE)',
+      'Stampato il Business Plan Canvas e inviato il progetto su Supabase per il feedback docente'
+    ];
+
+    let qAnswers = {};
+    let chkState = {};
+    try { chkState = JSON.parse(localStorage.getItem('salento40_startup_chk') || '{}'); } catch (_) {}
+
+    function renderQuiz() {
+      const box = document.getElementById('startupQuizBox');
+      let correct = 0;
+      box.innerHTML = STARTUP_QUIZ.map((item, idx) => {
+        const picked = qAnswers[idx];
+        if (picked === item.ans) correct++;
+        return `
+          <div class="box-soft" style="margin-top:10px;">
+            <div style="font-weight:700; font-size:13.5px;">${idx + 1}. ${item.q}</div>
+            ${item.opts.map((o, oi) => {
+              let cls = 'opt-btn';
+              if (picked !== undefined) {
+                if (oi === item.ans) cls += ' opt-ok';
+                else if (oi === picked) cls += ' opt-err';
+              }
+              return `<button type="button" class="${cls}" onclick="pickQuiz(${idx}, ${oi})">${String.fromCharCode(65 + oi)}. ${o}</button>`;
+            }).join('')}
+            ${picked !== undefined ? `<div class="feedback ${picked === item.ans ? 'ok' : 'warn'}">${picked === item.ans ? '✅ ' : '💡 '}${item.exp}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      document.getElementById('qScoreTag').textContent = `${correct}/${STARTUP_QUIZ.length}`;
+    }
+
+    function pickQuiz(idx, oi) { qAnswers[idx] = oi; renderQuiz(); }
+
+    function renderChecklist() {
+      const box = document.getElementById('startupChecklistBox');
+      let done = 0;
+      box.innerHTML = STARTUP_CHECKLIST.map((txt, idx) => {
+        const isDone = !!chkState[idx];
+        if (isDone) done++;
+        return `
+          <label class="check-item ${isDone ? 'done' : ''}">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleChk(${idx})" />
+            <span>${txt}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('chkTag').textContent = `${done}/${STARTUP_CHECKLIST.length}`;
+    }
+
+    function toggleChk(idx) {
+      chkState[idx] = !chkState[idx];
+      try { localStorage.setItem('salento40_startup_chk', JSON.stringify(chkState)); } catch (_) {}
+      renderChecklist();
+    }
+
+    // Init
+    goStep(1);
+    calcBEP();
+    calcAmmortamento();
+    calcCuneo();
+    renderQuiz();
+    renderChecklist();
+  </script>
+</body>
+</html>

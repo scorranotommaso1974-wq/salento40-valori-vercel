@@ -4,7 +4,8 @@ Portale digitale per il progetto **Erasmus+ Azione KA122-VET – Call 2026 "S.A.
 
 ## Funzionalità principali
 1. **Fascia Istituzionale Ufficiale (`assets/`):** loghi *Cofinanziato dall'Unione europea*, *Erasmus+ (Arricchisce la vita, apre la mente.)* e *I.T.E. "A. De Viti De Marco"*, dati di progetto (Codice, OID, CUP), recapiti scolastici e disclaimer INAPP obbligatorio.
-2. **Corso Preliminare a 4 Moduli con Quiz di Verifica (12 domande)**, **8 Laboratori Pratici Sperimentati** (`labs/`) e **Laboratorio Co-design Idee per Agri-Hub** (`Pilota`, `Esperienze`, `Inclusione`):
+2. **Corso Preliminare a 4 Moduli con Quiz di Verifica (12 domande)**, **9 Laboratori Pratici & Agri-Startup Lab** (`labs/`) e **Laboratorio Co-design Idee per Agri-Hub** (`Pilota`, `Esperienze`, `Inclusione`):
+   * `labs/startup-lab.html` – **🚀 Agri-Startup Lab & Simulatore d'Impresa Agricola 4.0** (Business Plan Wizard 5 step + Tutor AI, calcolatori BEP/Ammortamenti/Cuneo Fiscale ispirati a ContaScuola, forme giuridiche art. 2135 c.c., bandi ISMEA/CSR Puglia/Resto al Sud 2.0/Erasmus EYE, salvataggio su Supabase);
    * `labs/best-practices.html` – Studio comparato 4 mercati europei (FloraHolland, Mercabarna, Rungis, New Covent Garden – Polo 10M€ Taviano);
    * `labs/action-plan.html` – Roadmap operativa dalle 19 schede di audit sul campo degli studenti;
    * `labs/escape-salento.html` – Escape Room *"Le 3 Sfide del Salento"* con 3 prove LearningApps e timer 45 min;
